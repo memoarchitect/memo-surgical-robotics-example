@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Medical Device Companion</title>
+<meta name="claude:search" content="A clickable prototype of a read-only companion viewer for a medical device engineering model. People browse a surgical robotic system from system to subsystems to components, read plain-language summaries, follow risks to their controls and checks, and ask simple questions. Clean white app layout with a blue accent, sidebar tree, illustrated system overview and viewpoint cards, similar to a product explorer or model browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f7fb,#0b111b);--card:light-dark(#fff,#121b29);--soft:light-dark(#eef4fd,#17243a);
+--ink:light-dark(#0f1b2d,#e9eef6);--mute:light-dark(#4f5d70,#a3b0c2);--line:light-dark(#e2e8f1,#24324a);
+--blue:light-dark(#1666e0,#4d8ff5);--blueSoft:light-dark(#e3eefe,#1a2d4d);--teal:light-dark(#0e9f95,#2cc5b8);--tealSoft:light-dark(#dff5f2,#12302f);
+--red:light-dark(#c8341f,#ff7a66);--redSoft:light-dark(#fde8e4,#3a1a16);--amb:light-dark(#9a6200,#f2b84b);--ambSoft:light-dark(#fff2d6,#33270f);
+--grn:light-dark(#137a43,#4fd18b);--grnSoft:light-dark(#e1f5ea,#123222);
+--metal:light-dark(#dfe5ec,#3a4658);--metal2:light-dark(#f7f9fb,#5a6679);--shade:light-dark(#b9c3cf,#26303f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4vw,46px)}h2{font-size:22px}h3{font-size:17px}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* top bar */
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px max(16px,2vw);background:var(--card);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;flex:none}
+.logo{width:44px;height:44px;border-radius:12px;background:var(--blue);display:grid;place-items:center}
+.brand b{display:block;font:700 19px/1.1 "Inter Tight",sans-serif}.brand small{color:var(--mute);font-size:13px}
+nav.top{display:flex;gap:4px;margin-inline:auto}
+nav.top button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;color:var(--ink);font-weight:500}
+nav.top button[aria-current=true]{background:var(--blueSoft);color:var(--blue)}
+nav.top button:hover{background:var(--soft)}
+.hbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.hbtn:hover{background:var(--soft)}
+.av{background:var(--blueSoft);color:var(--blue);font-weight:600}
+#menu{display:none}
+
+/* layout */
+.shell{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;padding:20px max(16px,2vw);max-width:1500px;margin:0 auto}
+aside{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;align-self:start;position:sticky;top:86px;max-height:calc(100vh - 106px);overflow:auto}
+.sys{display:flex;align-items:center;gap:10px;padding:8px 8px 14px;border-bottom:1px solid var(--line);margin-bottom:8px;font:700 17px "Inter Tight",sans-serif}
+.tree{list-style:none;margin:0;padding:0}
+.tree .tree{padding-left:22px}
+.row{display:flex;align-items:center;gap:4px}
+.tw{width:28px;height:36px;display:grid;place-items:center;color:var(--mute);flex:none}
+.tw svg{width:16px;height:16px;transition:transform .15s}
+.tw[aria-expanded=true] svg{transform:rotate(90deg)}
+.tw.ph{visibility:hidden}
+.item{flex:1;display:flex;align-items:center;gap:10px;min-height:40px;padding:6px 10px;border-radius:10px;text-align:left;color:var(--ink)}
+.item:hover{background:var(--soft)}
+.item[aria-current=true]{background:var(--blueSoft);color:var(--blue);font-weight:600}
+.item .i{color:var(--mute)}.item[aria-current=true] .i{color:var(--blue)}
+.small .item{font-size:15px;min-height:36px}
+
+main{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,40px);min-height:70vh}
+.eyebrow{color:var(--mute);font-size:14px;font-weight:600;margin-bottom:8px}
+.lede{color:var(--mute);font-size:17px;margin-top:10px;max-width:68ch}
+.head{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:flex-start}
+
+/* level stepper */
+.steps{display:flex;align-items:flex-start;gap:0;flex:none}
+.steps button{display:grid;justify-items:center;gap:6px;width:104px;position:relative;font-size:14px;color:var(--mute);padding:4px 0}
+.steps button::before{content:"";position:absolute;top:13px;right:50%;width:100%;height:2px;background:var(--line)}
+.steps button:first-child::before{display:none}
+.steps .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--shade);background:var(--card);position:relative;z-index:1}
+.steps .on{color:var(--ink);font-weight:600}.steps .on .dot{border:6px solid var(--blue)}
+.steps .done .dot{background:var(--blue);border-color:var(--blue)}
+.steps .done::before,.steps .on::before{background:var(--blue)}
+
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;color:var(--mute);margin-bottom:14px}
+.crumbs button{color:var(--blue);padding:4px 2px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(260px,1fr);gap:24px;margin-top:28px}
+.stage{position:relative}
+.stage svg{width:100%;height:auto;display:block}
+.hot{cursor:pointer}
+.hot:hover .pill rect,.hot:focus .pill rect{fill:var(--blue)}
+.hot:hover .pill text,.hot:focus .pill text{fill:#fff}
+.hot:focus{outline:none}
+.hint{font-size:14px;color:var(--mute);text-align:center;margin-top:4px}
+.glance{background:var(--soft);border-radius:16px;padding:22px}
+.glance h2{margin-bottom:16px}
+.fact{display:flex;gap:14px;padding:10px 0}
+.fact .ic{width:44px;height:44px;border-radius:50%;background:var(--tealSoft);color:var(--teal);display:grid;place-items:center;flex:none}
+.fact b{display:block}.fact span{color:var(--mute);font-size:15px}
+
+/* cards */
+.sec{margin-top:36px}
+.sec>h2{margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.card{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card);color:var(--ink);min-height:84px;transition:border-color .15s,box-shadow .15s}
+button.card:hover{border-color:var(--blue);box-shadow:0 4px 14px light-dark(#1666e01a,#0006)}
+.card .i{color:var(--blue);width:26px;height:26px}
+.card b{display:block;font-size:16px}.card span{display:block;color:var(--mute);font-size:14px;line-height:1.4}
+.card .go{margin-left:auto;color:var(--blue);align-self:center}
+.foot{display:flex;justify-content:flex-end;margin-top:28px}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;background:var(--blue);color:#fff;font-weight:600}
+.cta:hover{filter:brightness(1.08)}
+.ghost{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);font-weight:500}
+.ghost:hover{border-color:var(--blue);color:var(--blue)}
+
+/* element page */
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;margin-top:28px}
+.panel{border:1px solid var(--line);border-radius:16px;padding:20px}
+.panel h3{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.panel h3 .i{color:var(--teal)}
+ul.does{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ul.does li{display:flex;gap:10px;align-items:flex-start}
+ul.does li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal);margin-top:9px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;background:var(--soft);color:var(--ink);font-size:14px;font-weight:500}
+button.chip:hover{background:var(--blueSoft);color:var(--blue)}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.High{background:var(--redSoft);color:var(--red)}.Medium{background:var(--ambSoft);color:var(--amb)}.Low{background:var(--grnSoft);color:var(--grn)}
+.Passed{background:var(--grnSoft);color:var(--grn)}.Running{background:var(--ambSoft);color:var(--amb)}.Planned{background:var(--soft);color:var(--mute)}
+details.eng{margin-top:28px;border-top:1px solid var(--line);padding-top:14px;color:var(--mute);font-size:14px}
+details.eng summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-weight:600}
+details.eng dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:8px 0 0}
+details.eng dd{margin:0;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere;color:var(--ink)}
+
+/* risk chain */
+.chain{display:grid;gap:14px}
+.risk{border:1px solid var(--line);border-radius:16px;padding:18px}
+.risk header{all:unset;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:6px}
+.risk header h3{flex:1}
+.risk>p{color:var(--mute);margin-bottom:12px}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:8px;align-items:center;padding:10px 0;border-top:1px dashed var(--line)}
+.flow .arr{color:var(--mute);display:grid;place-items:center}
+.flow small{display:block;color:var(--mute);font-size:13px;font-weight:600}
+
+/* workflow */
+.wf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.wf button{text-align:left;border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:6px;background:var(--card);position:relative}
+.wf button[aria-pressed=true]{border-color:var(--blue);background:var(--blueSoft)}
+.wf .n{width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700}
+.wf span{color:var(--mute);font-size:14px}
+
+/* bars */
+.bars{display:grid;gap:16px}
+.bar{display:grid;grid-template-columns:minmax(120px,220px) minmax(0,1fr) auto;gap:14px;align-items:center}
+.bar button{text-align:left;font-weight:600;padding:6px 0}
+.track{height:14px;border-radius:99px;background:var(--soft);display:flex;overflow:hidden}
+.track i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.big{font:700 44px/1 "Inter Tight",sans-serif}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 28px}
+.kpi{background:var(--soft);border-radius:14px;padding:16px}
+.kpi span{color:var(--mute);font-size:14px}
+
+/* architecture diagram */
+.diagram{overflow-x:auto;margin-top:20px}
+.diagram svg{min-width:640px;width:100%;height:auto}
+.blk{cursor:pointer}.blk rect{fill:var(--card);stroke:var(--line);stroke-width:2}
+.blk:hover rect,.blk:focus rect{stroke:var(--blue)}.blk:focus{outline:none}
+.blk text{fill:var(--ink);font:600 15px Inter,sans-serif}
+.blk .s{fill:var(--mute);font:400 12.5px Inter,sans-serif}
+.wire{stroke:var(--teal);stroke-width:2.5;fill:none}
+.wlab{fill:var(--mute);font:500 12.5px Inter,sans-serif}
+
+/* ask */
+.askbox{display:flex;gap:10px;margin-top:22px}
+.askbox input{flex:1;min-height:52px;border:1px solid var(--line);border-radius:14px;padding:0 16px;background:var(--card);font-size:17px}
+.askbox input:focus{outline:3px solid var(--blueSoft);border-color:var(--blue)}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.thread{display:grid;gap:14px;margin-top:24px}
+.q{justify-self:end;background:var(--blue);color:#fff;padding:10px 16px;border-radius:16px 16px 4px 16px;max-width:80%}
+.a{background:var(--soft);padding:16px 18px;border-radius:16px 16px 16px 4px;max-width:92%;display:grid;gap:10px}
+.note{font-size:13px;color:var(--mute)}
+
+/* search */
+dialog{border:0;border-radius:18px;padding:0;width:min(640px,calc(100vw - 32px));background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0005}
+dialog::backdrop{background:#0b111b88}
+.sx{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.sx input{flex:1;border:0;background:none;font-size:18px;min-height:44px;outline:none}
+#sres{max-height:60vh;overflow:auto;padding:8px}
+#sres button{width:100%;display:flex;gap:12px;align-items:center;text-align:left;padding:10px 12px;border-radius:10px;min-height:52px}
+#sres button:hover,#sres button.sel{background:var(--soft)}
+#sres small{color:var(--mute);display:block;font-size:13px}
+
+.scrim{display:none}
+@media(max-width:1100px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){
+ .shell{grid-template-columns:minmax(0,1fr)}
+ aside{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);max-height:none;top:0;border-radius:0 18px 18px 0;z-index:40;transform:translateX(-105%);transition:transform .2s}
+ body.nav aside{transform:none}
+ body.nav .scrim{display:block;position:fixed;inset:0;background:#0b111b66;z-index:30}
+ #menu{display:grid}
+ nav.top button span{display:none}
+ nav.top button{padding:0 12px}
+ .brand small{display:none}
+ .wf{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){.brand div{display:none}.steps button{width:84px}.bar{grid-template-columns:minmax(0,1fr) auto}.bar .track{grid-column:1/-1;grid-row:2}.flow{grid-template-columns:minmax(0,1fr)}.flow .arr{transform:rotate(90deg)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <button class="hbtn" id="menu" aria-label="Open navigation"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+ <div class="brand">
+  <span class="logo"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="#fff"/></svg></span>
+  <div><b>Medical Device Companion</b><small>Understand · Explore · Ask</small></div>
+ </div>
+ <nav class="top" id="topnav"></nav>
+ <button class="hbtn" id="openSearch" aria-label="Search the model"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+ <span class="hbtn av" title="Viewer (read only)">SK</span>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell">
+ <aside id="side" aria-label="Model navigation"></aside>
+ <main id="main" tabindex="-1"><p>Loading the model…</p></main>
+</div>
+<dialog id="search" aria-label="Search">
+ <div class="sx"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sq" placeholder="Find a part, risk or check" autocomplete="off"><button class="hbtn" id="sclose" aria-label="Close search">✕</button></div>
+ <div id="sres"></div>
+</dialog>
+
+<script>
+{
+const P={
+home:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01"/>',
+clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 11h7M8.5 15h5"/>',
+shield:'<path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/>',
+check:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M9 3v4M15 3v4"/><path d="m8.5 13.5 2.5 2.5 4.5-5"/>',
+file:'<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',
+monitor:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',
+robot:'<path d="M5 20h8M9 20v-5l5-6"/><circle cx="14" cy="8" r="2"/><path d="m16 7 3-2 1 3"/>',
+box:'<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>',
+camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+cpu:'<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
+net:'<circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M12 7.2v4M12 11.2 6.5 16.3M12 11.2l5.5 5.1"/>',
+target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',
+users:'<circle cx="9" cy="8" r="3"/><path d="M3.5 19c.5-3 2.7-5 5.5-5s5 2 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14c2.4 0 4 1.6 4.5 4"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M2.5 12h3M18.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 21c.8-4 3.8-6.5 7.5-6.5s6.7 2.5 7.5 6.5"/>',
+flow:'<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5V12H5v4.5M12 12h7v4.5"/>',
+chev:'<path d="m9 6 6 6-6 6"/>',
+arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+alert:'<path d="M12 4 2.5 20h19z"/><path d="M12 10v4.5M12 17.5h.01"/>',
+plug:'<path d="M9 3v5M15 3v5M7 8h10v4a5 5 0 0 1-10 0zM12 17v4"/>'
+};
+const ic=(n,c='i')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||P.box}</svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- sample model (illustrative, not a real device) ---------- */
+const N={};
+const add=(id,o)=>{N[id]={id,children:[],links:[],does:[],...o}};
+add('sys',{name:'Surgical Robotic System',kind:'System',icon:'robot',sysml:'SurgicalRoboticSystem',file:'model/system.sysml',
+ summary:'A computer-assisted surgical system that enables precise, stable, and minimally invasive procedures.',
+ does:['Lets a surgeon operate through small incisions from a seated console','Scales and filters hand movement into steady instrument motion','Gives a magnified 3D view of the surgical site','Stops all motion safely if anything goes wrong'],
+ children:['console','cart','vision','compute','integ']});
+add('console',{name:'Surgical Console',kind:'Subsystem',parent:'sys',icon:'monitor',sysml:'SurgicalConsole',file:'model/console.sysml',
+ summary:'Where the surgeon sits. It shows the 3D view and turns hand and foot movements into commands for the robot.',
+ does:['Show the surgeon a 3D view of the site','Read the surgeon’s hand and foot inputs','Only allow motion while the surgeon is looking in'],
+ children:['viewer','hands','pedals'],links:['cart','compute','vision']});
+add('cart',{name:'Patient Cart (Robot)',short:'Patient Cart',kind:'Subsystem',parent:'sys',icon:'robot',sysml:'PatientCart',file:'model/cart.sysml',
+ summary:'The robot beside the patient. Its arms hold the camera and instruments and move them as the surgeon commands.',
+ does:['Hold instruments steady at the incision point','Move instruments as commanded','Stop and hold position if a fault is detected'],
+ children:['arms','instr','safety'],links:['console','compute','integ']});
+add('vision',{name:'Vision & Imaging',kind:'Subsystem',parent:'sys',icon:'camera',sysml:'VisionTower',file:'model/vision.sysml',
+ summary:'The camera and image processing that let the surgeon and OR team see inside the patient.',
+ does:['Capture stereo video from inside the body','Process and display the image with low delay','Show the same view to the OR team'],
+ children:['scope','imgproc','orDisplay'],links:['console','cart']});
+add('compute',{name:'Compute & Software',kind:'Subsystem',parent:'sys',icon:'cpu',sysml:'ControlComputer',file:'model/software.sysml',
+ summary:'The computers and software that translate surgeon commands into safe robot motion.',
+ does:['Compute arm motion from surgeon input','Watch for faults and trigger a safe stop','Record events for later review'],
+ children:['motion','safesw','log'],links:['console','cart']});
+add('integ',{name:'System Integration',kind:'Subsystem',parent:'sys',icon:'net',sysml:'SystemIntegration',file:'model/integration.sysml',
+ summary:'The cables, network and power that tie the units together into one system.',
+ does:['Carry commands and video between units','Supply and back up electrical power'],
+ children:['network','power'],links:['console','cart','vision']});
+const comp=(id,parent,name,icon,summary,does)=>add(id,{name,kind:'Component',parent,icon,summary,does,sysml:N[parent].sysml+'::'+name.replace(/[^A-Za-z]/g,''),file:N[parent].file});
+comp('viewer','console','3D Viewer','monitor','A stereo viewer the surgeon looks into. A head sensor checks the surgeon is present.',['Show left and right images to each eye','Detect when the surgeon’s head is in place']);
+comp('hands','console','Hand Controllers','user','Two grips the surgeon moves to steer the instruments.',['Measure hand position and grip','Scale large hand motion into small instrument motion','Filter out hand tremor']);
+comp('pedals','console','Foot Pedals','gear','Pedals to switch camera control, clutch the hands and fire energy.',['Switch between camera and instrument control','Activate energy only while pressed']);
+comp('arms','cart','Robotic Arms','robot','Four jointed arms that hold the camera and instruments around a fixed pivot point.',['Position instruments around the incision','Keep the pivot point fixed at the body wall','Report joint positions to the computer']);
+comp('instr','cart','Instruments','box','Interchangeable wristed tools such as graspers, scissors and needle drivers.',['Grip, cut and suture tissue','Bend like a wrist inside the body','Track how many times each tool has been used']);
+comp('safety','cart','Controls & Safety','shield','Brakes, emergency stop and position monitors on the cart.',['Brake the arms on power loss','Stop all motion on emergency stop','Cross-check arm position on two channels']);
+comp('scope','vision','Endoscope Camera','camera','A stereo camera inserted through a small port.',['Capture high-definition stereo video','Light the surgical site']);
+comp('imgproc','vision','Image Processor','cpu','Processes video and sends it to the viewer and OR screen.',['Process video with very low delay','Detect loss of video signal']);
+comp('orDisplay','vision','OR Display','monitor','A large screen so the whole team sees the procedure.',['Mirror the surgeon’s view for the team']);
+comp('motion','compute','Motion Software','cpu','Turns hand movement into arm movement, with limits on speed and force.',['Map hand motion to instrument motion','Limit speed and force','Avoid collisions between arms']);
+comp('safesw','compute','Safety Monitor','shield','An independent watchdog that stops the robot if the main software misbehaves.',['Check the main software is alive','Trigger a safe stop on any fault']);
+comp('log','compute','Event Recorder','file','Keeps a record of commands, alarms and faults.',['Record alarms and faults with time stamps']);
+comp('network','integ','Data Network','net','The wired links between console, cart and vision tower.',['Carry commands with guaranteed timing','Carry video between units']);
+comp('power','integ','Power Distribution','plug','Mains power, isolation and battery backup.',['Isolate the patient from mains power','Keep the system running briefly on battery']);
+
+const H=[
+ {id:'H1',title:'Arm moves when it should not',plain:'A robot arm could move without the surgeon commanding it and injure the patient.',sev:'High',parts:['arms','motion','safety'],
+  ctl:[['Arm position is checked on two independent channels','safety','Fault-injection test on both channels','Passed'],['Motion is allowed only while the surgeon’s head is in the viewer','viewer','Head-sensor removal test','Passed']]},
+ {id:'H2',title:'Surgeon loses the video picture',plain:'If the image freezes or goes black, the surgeon could move instruments without seeing them.',sev:'High',parts:['scope','imgproc','network'],
+  ctl:[['Instruments freeze in place if video is lost','imgproc','Video-cut test during simulated procedure','Passed'],['A second video path takes over','network','Redundant-path switchover test','Running']]},
+ {id:'H3',title:'Too much force on tissue',plain:'An instrument could press or pull harder than intended and damage tissue.',sev:'Medium',parts:['instr','motion'],
+  ctl:[['Software limits grip and pull force','motion','Force bench test on tissue model','Running']]},
+ {id:'H4',title:'Arms collide with each other',plain:'Two arms could bump outside the patient and jolt an instrument inside.',sev:'Medium',parts:['arms','motion'],
+  ctl:[['Software keeps arms apart and warns before contact','motion','Collision scenario simulation','Planned']]},
+ {id:'H5',title:'Electric shock',plain:'Current could leak from the equipment to the patient or staff.',sev:'High',parts:['power','instr'],
+  ctl:[['Patient-connected parts are electrically isolated','power','Electrical safety tests to IEC 60601-1','Passed']]},
+ {id:'H6',title:'Software stops responding',plain:'If the control software hangs, the robot might not respond to the surgeon.',sev:'Medium',parts:['motion','safesw'],
+  ctl:[['Independent watchdog triggers a safe stop','safesw','Watchdog timeout test','Passed'],['Event recorder keeps a trace for review','log','Log review procedure','Planned']]}
+];
+const WF=[
+ {t:'Prepare',who:'OR team',d:'Cover the arms in sterile drapes, attach instruments and check the system.',parts:['arms','instr','safety']},
+ {t:'Position',who:'OR team',d:'Roll the patient cart to the table and dock the arms to the ports.',parts:['cart','arms','scope']},
+ {t:'Operate',who:'Surgeon',d:'The surgeon sits at the console and controls the instruments while watching the 3D view.',parts:['console','hands','viewer','motion','orDisplay']},
+ {t:'Finish',who:'OR team',d:'Remove instruments, undock the arms and send tools for cleaning.',parts:['instr','arms','log']}
+];
+const STD=[
+ ['ISO 14971','Risk management','Every risk on the Risks page comes from the model’s hazard analysis.','risks'],
+ ['IEC 62304','Software life cycle','Software parts and their checks are traced in the model.','node-compute'],
+ ['IEC 60601-1','Electrical safety','Power and isolation design and tests.','node-power'],
+ ['IEC 80601-2-77','Robotically assisted surgical equipment','Arm motion and safe-stop behaviour.','node-cart'],
+ ['ISO/IEC/IEEE 42010','Architecture description','Each viewpoint here is one of the model’s views.','viewpoints']
+];
+const VP=[
+ {id:'clinical',t:'Clinical',s:'Use, workflow, and outcomes',i:'user'},
+ {id:'functional',t:'Functional',s:'What the system does',i:'flow'},
+ {id:'architecture',t:'Architecture',s:'How it is structured',i:'layers'},
+ {id:'safety',t:'Safety & Risk',s:'Hazards and controls',i:'shield'},
+ {id:'verification',t:'Verification',s:'How it is validated',i:'check'}
+];
+
+/* helpers */
+const nm=id=>N[id].short||N[id].name;
+const under=(id,root)=>{let p=id;while(p){if(p===root)return true;p=N[p].parent}return false};
+const risksFor=id=>H.filter(h=>h.parts.some(p=>under(p,id)));
+const checks=id=>H.flatMap(h=>h.ctl.filter(c=>!id||under(c[1],id)||(id!=='sys'&&h.parts.some(p=>under(p,id))&&false)).map(c=>({h,c})));
+const level=id=>N[id].kind==='System'?0:N[id].kind==='Subsystem'?1:2;
+const link=(id,cls='chip')=>`<button class="${cls}" data-go="node-${id}">${ic(N[id].icon)}${esc(nm(id))}</button>`;
+
+/* ---------- state & routing ---------- */
+let open=JSON.parse((()=>{try{return localStorage.getItem('mdc-open')}catch(e){return null}})()||'{"hier":true,"cart":true}');
+let wfStep=2, thread=[];
+const go=h=>{location.hash=h};
+const route=()=>{const h=(location.hash||'#overview').slice(1);return h};
+
+function topnav(r){
+ const items=[['overview','Overview','home'],['explore','Explore','layers'],['viewpoints','Viewpoints','grid'],['ask','Ask','chat']];
+ const cur=r==='overview'?'overview':r==='ask'?'ask':(r.startsWith('view')||r==='viewpoints'||r==='risks'||r==='workflow'||r==='verification')?'viewpoints':'explore';
+ document.getElementById('topnav').innerHTML=items.map(([h,t,i])=>`<button data-go="${h}" aria-current="${cur===h}">${ic(i)}<span>${t}</span></button>`).join('');
+}
+
+function side(r){
+ const cur=r.startsWith('node-')?r.slice(5):null;
+ const it=(h,t,i,on,tw,small)=>`<li><div class="row${small?' small':''}">${tw||'<span class="tw ph"></span>'}<button class="item" data-go="${h}" aria-current="${on}">${ic(i)}<span>${esc(t)}</span></button></div>`;
+ const twb=(k)=>`<button class="tw" data-tog="${k}" aria-expanded="${!!open[k]}" aria-label="Expand">${ic('chev')}</button>`;
+ const sub=N.sys.children.map(s=>it('node-'+s,N[s].name,N[s].icon,cur===s,twb(s),true)+(open[s]?`<ul class="tree">${N[s].children.map(c=>it('node-'+c,N[c].name,'box',cur===c,null,true)+'</li>').join('')}</ul>`:'')+'</li>').join('');
+ document.getElementById('side').innerHTML=`<div class="sys">${ic('robot')}Surgical Robotic System</div><ul class="tree">
+  ${it('overview','System Overview','home',r==='overview')}</li>
+  ${it('workflow','Clinical Workflow','clip',r==='workflow'||r==='view-clinical')}</li>
+  ${it('explore','System Hierarchy','layers',r==='explore'||r==='node-sys',twb('hier'))}${open.hier?`<ul class="tree">${sub}</ul>`:''}</li>
+  ${it('risks','Risks & Safety','shield',r==='risks'||r==='view-safety')}</li>
+  ${it('verification','Verification & Validation','check',r==='verification'||r==='view-verification')}</li>
+  ${it('regulatory','Regulatory & Standards','file',r==='regulatory')}</li></ul>`;
+}
+
+function stepper(lv,id){
+ const sub=id&&lv>=1?(lv===1?id:N[id].parent):null;
+ const tgt=['overview','explore',sub?'node-'+sub:'explore'];
+ return `<div class="steps" aria-label="Level">${['System','Subsystems','Components'].map((t,i)=>`<button data-go="${tgt[i]}" class="${i===lv?'on':i<lv?'done':''}"><span class="dot"></span>${t}</button>`).join('')}</div>`;
+}
+function crumbs(id){const a=[];let p=id;while(p){a.unshift(p);p=N[p].parent}
+ return `<div class="crumbs">${a.map((x,i)=>i<a.length-1?`<button data-go="${x==='sys'?'overview':'node-'+x}">${esc(nm(x))}</button>›`:`<span>${esc(nm(x))}</span>`).join(' ')}</div>`}
+
+/* ---------- illustration ---------- */
+const pill=(x,y,w,t1,t2)=>`<g class="pill"><rect x="${x-w/2}" y="${y}" width="${w}" height="${t2?50:34}" rx="17" fill="var(--tealSoft)"/><text x="${x}" y="${y+22}" text-anchor="middle" font-family="Inter" font-weight="600" font-size="15" fill="var(--ink)">${t1}</text>${t2?`<text x="${x}" y="${y+40}" text-anchor="middle" font-family="Inter" font-weight="600" font-size="15" fill="var(--ink)">${t2}</text>`:''}</g>`;
+const scene=`<svg viewBox="0 0 760 360" role="img" aria-label="The three main units: surgical console, patient cart and vision tower">
+<defs><linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2868a"/><stop offset="1" stop-color="#6e1f2b"/></linearGradient>
+<linearGradient id="drape" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58a6f0"/><stop offset="1" stop-color="#2a7bd0"/></linearGradient>
+<linearGradient id="met" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--metal2)"/><stop offset="1" stop-color="var(--metal)"/></linearGradient></defs>
+<ellipse cx="380" cy="338" rx="360" ry="14" fill="var(--soft)"/>
+<g class="hot" tabindex="0" role="link" aria-label="Surgical Console" data-go="node-console">
+ <path d="M30 330V170q0-30 30-34l70-8q24 0 26 26v176z" fill="url(#met)" stroke="var(--shade)"/>
+ <path d="M130 128q24 0 26 26v176h-26z" fill="var(--shade)" opacity=".5"/>
+ <rect x="40" y="200" width="12" height="40" rx="6" fill="#2a7bd0"/>
+ <g transform="rotate(-8 175 150)"><rect x="120" y="105" width="120" height="84" rx="8" fill="#26303f"/><rect x="127" y="112" width="106" height="70" rx="4" fill="url(#scr)"/><circle cx="180" cy="147" r="20" fill="#3a0d16" opacity=".55"/></g>
+ <rect x="165" y="230" width="90" height="12" rx="6" fill="var(--metal)" stroke="var(--shade)"/>
+ <path d="M150 330l12-70h80l8 70z" fill="#5a6577"/><rect x="140" y="258" width="110" height="18" rx="9" fill="#6f7a8c"/>
+ <circle cx="148" cy="148" r="20" fill="#f1c6a6"/><path d="M128 146q2-24 22-24t22 22q-20-8-44 2z" fill="#2a7bd0"/>
+ <path d="M112 270q-6-80 30-104 26-6 40 12l26 54h-18l-12-20v60z" fill="#3b8de0"/><path d="M178 210l40 22" stroke="#3b8de0" stroke-width="16" stroke-linecap="round"/>
+ <path d="M140 270h40l40 50h-20l-30-30h-30z" fill="#2a7bd0"/>
+ <line x1="120" y1="88" x2="150" y2="125" stroke="var(--teal)" stroke-width="2"/><circle cx="150" cy="125" r="4" fill="var(--teal)"/>
+ ${pill(118,54,150,'Surgical Console')}
+</g>
+<g class="hot" tabindex="0" role="link" aria-label="Patient Cart (Robot)" data-go="node-cart">
+ <path d="M290 300q10-34 90-36t90 36v30H290z" fill="url(#drape)"/><path d="M290 330v-30q60 14 180 0v30z" fill="#1f6cc0"/>
+ <rect x="368" y="112" width="24" height="60" fill="url(#met)" stroke="var(--shade)"/>
+ <rect x="300" y="100" width="160" height="22" rx="11" fill="url(#met)" stroke="var(--shade)"/><rect x="364" y="94" width="32" height="34" rx="6" fill="#3a4658"/>
+ ${[[310,-1,1.6],[350,-1,1],[410,1,1],[450,1,1.6]].map(([x,s,k])=>`<path d="M${x} 122l${-14*s*k} 40l${8*s} 30" stroke="url(#met)" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M${x} 122l${-14*s*k} 40l${8*s} 30" stroke="var(--shade)" stroke-width="1" fill="none" opacity=".7"/><circle cx="${x-14*s*k}" cy="162" r="6" fill="#3a4658"/><rect x="${x-14*s*k+8*s-5}" y="190" width="10" height="34" rx="4" fill="#cfd8e3" stroke="var(--shade)"/><line x1="${x-14*s*k+8*s}" y1="224" x2="${380+(x-380)*.15}" y2="282" stroke="#4b5566" stroke-width="3"/><rect x="${x-14*s*k+8*s-3}" y="200" width="6" height="8" fill="#2a7bd0"/>`).join('')}
+ <line x1="380" y1="62" x2="380" y2="94" stroke="var(--teal)" stroke-width="2"/><circle cx="380" cy="94" r="4" fill="var(--teal)"/>
+ ${pill(380,12,150,'Patient Cart','(Robot)')}
+</g>
+<g class="hot" tabindex="0" role="link" aria-label="Vision and Imaging" data-go="node-vision">
+ <rect x="560" y="180" width="110" height="140" rx="8" fill="url(#met)" stroke="var(--shade)"/>
+ ${[196,226,256].map(y=>`<rect x="572" y="${y}" width="86" height="22" rx="3" fill="#cfd8e3" stroke="var(--shade)"/><circle cx="645" cy="${y+11}" r="3" fill="#2a7bd0"/>`).join('')}
+ <rect x="604" y="150" width="22" height="30" fill="#6f7a8c"/>
+ <rect x="545" y="70" width="140" height="88" rx="8" fill="#26303f"/><rect x="552" y="77" width="126" height="74" rx="4" fill="url(#scr)"/><circle cx="615" cy="114" r="22" fill="#3a0d16" opacity=".5"/>
+ <rect x="556" y="320" width="118" height="8" rx="4" fill="#5a6577"/><circle cx="566" cy="332" r="6" fill="#3a4658"/><circle cx="664" cy="332" r="6" fill="#3a4658"/>
+ <line x1="640" y1="40" x2="620" y2="72" stroke="var(--teal)" stroke-width="2"/><circle cx="620" cy="72" r="4" fill="var(--teal)"/>
+ ${pill(650,6,160,'Vision &amp; Imaging')}
+</g></svg>`;
+
+/* ---------- pages ---------- */
+function overview(){
+ return `<div class="head"><div><div class="eyebrow">System overview</div><h1>Surgical Robotic System</h1><p class="lede">${esc(N.sys.summary)}</p></div>${stepper(0)}</div>
+ <div class="hero"><div class="stage">${scene}<p class="hint">Select a unit to look inside it.</p></div>
+ <div class="glance"><h2>At a glance</h2>
+ ${[['target','Purpose','Precision, control, and better visualization'],['users','Primary users','Surgeon, OR team'],['gear','Key parts','Console, robot, imaging, software'],['shield','Intended use','Minimally invasive surgical procedures']].map(([i,b,s])=>`<div class="fact"><span class="ic">${ic(i)}</span><div><b>${b}</b><span>${s}</span></div></div>`).join('')}
+ </div></div>
+ <div class="sec"><h2>Explore by viewpoint</h2>${vpCards()}</div>
+ <div class="foot"><button class="cta" data-go="explore">Next: explore subsystems ${ic('arrow')}</button></div>
+ <p class="note" style="margin-top:18px">Sample model for this prototype. It does not describe a real device.</p>`;
+}
+const vpCards=()=>`<div class="cards">${VP.map(v=>`<button class="card" data-go="view-${v.id}">${ic(v.i)}<div><b>${v.t}</b><span>${v.s}</span></div>${ic('chev','i go')}</button>`).join('')}</div>`;
+
+function explore(){
+ return `<div class="head"><div><div class="eyebrow">System hierarchy</div><h1>Five subsystems</h1><p class="lede">The system is split into five parts. Pick one to see what it does, what it is made of and how its risks are handled.</p></div>${stepper(1)}</div>
+ <div class="cards sec" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">${N.sys.children.map(id=>{const n=N[id],r=risksFor(id).length;return `<button class="card" data-go="node-${id}">${ic(n.icon)}<div><b>${esc(n.name)}</b><span>${esc(n.summary)}</span><span style="margin-top:8px">${n.children.length} parts · ${r} risk${r===1?'':'s'}</span></div></button>`}).join('')}</div>`;
+}
+
+function node(id){
+ const n=N[id];if(!n)return explore();
+ if(id==='sys')return overview();
+ const lv=level(id),rs=risksFor(id),ck=H.flatMap(h=>h.ctl.filter(c=>under(c[1],id)));
+ const st=s=>ck.filter(c=>c[3]===s).length;
+ return `${crumbs(id)}<div class="head"><div><div class="eyebrow">${n.kind}</div><h1>${esc(n.name)}</h1><p class="lede">${esc(n.summary)}</p></div>${stepper(lv,id)}</div>
+ <div class="grid2"><div style="display:grid;gap:20px;align-content:start">
+  <section class="panel"><h3>${ic('target')}What it does</h3><ul class="does">${n.does.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></section>
+  ${n.children.length?`<section><h2 style="margin:6px 0 12px">Made of</h2><div class="cards">${n.children.map(c=>`<button class="card" data-go="node-${c}">${ic(N[c].icon)}<div><b>${esc(N[c].name)}</b><span>${esc(N[c].summary)}</span></div></button>`).join('')}</div></section>`:''}
+  ${lv===2?`<section class="panel"><h3>${ic('layers')}Part of</h3><div class="chips">${link(n.parent)}</div><p class="note" style="margin-top:10px">Other parts here: ${N[n.parent].children.filter(c=>c!==id).map(c=>esc(nm(c))).join(', ')}</p></section>`:''}
+ </div><div style="display:grid;gap:20px;align-content:start">
+  <section class="panel"><h3>${ic('alert')}Risks</h3>${rs.length?`<div style="display:grid;gap:10px">${rs.map(h=>`<button class="card" data-go="risk-${h.id}" style="min-height:0;padding:12px"><div style="flex:1"><b>${esc(h.title)}</b></div><span class="tag ${h.sev}">${h.sev}</span></button>`).join('')}</div>`:'<p class="note">No risks traced to this part.</p>'}</section>
+  <section class="panel"><h3>${ic('check')}How we know it works</h3>${ck.length?`<p><span class="big">${st('Passed')}</span> of ${ck.length} checks passed</p><div class="track" style="margin:12px 0"><i style="width:${st('Passed')/ck.length*100}%;background:var(--grn)"></i><i style="width:${st('Running')/ck.length*100}%;background:var(--amb)"></i></div><p class="note">${st('Running')} running · ${st('Planned')} planned</p>`:'<p class="note">No checks are attached directly to this part.</p>'}</section>
+  ${n.links.length?`<section class="panel"><h3>${ic('net')}Connects to</h3><div class="chips">${n.links.map(l=>link(l)).join('')}</div></section>`:''}
+ </div></div>
+ <details class="eng"><summary>Engineering details</summary><dl><dt>Model element</dt><dd>${esc(n.sysml)}</dd><dt>Source file</dt><dd>${esc(n.file)}</dd><dt>MEMO kind</dt><dd>${n.kind==='Component'?'part (component)':n.kind==='Subsystem'?'part (subsystem)':'part (system of interest)'}</dd></dl></details>`;
+}
+
+function riskCard(h){
+ return `<article class="risk" id="r-${h.id}"><header><span class="tag ${h.sev}">${h.sev} severity</span><h3>${esc(h.title)}</h3><span class="note">${h.id}</span></header><p>${esc(h.plain)}</p>
+ ${h.ctl.map(c=>`<div class="flow"><div><small>We prevent it by</small>${esc(c[0])} <button class="chip" data-go="node-${c[1]}" style="min-height:30px;margin-top:4px">${esc(nm(c[1]))}</button></div><span class="arr">${ic('arrow')}</span><div><small>We prove it with</small>${esc(c[2])} <span class="tag ${c[3]}">${c[3]}</span></div></div>`).join('')}
+ <p class="note" style="margin-top:8px">Affects: ${h.parts.map(p=>`<button class="chip" data-go="node-${p}" style="min-height:30px">${esc(nm(p))}</button>`).join(' ')}</p></article>`;
+}
+
+function view(v,focus){
+ const V=VP.find(x=>x.id===v)||VP[0];
+ const head=(t,l)=>`<div class="eyebrow">Viewpoint · ${V.t}</div><h1>${t}</h1><p class="lede">${l}</p>`;
+ if(v==='clinical'){const s=WF[wfStep];return head('How it is used in surgery','Four steps, from setting up the room to sending tools for cleaning. Select a step to see who does it and which parts are involved.')+
+  `<div class="wf">${WF.map((w,i)=>`<button data-wf="${i}" aria-pressed="${i===wfStep}"><span class="n">${i+1}</span><b>${w.t}</b><span>${w.who}</span></button>`).join('')}</div>
+  <section class="panel" style="margin-top:16px"><h3>${ic('users')}${s.t} · ${s.who}</h3><p style="margin-bottom:14px">${esc(s.d)}</p><div class="chips">${s.parts.map(p=>link(p)).join('')}</div></section>`}
+ if(v==='functional'){const G=[['See','camera',['scope','imgproc','viewer','orDisplay']],['Command','user',['hands','pedals','viewer']],['Move','robot',['arms','instr','motion']],['Protect','shield',['safety','safesw','power']],['Connect','net',['network','log']]];
+  return head('What the system does','Five plain jobs. Each lists the parts that carry it out.')+`<div style="display:grid;gap:14px;margin-top:24px">${G.map(([t,i,ps])=>`<section class="panel"><h3>${ic(i)}${t}</h3><div style="display:grid;gap:8px">${ps.map(p=>`<div style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center"><span style="flex:1 1 260px">${esc(N[p].does[0])}</span>${link(p)}</div>`).join('')}</div></section>`).join('')}</div>`}
+ if(v==='architecture'){const B={console:[20,40],cart:[460,40],vision:[20,250],compute:[240,145],integ:[460,250]};const W=[['console','compute','Commands'],['compute','cart','Motion'],['vision','console','3D video'],['integ','cart','Power'],['integ','vision','Network']];
+  const cx=id=>B[id][0]+90,cy=id=>B[id][1]+38;
+  return head('How it is structured','Five subsystems and the main things that flow between them. Select a block to open it.')+`<div class="diagram"><svg viewBox="0 0 660 340">${W.map(([a,b,t])=>`<path class="wire" d="M${cx(a)} ${cy(a)}L${cx(b)} ${cy(b)}"/><text class="wlab" x="${(cx(a)+cx(b))/2}" y="${(cy(a)+cy(b))/2-8}" text-anchor="middle">${t}</text>`).join('')}
+  ${Object.entries(B).map(([id,[x,y]])=>`<g class="blk" tabindex="0" role="link" data-go="node-${id}"><rect x="${x}" y="${y}" width="180" height="76" rx="14"/><text x="${x+90}" y="${y+34}" text-anchor="middle">${esc(nm(id))}</text><text class="s" x="${x+90}" y="${y+54}" text-anchor="middle">${N[id].children.length} parts</text></g>`).join('')}</svg></div>`}
+ if(v==='safety'){const c={High:0,Medium:0,Low:0};H.forEach(h=>c[h.sev]++);
+  return head('Hazards and how they are controlled','Each risk reads left to right: what could go wrong, how the design prevents it, and how that was proven.')+
+  `<div class="kpis"><div class="kpi"><span>Risks identified</span><div class="big">${H.length}</div></div><div class="kpi"><span>High severity</span><div class="big" style="color:var(--red)">${c.High}</div></div><div class="kpi"><span>Controls in place</span><div class="big">${H.reduce((a,h)=>a+h.ctl.length,0)}</div></div></div><div class="chain">${H.map(riskCard).join('')}</div>`}
+ if(v==='verification'){const all=H.flatMap(h=>h.ctl),n=s=>all.filter(c=>c[3]===s).length;
+  return head(`${n('Passed')} of ${all.length} safety checks passed`,'Progress of the checks that prove each risk control works, by subsystem.')+
+  `<div class="legend"><span><i style="background:var(--grn)"></i>Passed</span><span><i style="background:var(--amb)"></i>Running</span><span><i style="background:var(--shade)"></i>Planned</span></div>
+  <div class="bars">${N.sys.children.map(s=>{const k=all.filter(c=>under(c[1],s));if(!k.length)return `<div class="bar"><button data-go="node-${s}">${esc(nm(s))}</button><div class="track"></div><span class="note">no checks</span></div>`;const f=x=>k.filter(c=>c[3]===x).length/k.length*100;return `<div class="bar"><button data-go="node-${s}">${esc(nm(s))}</button><div class="track"><i style="width:${f('Passed')}%;background:var(--grn)"></i><i style="width:${f('Running')}%;background:var(--amb)"></i><i style="width:${f('Planned')}%;background:var(--shade)"></i></div><span>${k.filter(c=>c[3]==='Passed').length}/${k.length}</span></div>`}).join('')}</div>
+  <div class="sec"><h2>All checks</h2><div style="display:grid;gap:8px">${H.flatMap(h=>h.ctl.map(c=>`<div class="flow" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${esc(c[2])}</b><small style="font-weight:400">For: ${esc(h.title)} · ${esc(nm(c[1]))}</small></div><span class="tag ${c[3]}">${c[3]}</span></div>`)).join('')}</div></div>`}
+}
+
+function viewpoints(){return `<div class="eyebrow">Viewpoints</div><h1>Look at the system one way at a time</h1><p class="lede">Each viewpoint answers one question and hides everything else.</p><div class="sec">${vpCards()}</div>`}
+
+function regulatory(){return `<div class="eyebrow">Regulatory &amp; standards</div><h1>Standards this model follows</h1><p class="lede">Where each standard shows up in this companion.</p>
+ <div style="display:grid;gap:12px;margin-top:24px">${STD.map(([c,t,d,h])=>`<button class="card" data-go="${h}">${ic('file')}<div><b>${c} · ${t}</b><span>${d}</span></div>${ic('chev','i go')}</button>`).join('')}</div>`}
+
+/* ---------- ask (search over the model, no AI) ---------- */
+const SUG=['What are the biggest risks?','What is the patient cart made of?','How do we know the arms are safe?','What happens if the video is lost?','Who uses the console?'];
+function findNode(q){const s=q.toLowerCase();let best=null,bl=0;for(const n of Object.values(N)){for(const k of [n.name,n.short,n.name.replace(/\(.*\)/,'')].filter(Boolean)){const kk=k.toLowerCase().trim();const words=kk.split(/[^a-z0-9]+/).filter(w=>w.length>3);if(s.includes(kk)&&kk.length>bl){best=n;bl=kk.length}else if(words.some(w=>s.includes(w.replace(/s$/,'')))&&bl<4){best=n;bl=3}}}return best}
+function answer(q){
+ const s=q.toLowerCase(),n=findNode(q);
+ const hz=H.filter(h=>s.split(/\W+/).filter(w=>w.length>3).some(w=>(h.title+' '+h.plain).toLowerCase().includes(w)));
+ if(/what happens|if .* (lost|fail|stop)|goes wrong/.test(s)&&hz.length){const h=hz[0];return `<p><b>${esc(h.title)}.</b> ${esc(h.plain)}</p><p>The design handles it like this:</p><ul class="does">${h.ctl.map(c=>`<li>${esc(c[0])} <span class="tag ${c[3]}">${c[3]}</span></li>`).join('')}</ul><div class="chips"><button class="chip" data-go="risk-${h.id}">${ic('shield')}Open this risk</button></div>`}
+ if(/risk|hazard|danger|harm/.test(s)){const rs=(n&&n.id!=='sys'?risksFor(n.id):H.filter(h=>h.sev==='High'));return `<p>${n&&n.id!=='sys'?`Risks traced to <b>${esc(nm(n.id))}</b>`:'The high-severity risks'}:</p><ul class="does">${rs.map(h=>`<li><b>${esc(h.title)}</b> <span class="tag ${h.sev}">${h.sev}</span></li>`).join('')}</ul><div class="chips"><button class="chip" data-go="risks">${ic('shield')}See all risks</button></div>`}
+ if(/test|verif|prove|know|valid|safe/.test(s)&&n){const ck=H.flatMap(h=>h.ctl.filter(c=>under(c[1],n.id)||h.parts.some(p=>under(p,n.id))));return ck.length?`<p>Checks that cover <b>${esc(nm(n.id))}</b>:</p><ul class="does">${ck.map(c=>`<li>${esc(c[2])} <span class="tag ${c[3]}">${c[3]}</span></li>`).join('')}</ul><div class="chips">${link(n.id)}</div>`:`<p>No checks are traced to ${esc(nm(n.id))} yet.</p>`}
+ if(/made of|parts|contain|inside|consist/.test(s)&&n&&n.children.length)return `<p><b>${esc(n.name)}</b> is made of:</p><div class="chips">${n.children.map(c=>link(c)).join('')}</div>`;
+ if(/who/.test(s)){const st=WF.filter(w=>n?w.parts.some(p=>under(p,n.id)||under(n.id,p)):true);return `<p>${n?`<b>${esc(nm(n.id))}</b> is used`:'The system is used'} during: ${st.map(w=>`<b>${w.t}</b> (${w.who})`).join(', ')}.</p><div class="chips"><button class="chip" data-go="workflow">${ic('clip')}Clinical workflow</button></div>`}
+ if(n)return `<p><b>${esc(n.name)}.</b> ${esc(n.summary)}</p><div class="chips">${link(n.id)}</div>`;
+ return `<p>I couldn’t match that to the model. Try naming a part, such as “robotic arms”, or a topic, such as “risks”.</p>`;
+}
+function ask(){return `<div class="eyebrow">Ask</div><h1>Ask about the system</h1><p class="lede">Ask in plain words. Answers come straight from the model, with links to the parts they mention.</p>
+ <form class="askbox" id="askf"><input id="askq" placeholder="For example: what is the patient cart made of?" autocomplete="off" aria-label="Your question"><button class="cta" type="submit">Ask</button></form>
+ <div class="sugg">${SUG.map(q=>`<button class="chip" data-ask="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+ <div class="thread" id="thread">${thread.map(([q,a])=>`<div class="q">${esc(q)}</div><div class="a">${a}</div>`).join('')}</div>
+ <p class="note" style="margin-top:18px">Prototype: questions are matched against the sample model by keywords. No AI is used.</p>`}
+
+/* ---------- render ---------- */
+function render(){
+ const r=route();let html;
+ if(r==='overview')html=overview();
+ else if(r==='explore')html=explore();
+ else if(r.startsWith('node-'))html=node(r.slice(5));
+ else if(r==='viewpoints')html=viewpoints();
+ else if(r.startsWith('view-'))html=view(r.slice(5));
+ else if(r==='workflow')html=view('clinical');
+ else if(r==='risks'||r.startsWith('risk-'))html=view('safety');
+ else if(r==='verification')html=view('verification');
+ else if(r==='regulatory')html=regulatory();
+ else if(r==='ask')html=ask();
+ else html=overview();
+ if(r.startsWith('node-')){let p=N[r.slice(5)]?.parent;open.hier=true;while(p&&p!=='sys'){open[p]=true;p=N[p].parent}if(N[r.slice(5)]?.kind==='Subsystem')open[r.slice(5)]=true}
+ topnav(r);side(r);
+ const m=document.getElementById('main');m.innerHTML=html;
+ document.body.classList.remove('nav');
+ if(r.startsWith('risk-')){const el=document.getElementById('r-'+r.slice(5));if(el){el.scrollIntoView({block:'center'});el.style.borderColor='var(--blue)'}}else window.scrollTo(0,0);
+ const af=document.getElementById('askf');if(af)af.addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('askq').value.trim();if(q)doAsk(q)});
+}
+function doAsk(q){thread.push([q,answer(q)]);render();const t=document.getElementById('thread');t.lastElementChild?.scrollIntoView({block:'nearest'});document.getElementById('askq')?.focus()}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-go],[data-tog],[data-wf],[data-ask]');if(!t)return;
+ if(t.dataset.tog){open[t.dataset.tog]=!open[t.dataset.tog];try{localStorage.setItem('mdc-open',JSON.stringify(open))}catch(_){}side(route());return}
+ if(t.dataset.wf){wfStep=+t.dataset.wf;render();return}
+ if(t.dataset.ask){doAsk(t.dataset.ask);return}
+ const h=t.dataset.go;if(document.getElementById('search').open)document.getElementById('search').close();
+ if(location.hash==='#'+h)render();else go(h);
+});
+document.addEventListener('keydown',e=>{
+ const t=e.target.closest?.('[role=link][data-go]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(t.dataset.go)}
+ if(e.key==='/'&&!/INPUT/.test(e.target.tagName)){e.preventDefault();openS()}
+});
+document.getElementById('menu').onclick=()=>document.body.classList.add('nav');
+document.getElementById('scrim').onclick=()=>document.body.classList.remove('nav');
+
+/* search dialog */
+const dlg=document.getElementById('search'),sq=document.getElementById('sq'),sres=document.getElementById('sres');
+const idx=[...Object.values(N).map(n=>({h:n.id==='sys'?'overview':'node-'+n.id,t:n.name,s:n.kind+(n.parent?' in '+nm(n.parent):''),i:n.icon,k:(n.name+' '+n.summary).toLowerCase()})),
+ ...H.map(h=>({h:'risk-'+h.id,t:h.title,s:h.sev+' severity risk',i:'alert',k:(h.title+' '+h.plain).toLowerCase()})),
+ ...VP.map(v=>({h:'view-'+v.id,t:v.t+' viewpoint',s:v.s,i:v.i,k:(v.t+' '+v.s).toLowerCase()}))];
+let sel=0;
+function drawS(){const q=sq.value.toLowerCase().trim();const r=(q?idx.filter(x=>q.split(/\s+/).every(w=>x.k.includes(w))):idx.slice(0,8)).slice(0,12);sel=Math.min(sel,Math.max(r.length-1,0));
+ sres.innerHTML=r.length?r.map((x,i)=>`<button data-go="${x.h}" class="${i===sel?'sel':''}">${ic(x.i)}<span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span></button>`).join(''):'<p class="note" style="padding:12px">Nothing found.</p>'}
+function openS(){sq.value='';sel=0;drawS();dlg.showModal();sq.focus()}
+document.getElementById('openSearch').onclick=openS;
+document.getElementById('sclose').onclick=()=>dlg.close();
+sq.addEventListener('input',()=>{sel=0;drawS()});
+sq.addEventListener('keydown',e=>{const b=sres.querySelectorAll('button');if(e.key==='ArrowDown'){sel=Math.min(sel+1,b.length-1);drawS();e.preventDefault()}if(e.key==='ArrowUp'){sel=Math.max(sel-1,0);drawS();e.preventDefault()}if(e.key==='Enter'&&b[sel]){b[sel].click()}});
+
+window.addEventListener('hashchange',render);
+render();
+}
+</script>
+</body>
+</html>

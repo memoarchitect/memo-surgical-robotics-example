@@ -257,31 +257,32 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 /* ---------- sample model (illustrative, not a real device) ---------- */
 const N={};
 const add=(id,o)=>{N[id]={id,children:[],links:[],does:[],...o}};
-add('sys',{name:'Surgical Robotic System',kind:'System',icon:'robot',sysml:'SurgicalRoboticSystem',file:'model/system.sysml',
+add('sys',{name:'Surgical Robotic System',kind:'System',icon:'robot',sysml:'memo_surgical_robot::SurgicalRobotSystem',file:'surgical-robotic-system/model/catalog/system.sysml',
  summary:'A computer-assisted surgical system that enables precise, stable, and minimally invasive procedures.',
  does:['Lets a surgeon operate through small incisions from a seated console','Scales and filters hand movement into steady instrument motion','Gives a magnified 3D view of the surgical site','Stops all motion safely if anything goes wrong'],
  children:['console','cart','vision','compute','integ']});
-add('console',{name:'Surgical Console',kind:'Subsystem',parent:'sys',icon:'monitor',sysml:'SurgicalConsole',file:'model/console.sysml',
+add('console',{name:'Surgical Console',kind:'Subsystem',parent:'sys',icon:'monitor',sysml:'memo_surgical_robot::SurgicalRobotSystem::surgicalConsole',file:'surgical-robotic-system/model/catalog/system.sysml',
  summary:'Where the surgeon sits. It shows the 3D view and turns hand and foot movements into commands for the robot.',
  does:['Show the surgeon a 3D view of the site','Read the surgeon’s hand and foot inputs','Only allow motion while the surgeon is looking in'],
  children:['viewer','hands','pedals'],links:['cart','compute','vision']});
-add('cart',{name:'Patient Cart (Robot)',short:'Patient Cart',kind:'Subsystem',parent:'sys',icon:'robot',sysml:'PatientCart',file:'model/cart.sysml',
+add('cart',{name:'Patient Cart (Robot)',short:'Patient Cart',kind:'Subsystem',parent:'sys',icon:'robot',sysml:'memo_surgical_robot::SurgicalRobotSystem::patientCart',file:'surgical-robotic-system/model/catalog/system.sysml',
  summary:'The robot beside the patient. Its arms hold the camera and instruments and move them as the surgeon commands.',
  does:['Hold instruments steady at the incision point','Move instruments as commanded','Stop and hold position if a fault is detected'],
  children:['arms','instr','safety'],links:['console','compute','integ']});
-add('vision',{name:'Vision & Imaging',kind:'Subsystem',parent:'sys',icon:'camera',sysml:'VisionTower',file:'model/vision.sysml',
+add('vision',{name:'Vision & Imaging',kind:'Subsystem',parent:'sys',icon:'camera',sysml:'memo_surgical_robot::SurgicalRobotSystem::visionAndImaging',file:'surgical-robotic-system/model/catalog/system.sysml',
  summary:'The camera and image processing that let the surgeon and OR team see inside the patient.',
  does:['Capture stereo video from inside the body','Process and display the image with low delay','Show the same view to the OR team'],
  children:['scope','imgproc','orDisplay'],links:['console','cart']});
-add('compute',{name:'Compute & Software',kind:'Subsystem',parent:'sys',icon:'cpu',sysml:'ControlComputer',file:'model/software.sysml',
+add('compute',{name:'Compute & Software',kind:'Subsystem',parent:'sys',icon:'cpu',sysml:'memo_surgical_robot::SurgicalRobotSystem::computeAndSoftware',file:'surgical-robotic-system/model/catalog/system.sysml',
  summary:'The computers and software that translate surgeon commands into safe robot motion.',
  does:['Compute arm motion from surgeon input','Watch for faults and trigger a safe stop','Record events for later review'],
  children:['motion','safesw','log'],links:['console','cart']});
-add('integ',{name:'System Integration',kind:'Subsystem',parent:'sys',icon:'net',sysml:'SystemIntegration',file:'model/integration.sysml',
+add('integ',{name:'System Integration',kind:'Subsystem',parent:'sys',icon:'net',sysml:'memo_surgical_robot::SurgicalRobotSystem::systemIntegration',file:'surgical-robotic-system/model/catalog/system.sysml',
  summary:'The cables, network and power that tie the units together into one system.',
  does:['Carry commands and video between units','Supply and back up electrical power'],
  children:['network','power'],links:['console','cart','vision']});
-const comp=(id,parent,name,icon,summary,does)=>add(id,{name,kind:'Component',parent,icon,summary,does,sysml:N[parent].sysml+'::'+name.replace(/[^A-Za-z]/g,''),file:N[parent].file});
+const SYS={viewer:'viewer3d',hands:'handControllers',pedals:'footPedals',arms:'roboticArms',instr:'instruments',safety:'controlsAndSafety',scope:'endoscopeCamera',imgproc:'imageProcessor',motion:'motionSoftware',safesw:'safetyMonitor',log:'eventRecorder',power:'powerDistribution',network:'(not yet modelled)'};
+const comp=(id,parent,name,icon,summary,does)=>add(id,{name,kind:'Component',parent,icon,summary,does,sysml:N[parent].sysml+'::'+(SYS[id]||id),file:N[parent].file});
 comp('viewer','console','3D Viewer','monitor','A stereo viewer the surgeon looks into. A head sensor checks the surgeon is present.',['Show left and right images to each eye','Detect when the surgeon’s head is in place']);
 comp('hands','console','Hand Controllers','user','Two grips the surgeon moves to steer the instruments.',['Measure hand position and grip','Scale large hand motion into small instrument motion','Filter out hand tremor']);
 comp('pedals','console','Foot Pedals','gear','Pedals to switch camera control, clutch the hands and fire energy.',['Switch between camera and instrument control','Activate energy only while pressed']);

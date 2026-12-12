@@ -1,0 +1,445 @@
+# memo.identity.yaml — element identity registry (auto-generated)
+# Assigned once and never reassigned. COMMIT THIS FILE: deleting it does
+# not regenerate the same identities, it mints new ones, and every
+# external reference to a shortId or uuid then points at nothing.
+# Entries for deleted elements are retained so their numbers stay retired.
+
+elements:
+  "robot_cell_family_project::projectBinding":
+    shortId: "PRJ-1"
+    uuid: "90eedd56-862d-5c37-9e25-1de54d95e271"
+  "robot_cell_family_shared::GraspEvent":
+    shortId: "INT-3"
+    uuid: "3fe7b66a-c2fb-51d3-9179-e69c80841459"
+  "robot_cell_family_shared::GraspEventPort":
+    shortId: "LGC-4"
+    uuid: "43c9dbcb-2c98-5fc8-a515-17b0b864e8dd"
+  "robot_cell_family_shared::PointCloud":
+    shortId: "INT-4"
+    uuid: "d79cb0a4-0712-5b8a-a105-383ca7344c9d"
+  "robot_cell_family_shared::PointCloudPort":
+    shortId: "LGC-5"
+    uuid: "6cd1449d-366d-5e7f-96e2-2108c0d67373"
+  "robot_cell_family_shared::RobotPose":
+    shortId: "INT-5"
+    uuid: "035bdfc7-24d8-5d69-a62f-845ca325bee6"
+  "robot_cell_family_shared::cellOperator":
+    shortId: "USR-1"
+    uuid: "a28a5f53-c9e1-5b9d-93cd-343561e0566d"
+  "robot_cell_family_shared::cellTechnician":
+    shortId: "USR-2"
+    uuid: "1f86fe8c-5f54-5f9d-a198-4bb90d5c4c76"
+  "robot_cell_family_sos::RoboticCell":
+    shortId: "SYS-8"
+    uuid: "da8724b1-4a2b-5f67-aaf4-b572a8b4ed68"
+  "robot_cell_family_sos::RoboticCell::manipulation":
+    shortId: "SYS-2:1"
+    uuid: "2b20c821-510d-5903-b115-378036d2632c"
+    retired: "MNP-1"
+  "robot_cell_family_sos::RoboticCell::navigation":
+    shortId: "SYS-5:1"
+    uuid: "336b2492-35fc-5841-9d09-7135a1083a3f"
+    retired: "NVG-1"
+  "robot_cell_family_sos::RoboticCell::perception":
+    shortId: "SYS-7:1"
+    uuid: "8556b382-2518-50d8-8ae1-79cf75dff4d3"
+    retired: "PRC-1"
+  "robot_cell_family_sos::robotCell":
+    shortId: "SYS-8:1"
+    uuid: "1ffe24b9-8326-5e45-9d84-0bd24aa26c4f"
+    retired: "RBT-1"
+  "robot_cell_family_sos::workpiece":
+    shortId: "SYS-9"
+    uuid: "084a518b-3af5-5d89-b69a-e3f45b3c50e4"
+  "robot_cell_family_sos_chains::wfMapGuidedPick":
+    shortId: "WFL-1"
+    uuid: "713583a3-7ac7-5248-82ed-4e8f4e6e9e9b"
+  "robot_cell_family_sos_chains::wfMapGuidedPick::scMapGuidedPick":
+    shortId: "OPR-1"
+    uuid: "4d9847fb-1f64-58f1-9356-1c005b31b023"
+  "robot_cell_family_sos_chains::wfMapGuidedPick::scMapGuidedPick::stepAcquire":
+    shortId: "ACT-1"
+    uuid: "d2dc1e61-52d5-58ab-a59b-74f48539a351"
+  "robot_cell_family_sos_chains::wfMapGuidedPick::scMapGuidedPick::stepBuildMap":
+    shortId: "ACT-2"
+    uuid: "af2e726f-d76b-504d-b19d-f1900c79b724"
+  "robot_cell_family_sos_chains::wfMapGuidedPick::scMapGuidedPick::stepGrasp":
+    shortId: "ACT-3"
+    uuid: "cde92060-28d2-5d96-a8ec-02321acfbe07"
+  "robot_cell_family_sos_chains::wfMapGuidedPick::scMapGuidedPick::stepTag":
+    shortId: "ACT-4"
+    uuid: "352ea0e4-f42f-5d1d-9574-634aaa887d9c"
+  "robot_cell_family_sos_icds::ManipulationToNavigationIcd":
+    shortId: "INT-1"
+    uuid: "9b2236d4-4d72-596c-8573-219a92fe86b2"
+  "robot_cell_family_sos_icds::ManipulationToNavigationIcd::consumer":
+    shortId: "LGC-4:1"
+    uuid: "159885be-8457-5b8a-9b17-0e48b0aab101"
+    retired: "GRS-1"
+  "robot_cell_family_sos_icds::ManipulationToNavigationIcd::provider":
+    shortId: "LGC-4:2"
+    uuid: "fae45eb9-5718-5818-8af8-fc51dc86b8df"
+    retired: "GRS-2"
+  "robot_cell_family_sos_icds::PerceptionToNavigationIcd":
+    shortId: "INT-2"
+    uuid: "25296ccf-1311-596e-af95-201383e09b5d"
+  "robot_cell_family_sos_icds::PerceptionToNavigationIcd::consumer":
+    shortId: "LGC-5:1"
+    uuid: "201d7327-4b2a-5428-b68a-dfe725663778"
+    retired: "PNT-1"
+  "robot_cell_family_sos_icds::PerceptionToNavigationIcd::provider":
+    shortId: "LGC-5:2"
+    uuid: "cfa6155d-78eb-5918-9e24-ef650aa40ecb"
+    retired: "PNT-2"
+  "robot_cell_family_sos_use_cases::ucPerformPickAndPlace":
+    shortId: "USE-3"
+    uuid: "123bdce0-cc65-5f96-8314-015c040b0c44"
+  "robot_cell_family_systems_manipulation_manipulation_system::CollisionAlert":
+    shortId: "INT-7"
+    uuid: "1ac96e86-7e05-5b19-9d36-a07b71f72625"
+  "robot_cell_family_systems_manipulation_manipulation_system::ForceSensingLink":
+    shortId: "PHY-6"
+    uuid: "b4035296-dd7f-59c2-b48f-5b158e06c029"
+  "robot_cell_family_systems_manipulation_manipulation_system::ForceSensingLink::sourcePort":
+    shortId: "PHY-5:1"
+    uuid: "601a3e2e-c1aa-53e9-9234-695cadf1dee6"
+  "robot_cell_family_systems_manipulation_manipulation_system::ForceSensingLink::targetPort":
+    shortId: "PHY-5:2"
+    uuid: "1cd17de3-4387-5df7-8fea-1a798bde405e"
+  "robot_cell_family_systems_manipulation_manipulation_system::ForceSignalPort":
+    shortId: "PHY-5"
+    uuid: "f8ce49ee-59da-5959-9b43-057e7eecf8a4"
+  "robot_cell_family_systems_manipulation_manipulation_system::JointCommand":
+    shortId: "INT-6"
+    uuid: "e72582a1-8cb7-5d9e-83f0-39432acc30d9"
+  "robot_cell_family_systems_manipulation_manipulation_system::ManipulatorSystem":
+    shortId: "SYS-2"
+    uuid: "cd712374-2dff-5e4d-8209-8113ecc24025"
+  "robot_cell_family_systems_manipulation_manipulation_system::ManipulatorSystem::armController":
+    shortId: "LGC-1"
+    uuid: "e42137bd-da25-5982-a8cf-26e031c81811"
+  "robot_cell_family_systems_manipulation_manipulation_system::ManipulatorSystem::armController::jointCommandLinkOut":
+    shortId: "LGC-13"
+    uuid: "5b7bfc1f-cd2b-5d3f-8778-ac86ed48e563"
+  "robot_cell_family_systems_manipulation_manipulation_system::ManipulatorSystem::endEffector":
+    shortId: "SBS-2"
+    uuid: "b49a5a08-861a-5acb-bb55-7d734a897d9e"
+  "robot_cell_family_systems_manipulation_manipulation_system::ManipulatorSystem::endEffector::forceSensor":
+    shortId: "LGC-12"
+    uuid: "75dc91da-b65f-5f8f-b867-3106da2775d2"
+  "robot_cell_family_systems_manipulation_manipulation_system::ManipulatorSystem::endEffector::gripperDrive":
+    shortId: "LGC-6"
+    uuid: "083ca5e8-a210-5d68-b82f-1b4601307d92"
+  "robot_cell_family_systems_manipulation_manipulation_system::ManipulatorSystem::jointDrives":
+    shortId: "SBS-1"
+    uuid: "17f82cab-1186-5b67-ac08-3b47d01c4a26"
+  "robot_cell_family_systems_manipulation_manipulation_system::ManipulatorSystem::jointDrives::brake":
+    shortId: "LGC-10"
+    uuid: "d3b5f585-7e87-5504-8616-dc11a93a4df7"
+  "robot_cell_family_systems_manipulation_manipulation_system::ManipulatorSystem::jointDrives::elbow":
+    shortId: "LGC-8"
+    uuid: "a1568174-7bc9-5814-a046-c3cbf2aef474"
+  "robot_cell_family_systems_manipulation_manipulation_system::ManipulatorSystem::jointDrives::jointCommandLinkIn":
+    shortId: "LGC-14"
+    uuid: "8e955305-a850-57c6-93e8-256a25206fcc"
+  "robot_cell_family_systems_manipulation_manipulation_system::ManipulatorSystem::jointDrives::shoulder":
+    shortId: "LGC-7"
+    uuid: "f616f6c7-6ad1-5ad4-a425-64171e050cb8"
+  "robot_cell_family_systems_manipulation_manipulation_system::ManipulatorSystem::jointDrives::wrist":
+    shortId: "LGC-9"
+    uuid: "4cbdae46-d9b5-5d8f-90f3-babcfc150c75"
+  "robot_cell_family_systems_manipulation_manipulation_system::ManipulatorSystem::jointDrives::wrist::jointCommandLinkIn":
+    shortId: "LGC-15"
+    uuid: "0b4ba298-76eb-59db-bc8d-a438b7865cc5"
+  "robot_cell_family_systems_manipulation_manipulation_system::ManipulatorSystem::pGraspEventOut":
+    shortId: "LGC-4:3"
+    uuid: "41c1abc5-8e4b-58b8-8ac9-e11ddb157886"
+    retired: "GRS-3"
+  "robot_cell_family_systems_manipulation_manipulation_system::ManipulatorSystem::safetyController":
+    shortId: "LGC-11"
+    uuid: "6d1541ed-5263-52f1-a676-051b54dca9a1"
+  "robot_cell_family_systems_manipulation_manipulation_system::ServoDriveLink":
+    shortId: "PHY-4"
+    uuid: "89830ef0-0376-5063-b4c0-02a60f10dca0"
+  "robot_cell_family_systems_manipulation_manipulation_system::ServoDriveLink::sourcePort":
+    shortId: "PHY-3:1"
+    uuid: "faf187c1-3dcc-502b-8c7b-29ea727a1736"
+  "robot_cell_family_systems_manipulation_manipulation_system::ServoDriveLink::targetPort":
+    shortId: "PHY-3:2"
+    uuid: "e5a1c65e-8216-5d29-8a02-a01d7aea1f3c"
+  "robot_cell_family_systems_manipulation_manipulation_system::ServoDrivePort":
+    shortId: "PHY-3"
+    uuid: "b80b3dda-8359-5571-8a5c-6c8f729c99da"
+  "robot_cell_family_systems_manipulation_manipulation_system::armFirmwareImage":
+    shortId: "SFT-8"
+    uuid: "c34e7936-689c-5eac-8007-6ec46a12eadd"
+  "robot_cell_family_systems_manipulation_manipulation_system::armHardware":
+    shortId: "PHY-1"
+    uuid: "f7cf47d6-5092-5091-b08e-e75f2c5df522"
+  "robot_cell_family_systems_manipulation_manipulation_system::armHardware::controllerBoard":
+    shortId: "ELC-1"
+    uuid: "347eabfa-058f-59ba-8227-f61c122ec871"
+  "robot_cell_family_systems_manipulation_manipulation_system::armHardware::controllerBoard::elbowDriveLinkOut":
+    shortId: "PHY-3:7"
+    uuid: "40492173-6892-5c11-b3a9-a1f7ad732e99"
+  "robot_cell_family_systems_manipulation_manipulation_system::armHardware::controllerBoard::forceSensingOut":
+    shortId: "PHY-5:3"
+    uuid: "6371199a-4644-5b96-86c1-bf5a6b5b369e"
+  "robot_cell_family_systems_manipulation_manipulation_system::armHardware::controllerBoard::shoulderDriveLinkOut":
+    shortId: "PHY-3:5"
+    uuid: "e541c454-544e-5d70-8db4-67de22911913"
+  "robot_cell_family_systems_manipulation_manipulation_system::armHardware::controllerBoard::wristDriveLinkOut":
+    shortId: "PHY-3:3"
+    uuid: "ec5d483b-b9fe-5570-b839-e677ab9ac7f7"
+  "robot_cell_family_systems_manipulation_manipulation_system::armHardware::elbowServo":
+    shortId: "ACT-6"
+    uuid: "d36c720f-0530-5d76-8527-cb52521a685b"
+  "robot_cell_family_systems_manipulation_manipulation_system::armHardware::elbowServo::elbowDriveLinkIn":
+    shortId: "PHY-3:8"
+    uuid: "07c11e72-512e-5bf3-b482-19edceee6c2b"
+  "robot_cell_family_systems_manipulation_manipulation_system::armHardware::gripperAssembly":
+    shortId: "PHY-2"
+    uuid: "469902a0-42bb-5c55-9f61-18984fb664bd"
+  "robot_cell_family_systems_manipulation_manipulation_system::armHardware::gripperAssembly::forceSensingIn":
+    shortId: "PHY-5:4"
+    uuid: "a7dd1af0-96b2-5813-9270-ac936dda3e66"
+  "robot_cell_family_systems_manipulation_manipulation_system::armHardware::gripperAssembly::forceTorqueSensor":
+    shortId: "SNS-1"
+    uuid: "a2d3d34d-a0d2-58cb-a35e-4cc33c75d935"
+  "robot_cell_family_systems_manipulation_manipulation_system::armHardware::gripperAssembly::forceTorqueSensor::forceSensingIn":
+    shortId: "PHY-5:5"
+    uuid: "2c86686e-bc1a-56b5-9c9d-b7072f84ba0b"
+  "robot_cell_family_systems_manipulation_manipulation_system::armHardware::shoulderServo":
+    shortId: "ACT-5"
+    uuid: "a1baa197-7501-5e57-8641-b63aeedc9670"
+  "robot_cell_family_systems_manipulation_manipulation_system::armHardware::shoulderServo::shoulderDriveLinkIn":
+    shortId: "PHY-3:6"
+    uuid: "b439696b-57c4-5abd-b6ad-c772d217e5a3"
+  "robot_cell_family_systems_manipulation_manipulation_system::armHardware::wristCable":
+    shortId: "CBL-1"
+    uuid: "dc888702-10dc-50df-9c12-a393d5b4f12e"
+  "robot_cell_family_systems_manipulation_manipulation_system::armHardware::wristServo":
+    shortId: "ACT-7"
+    uuid: "455ba270-8150-5cb0-b628-3c5df88eaa8c"
+  "robot_cell_family_systems_manipulation_manipulation_system::armHardware::wristServo::holdingBrake":
+    shortId: "ACT-8"
+    uuid: "7d23ef94-2e37-5cab-9f28-8b3e41751297"
+  "robot_cell_family_systems_manipulation_manipulation_system::armHardware::wristServo::wristDriveLinkIn":
+    shortId: "PHY-3:4"
+    uuid: "caa20b01-05de-51e6-8fd8-cf17c0c85386"
+  "robot_cell_family_systems_manipulation_manipulation_system::armSoftware":
+    shortId: "SFT-3"
+    uuid: "01818044-f0be-5abf-9ef8-c1b0b409c1ca"
+  "robot_cell_family_systems_manipulation_manipulation_system::armSoftware::gripperService":
+    shortId: "SFT-7"
+    uuid: "ca251026-a566-51f4-b7dd-7a4157723915"
+  "robot_cell_family_systems_manipulation_manipulation_system::armSoftware::rtos":
+    shortId: "SXX-1"
+    uuid: "6783e9ce-a0ce-5cec-9e3e-ecd58c475398"
+  "robot_cell_family_systems_manipulation_manipulation_system::armSoftware::safetyMonitor":
+    shortId: "SFT-6"
+    uuid: "b236ca91-c265-5e7b-942e-7d9ecdab68a2"
+  "robot_cell_family_systems_manipulation_manipulation_system::armSoftware::servoLoop":
+    shortId: "SFT-5"
+    uuid: "56fd70de-5b0d-5328-b965-ba68f3c5c0be"
+  "robot_cell_family_systems_manipulation_manipulation_system::armSoftware::trajectoryPlanner":
+    shortId: "SFT-4"
+    uuid: "0e0f2949-dc93-5a00-8e6b-f7d8deaea9aa"
+  "robot_cell_family_systems_manipulation_manipulation_system::armStrikeInjuryRisk":
+    shortId: "RSK-2"
+    uuid: "093741be-0265-59bf-8882-a87dc7ddd3a5"
+  "robot_cell_family_systems_manipulation_manipulation_system::cellRiskMatrix":
+    shortId: "RSK-3"
+    uuid: "8445b2e7-01d1-56f7-b16c-1df30fef08b1"
+  "robot_cell_family_systems_manipulation_manipulation_system::collisionNotDetected":
+    shortId: "HZR-1"
+    uuid: "5ba2bcb5-cacd-5d5b-8354-06fc584472a6"
+  "robot_cell_family_systems_manipulation_manipulation_system::collisionStopTest":
+    shortId: "VRF-1"
+    uuid: "a1da13b8-6ad0-5ea5-92f9-eee7e9e577a5"
+  "robot_cell_family_systems_manipulation_manipulation_system::controllerCpu":
+    shortId: "PRC-2"
+    uuid: "9d3ebb28-565d-576c-94c5-029387d8273c"
+  "robot_cell_family_systems_manipulation_manipulation_system::controllerCpu::controllerMemory":
+    shortId: "MMR-1"
+    uuid: "b7fd88cb-ed22-5a30-9718-8b4a77aa91e1"
+  "robot_cell_family_systems_manipulation_manipulation_system::controllerRtos":
+    shortId: "RNT-1"
+    uuid: "e21e5e16-446a-5d9c-9319-cb0594ab4434"
+  "robot_cell_family_systems_manipulation_manipulation_system::crushOrImpactInjury":
+    shortId: "HRM-1"
+    uuid: "f3a6e1e2-dc64-54b6-acef-aac3505290dd"
+  "robot_cell_family_systems_manipulation_manipulation_system::fnExecuteGrasp":
+    shortId: "SYS-1"
+    uuid: "7295f77d-5d97-5fee-9c7b-f1b4a56bac31"
+  "robot_cell_family_systems_manipulation_manipulation_system::handlePartsSafely":
+    shortId: "NDX-1"
+    uuid: "6fb03041-4cf1-5ae9-82fd-4640a27b0ae0"
+  "robot_cell_family_systems_manipulation_manipulation_system::keepControlTaskDeadlines":
+    shortId: "REQ-2"
+    uuid: "39606506-2a7f-5b35-bc9a-da633ea53086"
+  "robot_cell_family_systems_manipulation_manipulation_system::manipulateWorkpieces":
+    shortId: "SYS-10"
+    uuid: "486a881a-9433-5fe3-b5d3-2c50e6b76aca"
+  "robot_cell_family_systems_manipulation_manipulation_system::manipulateWorkpieces::closeTheGripper":
+    shortId: "SYS-14"
+    uuid: "a2d64618-f795-5498-ae3b-9c770eab171f"
+  "robot_cell_family_systems_manipulation_manipulation_system::manipulateWorkpieces::collisionToSafeStop":
+    shortId: "FNC-2"
+    uuid: "51f50754-1c8a-5867-85f6-a8ff3b009c53"
+  "robot_cell_family_systems_manipulation_manipulation_system::manipulateWorkpieces::collisionToSafeStop::step1":
+    shortId: "SYS-25"
+    uuid: "b92b5509-4174-5432-8ff7-a5f6364e127d"
+  "robot_cell_family_systems_manipulation_manipulation_system::manipulateWorkpieces::collisionToSafeStop::step2":
+    shortId: "SYS-26"
+    uuid: "c325b48d-3c61-5ab1-bd93-70237fb93a9a"
+  "robot_cell_family_systems_manipulation_manipulation_system::manipulateWorkpieces::detectACollision":
+    shortId: "SYS-16"
+    uuid: "4a2fe566-5560-55b2-a3d5-0fdfaef8fd56"
+  "robot_cell_family_systems_manipulation_manipulation_system::manipulateWorkpieces::driveTheJoints":
+    shortId: "SYS-12"
+    uuid: "80216f0e-856b-5e61-8d24-b71281cfcc5b"
+  "robot_cell_family_systems_manipulation_manipulation_system::manipulateWorkpieces::pickCycle":
+    shortId: "FNC-1"
+    uuid: "70c456cf-8bf1-5a18-80de-574337c28227"
+  "robot_cell_family_systems_manipulation_manipulation_system::manipulateWorkpieces::pickCycle::step1":
+    shortId: "SYS-19"
+    uuid: "9b3be997-bbda-5082-84e3-15cdc42c79a6"
+  "robot_cell_family_systems_manipulation_manipulation_system::manipulateWorkpieces::pickCycle::step2":
+    shortId: "SYS-20"
+    uuid: "35dc9a4f-40c3-5917-a34d-a9b01bbcb700"
+  "robot_cell_family_systems_manipulation_manipulation_system::manipulateWorkpieces::pickCycle::step3":
+    shortId: "SYS-21"
+    uuid: "23c0bd7d-9632-556d-a437-6515c720291e"
+  "robot_cell_family_systems_manipulation_manipulation_system::manipulateWorkpieces::pickCycle::step4":
+    shortId: "SYS-22"
+    uuid: "864ddd6f-af81-58df-a14f-425354502f9d"
+  "robot_cell_family_systems_manipulation_manipulation_system::manipulateWorkpieces::pickCycle::step5":
+    shortId: "SYS-23"
+    uuid: "9688f97a-bfdd-5c4f-8b4f-eb2c073577c4"
+  "robot_cell_family_systems_manipulation_manipulation_system::manipulateWorkpieces::pickCycle::step6":
+    shortId: "SYS-24"
+    uuid: "16050181-9df8-5f98-9e07-f8f6b5142c9f"
+  "robot_cell_family_systems_manipulation_manipulation_system::manipulateWorkpieces::planTrajectory":
+    shortId: "SYS-11"
+    uuid: "131bff8e-d9ee-5972-8a2d-01f85e7c1066"
+  "robot_cell_family_systems_manipulation_manipulation_system::manipulateWorkpieces::reportTheGrasp":
+    shortId: "SYS-18"
+    uuid: "8b7e866f-725f-5d90-b2d2-c4be22acd41a"
+  "robot_cell_family_systems_manipulation_manipulation_system::manipulateWorkpieces::senseGripForce":
+    shortId: "SYS-15"
+    uuid: "e8a49670-fb65-5194-8003-9586df89935e"
+  "robot_cell_family_systems_manipulation_manipulation_system::manipulateWorkpieces::senseJointPosition":
+    shortId: "SYS-13"
+    uuid: "abb405ff-835a-5517-b671-4650966b6d60"
+  "robot_cell_family_systems_manipulation_manipulation_system::manipulateWorkpieces::stopSafely":
+    shortId: "SYS-17"
+    uuid: "57e896a1-0464-5f24-9d00-f5005e1b8859"
+  "robot_cell_family_systems_manipulation_manipulation_system::movingArmStrikesAPerson":
+    shortId: "HZD-1"
+    uuid: "37a6d8e4-7862-5472-af94-7f472635dd41"
+  "robot_cell_family_systems_manipulation_manipulation_system::personInsideTheArmSReachWhileItMoves":
+    shortId: "HZD-2"
+    uuid: "07d28b74-a839-5b46-bba8-9d8329aadf31"
+  "robot_cell_family_systems_manipulation_manipulation_system::pickAndPlaceAWorkpiece":
+    shortId: "USE-5"
+    uuid: "05cb3cab-e946-57c6-8864-5614ec58a5bd"
+  "robot_cell_family_systems_manipulation_manipulation_system::pickAndPlaceCycle":
+    shortId: "WFL-2"
+    uuid: "afe94c8a-bb75-562c-b289-844cb7be5ef0"
+  "robot_cell_family_systems_manipulation_manipulation_system::pickAndPlaceCycle::nominalPickAndPlace":
+    shortId: "OPR-2"
+    uuid: "1d96e55a-4ab1-57a4-a24f-81912b5684a7"
+  "robot_cell_family_systems_manipulation_manipulation_system::pickAndPlaceCycle::nominalPickAndPlace::approach":
+    shortId: "OPR-4"
+    uuid: "51d30f0e-fa09-5b1c-abae-25bc40678d01"
+  "robot_cell_family_systems_manipulation_manipulation_system::pickAndPlaceCycle::nominalPickAndPlace::grasp":
+    shortId: "OPR-5"
+    uuid: "8ef83c69-81fd-57b5-90d8-1d1eb87d6a4d"
+  "robot_cell_family_systems_manipulation_manipulation_system::pickAndPlaceCycle::nominalPickAndPlace::move":
+    shortId: "OPR-6"
+    uuid: "9d116056-eb31-5848-adf4-71f9bb975cd5"
+  "robot_cell_family_systems_manipulation_manipulation_system::pickAndPlaceCycle::nominalPickAndPlace::release":
+    shortId: "OPR-7"
+    uuid: "b92dcfa8-51f9-5bf8-b616-9bfa1cb760c9"
+  "robot_cell_family_systems_manipulation_manipulation_system::pickAndPlaceCycle::nominalPickAndPlace::teach":
+    shortId: "OPR-3"
+    uuid: "fb64db2b-18ec-503e-a814-521fd63780a4"
+  "robot_cell_family_systems_manipulation_manipulation_system::pickAndPlaceCycle::respondToAFault":
+    shortId: "OPR-8"
+    uuid: "38fd2dd2-8494-5568-99dd-9737f57b714f"
+  "robot_cell_family_systems_manipulation_manipulation_system::pickAndPlaceCycle::respondToAFault::reportTheFault":
+    shortId: "OPR-10"
+    uuid: "c7d5418a-489c-526a-afc1-bf51ca0f9d90"
+  "robot_cell_family_systems_manipulation_manipulation_system::pickAndPlaceCycle::respondToAFault::stopSafely":
+    shortId: "OPR-9"
+    uuid: "b5399baa-05ed-57a1-b538-99952d897fa0"
+  "robot_cell_family_systems_manipulation_manipulation_system::rejectUnsignedTrajectories":
+    shortId: "SCR-1"
+    uuid: "148fbc25-c262-5bda-8c98-3b47a5e518ee"
+  "robot_cell_family_systems_manipulation_manipulation_system::safeStopOnCollision":
+    shortId: "RSK-1"
+    uuid: "7646f88c-eb00-558a-b4a8-a0be2af8fd9e"
+  "robot_cell_family_systems_manipulation_manipulation_system::signedTrajectoryUpload":
+    shortId: "CYB-2"
+    uuid: "5bdd5268-a96b-5796-a079-7e984feeec29"
+  "robot_cell_family_systems_manipulation_manipulation_system::stopOnCollision":
+    shortId: "REQ-1"
+    uuid: "2ced7d5a-6168-5338-bcb8-e5577649bfd3"
+  "robot_cell_family_systems_manipulation_manipulation_system::tamperedTrajectory":
+    shortId: "THR-1"
+    uuid: "fe22b01f-0a79-54df-84a7-e2057f56ec84"
+  "robot_cell_family_systems_manipulation_manipulation_system::tamperedTrajectoryTest":
+    shortId: "VRF-2"
+    uuid: "5872ea3c-f371-50f1-8456-e8a19ca6f71c"
+  "robot_cell_family_systems_manipulation_manipulation_system::trajectory":
+    shortId: "CYB-1"
+    uuid: "686cb203-1e2b-5fd9-80b9-b0e46031c5a3"
+  "robot_cell_family_systems_manipulation_manipulation_system::ucExecuteGrasp":
+    shortId: "USE-1"
+    uuid: "24de2ed8-8daa-584d-9d26-9a04486ac411"
+  "robot_cell_family_systems_navigation_navigation_system::NavigationSystem":
+    shortId: "SYS-5"
+    uuid: "37d96a1d-c9e4-5509-a126-b015353a222b"
+  "robot_cell_family_systems_navigation_navigation_system::NavigationSystem::mapEngine":
+    shortId: "LGC-2"
+    uuid: "11915261-083d-5c7d-87cf-faf40e77743b"
+  "robot_cell_family_systems_navigation_navigation_system::NavigationSystem::pGraspEventIn":
+    shortId: "LGC-4:4"
+    uuid: "f3eecd4a-c700-5fc3-9fc5-05b6834149ae"
+    retired: "GRS-4"
+  "robot_cell_family_systems_navigation_navigation_system::NavigationSystem::pPointCloudIn":
+    shortId: "LGC-5:3"
+    uuid: "1a07c5ee-1f4a-5af1-9946-654cadfc1d37"
+    retired: "PNT-3"
+  "robot_cell_family_systems_navigation_navigation_system::NavigationSystem::safetyRelay":
+    shortId: "SFT-1"
+    uuid: "b07edb4b-823a-5666-b984-dfd60cfcf382"
+  "robot_cell_family_systems_navigation_navigation_system::fnBuildMap":
+    shortId: "SYS-3"
+    uuid: "feaa0b74-80c8-534d-827b-4a91735b0732"
+  "robot_cell_family_systems_navigation_navigation_system::fnTagGrasp":
+    shortId: "SYS-4"
+    uuid: "15ad4be9-f7e0-5679-ab59-3d83034bdb01"
+  "robot_cell_family_systems_navigation_navigation_system::ucAcquireMap":
+    shortId: "USE-2"
+    uuid: "c5e5ba0c-9931-581d-973f-06771194bd5d"
+  "robot_cell_family_systems_perception_perception_system::PerceptionSystem":
+    shortId: "SYS-7"
+    uuid: "6df2db5b-33af-572a-a508-5920c172ebd6"
+  "robot_cell_family_systems_perception_perception_system::PerceptionSystem::pPointCloudOut":
+    shortId: "LGC-5:4"
+    uuid: "f25021f5-4d77-5bab-a02f-67a44e13c9ff"
+    retired: "PNT-4"
+  "robot_cell_family_systems_perception_perception_system::PerceptionSystem::safetyRelay":
+    shortId: "SFT-2"
+    uuid: "91b6697d-b81d-5f12-908d-36630bc4f12a"
+  "robot_cell_family_systems_perception_perception_system::PerceptionSystem::sensorHub":
+    shortId: "LGC-3"
+    uuid: "1ea7ccaa-19e9-5832-87ca-0fa090bd5d41"
+  "robot_cell_family_systems_perception_perception_system::fnAcquirePointClouds":
+    shortId: "SYS-6"
+    uuid: "b5526ffb-b286-51f3-8d37-bd85ccd39fed"
+  "robot_cell_family_systems_perception_perception_system::ucRecordRun":
+    shortId: "USE-4"
+    uuid: "7f1e7505-93cf-5ca9-8b0b-bb6e84c1c6b0"

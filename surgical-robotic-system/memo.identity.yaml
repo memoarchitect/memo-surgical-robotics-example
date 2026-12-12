@@ -1,0 +1,415 @@
+# memo.identity.yaml — element identity registry (auto-generated)
+# Assigned once and never reassigned. COMMIT THIS FILE: deleting it does
+# not regenerate the same identities, it mints new ones, and every
+# external reference to a shortId or uuid then points at nothing.
+# Entries for deleted elements are retained so their numbers stay retired.
+
+elements:
+  "memo_surgical_robot::SurgicalRobotSystem":
+    shortId: "SYS-1"
+    uuid: "91bbe4b8-b7cf-5f5d-9e5b-1e7183059ae5"
+  "memo_surgical_robot::SurgicalRobotSystem::computeAndSoftware":
+    shortId: "SBS-1"
+    uuid: "cfd49087-7840-5e5c-b855-26bd59eb68bd"
+  "memo_surgical_robot::SurgicalRobotSystem::computeAndSoftware::eventRecorder":
+    shortId: "LGC-62"
+    uuid: "1dc3bf68-8aa9-543c-8825-f3854418298c"
+  "memo_surgical_robot::SurgicalRobotSystem::computeAndSoftware::eventRecorder::eventIn":
+    shortId: "LGC-63"
+    uuid: "0fc47d63-6aa8-5019-9040-16dc92fec0bd"
+  "memo_surgical_robot::SurgicalRobotSystem::computeAndSoftware::motionSoftware":
+    shortId: "LGC-64"
+    uuid: "ff686e65-991e-5a16-a740-07627395d074"
+  "memo_surgical_robot::SurgicalRobotSystem::computeAndSoftware::motionSoftware::eventOut":
+    shortId: "LGC-65"
+    uuid: "4d21f243-fc62-5957-b272-61fb8195ceee"
+  "memo_surgical_robot::SurgicalRobotSystem::computeAndSoftware::motionSoftware::handCommandIn":
+    shortId: "LGC-66"
+    uuid: "85b0d681-b419-5694-b732-bc85297c2b6f"
+  "memo_surgical_robot::SurgicalRobotSystem::computeAndSoftware::motionSoftware::heartbeatOut":
+    shortId: "LGC-67"
+    uuid: "e04d9179-439a-5cd8-8013-cd3933c7ebad"
+  "memo_surgical_robot::SurgicalRobotSystem::computeAndSoftware::motionSoftware::jointCommandOut":
+    shortId: "LGC-68"
+    uuid: "1d6ee7fa-d8d5-5c30-b833-4751be68571e"
+  "memo_surgical_robot::SurgicalRobotSystem::computeAndSoftware::motionSoftware::modeCommandIn":
+    shortId: "LGC-69"
+    uuid: "6690fe1f-aa85-5668-95df-6db2e62bb0ef"
+  "memo_surgical_robot::SurgicalRobotSystem::computeAndSoftware::motionSoftware::presenceIn":
+    shortId: "LGC-70"
+    uuid: "a4c37bcd-3d4e-5ce8-9f27-4bb400870bef"
+  "memo_surgical_robot::SurgicalRobotSystem::computeAndSoftware::motionSoftware::videoStatusIn":
+    shortId: "LGC-71"
+    uuid: "6175131b-4566-5a2c-b03c-f7b920c7376b"
+  "memo_surgical_robot::SurgicalRobotSystem::computeAndSoftware::safetyMonitor":
+    shortId: "LGC-72"
+    uuid: "b7a40d8c-1c18-5658-b03b-742393dfd639"
+  "memo_surgical_robot::SurgicalRobotSystem::computeAndSoftware::safetyMonitor::heartbeatIn":
+    shortId: "LGC-73"
+    uuid: "91ac4db2-5bd6-51ef-b139-59f886e573e8"
+  "memo_surgical_robot::SurgicalRobotSystem::computeAndSoftware::safetyMonitor::positionCheckIn":
+    shortId: "LGC-74"
+    uuid: "3688eda4-69e5-5853-8a94-43fa3de5b47f"
+  "memo_surgical_robot::SurgicalRobotSystem::computeAndSoftware::safetyMonitor::safeStopOut":
+    shortId: "LGC-75"
+    uuid: "71df7ec1-e435-5bce-8003-29946111ebef"
+  "memo_surgical_robot::SurgicalRobotSystem::patientCart":
+    shortId: "SBS-2"
+    uuid: "0732b1ac-ec2e-5001-b4ac-777bca41c2a2"
+  "memo_surgical_robot::SurgicalRobotSystem::patientCart::controlsAndSafety":
+    shortId: "LGC-76"
+    uuid: "5f6fbcdb-46ef-5f61-8d63-ad913114f5e5"
+  "memo_surgical_robot::SurgicalRobotSystem::patientCart::controlsAndSafety::jointPositionIn":
+    shortId: "LGC-77"
+    uuid: "b6bd1b8e-b5ff-5d1a-8119-655227647ee1"
+  "memo_surgical_robot::SurgicalRobotSystem::patientCart::controlsAndSafety::positionCheckOut":
+    shortId: "LGC-78"
+    uuid: "adabfaea-afdb-53c0-af70-418b5b2d4cd9"
+  "memo_surgical_robot::SurgicalRobotSystem::patientCart::controlsAndSafety::safeStopIn":
+    shortId: "LGC-79"
+    uuid: "dd06c00e-6c17-51e4-8df0-83074ba297e2"
+  "memo_surgical_robot::SurgicalRobotSystem::patientCart::instrumentExchangeInterlock":
+    shortId: "LGC-80"
+    uuid: "f844489d-0e0e-5618-b6b9-a3d3afac8582"
+  "memo_surgical_robot::SurgicalRobotSystem::patientCart::instrumentExchangeInterlock::armMotionIn":
+    shortId: "LGC-106"
+    uuid: "e87949c2-01d2-5657-89f1-ff603d47e3cd"
+  "memo_surgical_robot::SurgicalRobotSystem::patientCart::instruments":
+    shortId: "LGC-81"
+    uuid: "4a3c501a-8b8f-528b-9689-66b5df4f5db5"
+  "memo_surgical_robot::SurgicalRobotSystem::patientCart::instruments::toolDriveIn":
+    shortId: "LGC-82"
+    uuid: "86f61f04-2bfb-5d2f-a58a-540d641d5aea"
+  "memo_surgical_robot::SurgicalRobotSystem::patientCart::roboticArms":
+    shortId: "LGC-83"
+    uuid: "35820df3-45a3-5b65-9439-e5347938af21"
+  "memo_surgical_robot::SurgicalRobotSystem::patientCart::roboticArms::armMotionOut":
+    shortId: "LGC-107"
+    uuid: "74d3599c-3d9c-5db6-98ad-429d373c079e"
+  "memo_surgical_robot::SurgicalRobotSystem::patientCart::roboticArms::armPowerIn":
+    shortId: "LGC-84"
+    uuid: "0c74b6e9-6260-5229-929f-2bab014c285d"
+  "memo_surgical_robot::SurgicalRobotSystem::patientCart::roboticArms::jointCommandIn":
+    shortId: "LGC-85"
+    uuid: "d48d02c6-867e-501c-9d5a-bb42ccaee31a"
+  "memo_surgical_robot::SurgicalRobotSystem::patientCart::roboticArms::jointPositionOut":
+    shortId: "LGC-86"
+    uuid: "79bacdc1-b6ca-5679-8f05-f049295d09ce"
+  "memo_surgical_robot::SurgicalRobotSystem::patientCart::roboticArms::toolDriveOut":
+    shortId: "LGC-87"
+    uuid: "a4723071-fcf5-5dc2-8e90-7bad12a9812c"
+  "memo_surgical_robot::SurgicalRobotSystem::surgicalConsole":
+    shortId: "SBS-3"
+    uuid: "e21e92bc-2692-5c21-a6ab-3da639ff2fb8"
+  "memo_surgical_robot::SurgicalRobotSystem::surgicalConsole::footPedals":
+    shortId: "LGC-88"
+    uuid: "9ddc13ef-fcd0-52f7-a000-b1aecfb71c25"
+  "memo_surgical_robot::SurgicalRobotSystem::surgicalConsole::footPedals::modeCommandOut":
+    shortId: "LGC-89"
+    uuid: "566fdad2-f429-5e99-bdaf-e736ff881870"
+  "memo_surgical_robot::SurgicalRobotSystem::surgicalConsole::handControllers":
+    shortId: "LGC-90"
+    uuid: "a9861917-442d-5583-8044-ebccde35ff16"
+  "memo_surgical_robot::SurgicalRobotSystem::surgicalConsole::handControllers::handCommandOut":
+    shortId: "LGC-91"
+    uuid: "91705934-c17b-5252-917b-25e46fb514ba"
+  "memo_surgical_robot::SurgicalRobotSystem::surgicalConsole::viewer3d":
+    shortId: "LGC-92"
+    uuid: "1cce5da0-62b1-5558-a2d5-7f1ba797a126"
+  "memo_surgical_robot::SurgicalRobotSystem::surgicalConsole::viewer3d::presenceOut":
+    shortId: "LGC-93"
+    uuid: "4ca8c5b1-9145-5025-a7ae-f2a160b5dde0"
+  "memo_surgical_robot::SurgicalRobotSystem::surgicalConsole::viewer3d::stereoVideoIn":
+    shortId: "LGC-94"
+    uuid: "1d5e74ff-1d53-5116-95d0-f50435322a86"
+  "memo_surgical_robot::SurgicalRobotSystem::systemIntegration":
+    shortId: "SBS-4"
+    uuid: "d6a8ca53-16c5-5c40-9ccb-96b0c9993a91"
+  "memo_surgical_robot::SurgicalRobotSystem::systemIntegration::powerDistribution":
+    shortId: "LGC-95"
+    uuid: "3dd5b9c7-43e2-52d0-8ed4-ec910f9406b9"
+  "memo_surgical_robot::SurgicalRobotSystem::systemIntegration::powerDistribution::armPowerOut":
+    shortId: "LGC-96"
+    uuid: "d04d0821-6aea-5dab-8afb-7144530c915b"
+  "memo_surgical_robot::SurgicalRobotSystem::visionAndImaging":
+    shortId: "SBS-5"
+    uuid: "9b491047-9247-5d22-8f7c-0990f59aa80c"
+  "memo_surgical_robot::SurgicalRobotSystem::visionAndImaging::endoscopeCamera":
+    shortId: "LGC-97"
+    uuid: "c0cb4f87-4312-59ef-9cd2-13b28f809480"
+  "memo_surgical_robot::SurgicalRobotSystem::visionAndImaging::endoscopeCamera::rawVideoOut":
+    shortId: "LGC-98"
+    uuid: "6cd888ac-5c86-57ff-9c2d-10378630ad6b"
+  "memo_surgical_robot::SurgicalRobotSystem::visionAndImaging::imageProcessor":
+    shortId: "LGC-99"
+    uuid: "6026190f-30de-5536-be3e-98fb3c7fb126"
+  "memo_surgical_robot::SurgicalRobotSystem::visionAndImaging::imageProcessor::rawVideoIn":
+    shortId: "LGC-100"
+    uuid: "161db18a-ed90-517b-a4dd-c8f975cb43d3"
+  "memo_surgical_robot::SurgicalRobotSystem::visionAndImaging::imageProcessor::stereoVideoOut":
+    shortId: "LGC-101"
+    uuid: "427e5505-b2e2-576e-b782-6ef8b78376a6"
+  "memo_surgical_robot::SurgicalRobotSystem::visionAndImaging::imageProcessor::teamVideoOut":
+    shortId: "LGC-102"
+    uuid: "b4ed73b7-563d-57b4-b16d-290b47b8f9cc"
+  "memo_surgical_robot::SurgicalRobotSystem::visionAndImaging::imageProcessor::videoStatusOut":
+    shortId: "LGC-103"
+    uuid: "9f83a97b-ccf0-555b-9eba-35a7df9060cb"
+  "memo_surgical_robot::SurgicalRobotSystem::visionAndImaging::orDisplay":
+    shortId: "LGC-104"
+    uuid: "77d2f7bb-d1c3-5106-bcad-4859a2dccc13"
+  "memo_surgical_robot::SurgicalRobotSystem::visionAndImaging::orDisplay::teamVideoIn":
+    shortId: "LGC-105"
+    uuid: "189131fb-b588-572d-bdcc-eec5a105e042"
+  "memo_surgical_robot::orTeam":
+    shortId: "USR-1"
+    uuid: "46d9ca70-26d7-5d74-8c01-3d919c162fd4"
+  "memo_surgical_robot::patient":
+    shortId: "LGC-1"
+    uuid: "0fcc2025-a65b-5366-84e5-454a698b7f3d"
+  "memo_surgical_robot::patient::instrumentContactIn":
+    shortId: "LGC-2"
+    uuid: "693d9975-59f7-5610-b00c-b53c9c808e90"
+  "memo_surgical_robot::patient::scopeViewIn":
+    shortId: "LGC-3"
+    uuid: "04dfcba6-0136-5fff-ad43-52b880490eb2"
+  "memo_surgical_robot::surgeon":
+    shortId: "USR-2"
+    uuid: "483483a4-5678-5972-9915-1c17baa64d9c"
+    retired: "LGC-4"
+  "memo_surgical_robot::surgeon::handMotionOut":
+    shortId: "LGC-5"
+    uuid: "14fd42ff-82fd-595d-8b2a-dacfb0323351"
+  "memo_surgical_robot::surgeon::headPresenceOut":
+    shortId: "LGC-6"
+    uuid: "095834e2-75b9-5861-a579-e92da47aefcc"
+  "memo_surgical_robot::surgeon::pedalOut":
+    shortId: "LGC-7"
+    uuid: "0a56fe28-51be-5fdf-ae6c-1680f01f320d"
+  "memo_surgical_robot::surgicalHardware":
+    shortId: "PHY-1"
+    uuid: "d71d6d2f-b419-5c3f-abd3-fcbbbd86792e"
+  "memo_surgical_robot::surgicalHardware::armBrakes":
+    shortId: "ACT-1"
+    uuid: "3a1b7a4d-8e56-5c06-8ed5-a8e7a360970e"
+  "memo_surgical_robot::surgicalHardware::endoscope":
+    shortId: "SNS-1"
+    uuid: "17040f1b-6aef-54d6-af19-33270b03f014"
+  "memo_surgical_robot::surgicalHardware::footPedalUnit":
+    shortId: "OPR-1"
+    uuid: "72f3f6af-50ba-53ee-99a9-cc301dcf698f"
+  "memo_surgical_robot::surgicalHardware::hapticGrip":
+    shortId: "OPR-2"
+    uuid: "cc25db06-b7d5-5b4d-bb70-18f8dc4a2976"
+  "memo_surgical_robot::surgicalHardware::instrumentShaft":
+    shortId: "MCH-1"
+    uuid: "4e1ee3ee-ddb0-5349-b0ab-acc0da3e08dd"
+  "memo_surgical_robot::surgicalHardware::instrumentShaft::pDriveIn":
+    shortId: "PHY-2"
+    uuid: "ac90e7a5-4562-56bc-a2cb-25bf55bb9d00"
+  "memo_surgical_robot::surgicalHardware::isolatedPowerSupply":
+    shortId: "ELC-1"
+    uuid: "0854ba3e-c968-53e5-92a9-5d707e498bc6"
+  "memo_surgical_robot::surgicalHardware::jointDrive":
+    shortId: "ACT-2"
+    uuid: "a5ec4f04-7155-5c90-9462-a52b0e44fdcc"
+  "memo_surgical_robot::surgicalHardware::jointDrive::pDriveOut":
+    shortId: "PHY-3"
+    uuid: "566ec9ba-6158-5f53-8b71-c2213cca5980"
+  "memo_surgical_robot::surgicalHardware::orMonitor":
+    shortId: "ELC-2"
+    uuid: "33a1d081-4809-51a1-b8f0-fc3256d6e8bf"
+  "memo_surgical_robot::surgicalHardware::positionEncoders":
+    shortId: "SNS-2"
+    uuid: "f9d4d6ba-fb37-55df-9c08-f810f06e9fec"
+  "memo_surgical_robot::surgicalHardware::stereoViewer":
+    shortId: "ELC-3"
+    uuid: "96487d3d-c761-5176-89bf-433e7e1e623a"
+  "memo_surgical_robot::surgicalRoboticSystem":
+    shortId: "SYS-1:1"
+    uuid: "cd110406-93c1-54af-8143-593498fa582d"
+    retired: "LGC-8"
+  "memo_surgical_robot::surgicalRoboticSystem::computeAndSoftware":
+    shortId: "LGC-9"
+    uuid: "1b0662fc-84e9-5e08-af45-78f7683dc66d"
+  "memo_surgical_robot::surgicalRoboticSystem::computeAndSoftware::eventRecorder":
+    shortId: "LGC-10"
+    uuid: "9aad10f8-7b54-51f0-a0b8-32e0bb32d7f4"
+  "memo_surgical_robot::surgicalRoboticSystem::computeAndSoftware::eventRecorder::eventIn":
+    shortId: "LGC-11"
+    uuid: "0ed48912-378e-5ba6-a911-9ff40d1b8eea"
+  "memo_surgical_robot::surgicalRoboticSystem::computeAndSoftware::motionSoftware":
+    shortId: "LGC-12"
+    uuid: "23085849-3eb3-54d9-9989-4e283562f576"
+  "memo_surgical_robot::surgicalRoboticSystem::computeAndSoftware::motionSoftware::eventOut":
+    shortId: "LGC-13"
+    uuid: "b3a7c946-add7-50ad-9550-cc8bb0808994"
+  "memo_surgical_robot::surgicalRoboticSystem::computeAndSoftware::motionSoftware::handCommandIn":
+    shortId: "LGC-14"
+    uuid: "a035cd59-a2c1-575f-9295-61978f0fe90b"
+  "memo_surgical_robot::surgicalRoboticSystem::computeAndSoftware::motionSoftware::heartbeatOut":
+    shortId: "LGC-15"
+    uuid: "bbf73697-73b7-5077-9cde-b6a9fc375909"
+  "memo_surgical_robot::surgicalRoboticSystem::computeAndSoftware::motionSoftware::jointCommandOut":
+    shortId: "LGC-16"
+    uuid: "a050a90f-60a0-5df5-a56a-1876ba4c8c0b"
+  "memo_surgical_robot::surgicalRoboticSystem::computeAndSoftware::motionSoftware::modeCommandIn":
+    shortId: "LGC-17"
+    uuid: "64e18a01-2763-5085-a2f4-b6d3d25ec9cf"
+  "memo_surgical_robot::surgicalRoboticSystem::computeAndSoftware::motionSoftware::presenceIn":
+    shortId: "LGC-18"
+    uuid: "891cbf3d-862e-5be9-8aed-257ccc8337cb"
+  "memo_surgical_robot::surgicalRoboticSystem::computeAndSoftware::motionSoftware::videoStatusIn":
+    shortId: "LGC-19"
+    uuid: "9ed2c257-1838-5d58-971b-67a53d3e202f"
+  "memo_surgical_robot::surgicalRoboticSystem::computeAndSoftware::safetyMonitor":
+    shortId: "LGC-20"
+    uuid: "9f0b4c9a-7a6c-5762-aa91-f94ee3547018"
+  "memo_surgical_robot::surgicalRoboticSystem::computeAndSoftware::safetyMonitor::heartbeatIn":
+    shortId: "LGC-21"
+    uuid: "6b1b3861-ba9f-5f7e-946b-637804752edf"
+  "memo_surgical_robot::surgicalRoboticSystem::computeAndSoftware::safetyMonitor::positionCheckIn":
+    shortId: "LGC-22"
+    uuid: "27c79181-3b3c-5ceb-8d54-f5fcefb026a3"
+  "memo_surgical_robot::surgicalRoboticSystem::computeAndSoftware::safetyMonitor::safeStopOut":
+    shortId: "LGC-23"
+    uuid: "d49bcb56-235f-5d7d-a113-28aa803ec712"
+  "memo_surgical_robot::surgicalRoboticSystem::patientCart":
+    shortId: "LGC-24"
+    uuid: "b39355f3-d666-549e-af0b-de2e1b993923"
+  "memo_surgical_robot::surgicalRoboticSystem::patientCart::controlsAndSafety":
+    shortId: "LGC-25"
+    uuid: "fe3a8ad7-279d-51ac-ba32-103b538b9d59"
+  "memo_surgical_robot::surgicalRoboticSystem::patientCart::controlsAndSafety::jointPositionIn":
+    shortId: "LGC-26"
+    uuid: "ebb7ec3e-914f-5d9d-bd46-3985ab24ee44"
+  "memo_surgical_robot::surgicalRoboticSystem::patientCart::controlsAndSafety::positionCheckOut":
+    shortId: "LGC-27"
+    uuid: "0f25846c-38e9-5fc6-a8e7-60ae3210115a"
+  "memo_surgical_robot::surgicalRoboticSystem::patientCart::controlsAndSafety::safeStopIn":
+    shortId: "LGC-28"
+    uuid: "3156294b-e38d-5d39-8ce2-1b7d3f562d43"
+  "memo_surgical_robot::surgicalRoboticSystem::patientCart::instruments":
+    shortId: "LGC-29"
+    uuid: "0127061a-3a20-54dc-aef2-38435c5a22b5"
+  "memo_surgical_robot::surgicalRoboticSystem::patientCart::instruments::instrumentContactOut":
+    shortId: "LGC-30"
+    uuid: "25bd3b28-35c9-5b5d-893c-95765213b6d5"
+  "memo_surgical_robot::surgicalRoboticSystem::patientCart::instruments::toolDriveIn":
+    shortId: "LGC-31"
+    uuid: "b370c851-683f-5496-a087-19e05f771d70"
+  "memo_surgical_robot::surgicalRoboticSystem::patientCart::roboticArms":
+    shortId: "LGC-32"
+    uuid: "0f723a96-399d-56bf-946d-3901f7e27db5"
+  "memo_surgical_robot::surgicalRoboticSystem::patientCart::roboticArms::armPowerIn":
+    shortId: "LGC-33"
+    uuid: "bd2fafd6-b641-5849-bfbe-e33f290a1110"
+  "memo_surgical_robot::surgicalRoboticSystem::patientCart::roboticArms::jointCommandIn":
+    shortId: "LGC-34"
+    uuid: "d7622523-2895-5497-9524-dc94627858e7"
+  "memo_surgical_robot::surgicalRoboticSystem::patientCart::roboticArms::jointPositionOut":
+    shortId: "LGC-35"
+    uuid: "6789ed94-acc7-5bae-91f4-ec3694c3943e"
+  "memo_surgical_robot::surgicalRoboticSystem::patientCart::roboticArms::toolDriveOut":
+    shortId: "LGC-36"
+    uuid: "039d22d5-673d-5ecc-bfd9-1026fef2e7a8"
+  "memo_surgical_robot::surgicalRoboticSystem::surgicalConsole":
+    shortId: "LGC-37"
+    uuid: "1539abe1-f59b-5418-8f32-11967a7e2b9a"
+  "memo_surgical_robot::surgicalRoboticSystem::surgicalConsole::footPedals":
+    shortId: "LGC-38"
+    uuid: "7fc2eb7c-bce2-5643-b0a1-c9c11c345875"
+  "memo_surgical_robot::surgicalRoboticSystem::surgicalConsole::footPedals::modeCommandOut":
+    shortId: "LGC-39"
+    uuid: "c36affba-e955-5c82-8e5b-300c3724e260"
+  "memo_surgical_robot::surgicalRoboticSystem::surgicalConsole::footPedals::pedalIn":
+    shortId: "LGC-40"
+    uuid: "a99bf7e6-8168-5d67-8466-e0fde1a1b3d7"
+  "memo_surgical_robot::surgicalRoboticSystem::surgicalConsole::handControllers":
+    shortId: "LGC-41"
+    uuid: "7d7cda5f-deff-5a66-a93b-7c17635cd3a1"
+  "memo_surgical_robot::surgicalRoboticSystem::surgicalConsole::handControllers::handCommandOut":
+    shortId: "LGC-42"
+    uuid: "6188639a-ff0b-55f0-8e9b-c90e41da24f3"
+  "memo_surgical_robot::surgicalRoboticSystem::surgicalConsole::handControllers::handMotionIn":
+    shortId: "LGC-43"
+    uuid: "7c4a011a-5018-5f6a-aeba-fb14cb0e11d2"
+  "memo_surgical_robot::surgicalRoboticSystem::surgicalConsole::viewer3d":
+    shortId: "LGC-44"
+    uuid: "8bb44a5e-5878-5d46-8510-50c21247964d"
+  "memo_surgical_robot::surgicalRoboticSystem::surgicalConsole::viewer3d::headPresenceIn":
+    shortId: "LGC-45"
+    uuid: "efb2901f-f7d8-5099-87ef-2b65f14cae4d"
+  "memo_surgical_robot::surgicalRoboticSystem::surgicalConsole::viewer3d::presenceOut":
+    shortId: "LGC-46"
+    uuid: "07fd253b-9a33-5077-b3ba-daaad15a0e7d"
+  "memo_surgical_robot::surgicalRoboticSystem::surgicalConsole::viewer3d::stereoVideoIn":
+    shortId: "LGC-47"
+    uuid: "fc8b48d5-b1ac-56bf-950f-32b5fef079a0"
+  "memo_surgical_robot::surgicalRoboticSystem::systemIntegration":
+    shortId: "LGC-48"
+    uuid: "86580d84-3054-5e0f-ac1d-56cf662d50d8"
+  "memo_surgical_robot::surgicalRoboticSystem::systemIntegration::powerDistribution":
+    shortId: "LGC-49"
+    uuid: "e26d4146-ca91-5dc2-a019-9c9524fa3325"
+  "memo_surgical_robot::surgicalRoboticSystem::systemIntegration::powerDistribution::armPowerOut":
+    shortId: "LGC-50"
+    uuid: "90262b09-428c-52f3-88f4-09bd7c906dd3"
+  "memo_surgical_robot::surgicalRoboticSystem::visionAndImaging":
+    shortId: "LGC-51"
+    uuid: "4b3f880d-05b7-5256-aace-e6eb50d7265d"
+  "memo_surgical_robot::surgicalRoboticSystem::visionAndImaging::endoscopeCamera":
+    shortId: "LGC-52"
+    uuid: "1b7b3d3d-339f-5807-a1e7-704fa519fbf1"
+  "memo_surgical_robot::surgicalRoboticSystem::visionAndImaging::endoscopeCamera::rawVideoOut":
+    shortId: "LGC-53"
+    uuid: "5b47ed34-9b46-577d-a2e4-76bbbbfe83d1"
+  "memo_surgical_robot::surgicalRoboticSystem::visionAndImaging::endoscopeCamera::scopeViewOut":
+    shortId: "LGC-54"
+    uuid: "53cffa0e-f698-5e2b-9e43-5f517d6799e1"
+  "memo_surgical_robot::surgicalRoboticSystem::visionAndImaging::imageProcessor":
+    shortId: "LGC-55"
+    uuid: "bae90a9b-cd83-5fc5-bb4d-546d1b63e201"
+  "memo_surgical_robot::surgicalRoboticSystem::visionAndImaging::imageProcessor::rawVideoIn":
+    shortId: "LGC-56"
+    uuid: "f74d1e3e-7cb6-52ac-83f7-9caba2ed6430"
+  "memo_surgical_robot::surgicalRoboticSystem::visionAndImaging::imageProcessor::stereoVideoOut":
+    shortId: "LGC-57"
+    uuid: "bb957b24-a749-5574-b03c-1005ba96f5e1"
+  "memo_surgical_robot::surgicalRoboticSystem::visionAndImaging::imageProcessor::teamVideoOut":
+    shortId: "LGC-58"
+    uuid: "705c6467-6657-504e-91ed-e545acacaea2"
+  "memo_surgical_robot::surgicalRoboticSystem::visionAndImaging::imageProcessor::videoStatusOut":
+    shortId: "LGC-59"
+    uuid: "407a01fa-2020-591a-add8-ddd02e8a5660"
+  "memo_surgical_robot::surgicalRoboticSystem::visionAndImaging::orDisplay":
+    shortId: "LGC-60"
+    uuid: "3c1b61e3-328c-537c-b0fb-b868571269ec"
+  "memo_surgical_robot::surgicalRoboticSystem::visionAndImaging::orDisplay::teamVideoIn":
+    shortId: "LGC-61"
+    uuid: "64094f11-1286-56fa-b8bf-09b39c2e4c38"
+  "memo_surgical_robot::surgicalSoftware":
+    shortId: "SFT-1"
+    uuid: "df5dcb0a-76f1-57b4-8f7f-33205f835212"
+  "memo_surgical_robot::surgicalSoftware::eventLogger":
+    shortId: "SFT-2"
+    uuid: "68a124f5-54cd-5f47-8f5d-230f6115b5af"
+  "memo_surgical_robot::surgicalSoftware::imagePipeline":
+    shortId: "SFT-3"
+    uuid: "e244310e-952f-5a9a-96ef-2d11dbb55cf3"
+  "memo_surgical_robot::surgicalSoftware::interlockLogic":
+    shortId: "SFT-4"
+    uuid: "93c17521-c857-561b-ba73-8e9e9bb4f08f"
+  "memo_surgical_robot::surgicalSoftware::motionControl":
+    shortId: "SFT-5"
+    uuid: "10f03c1e-741d-5e8d-9174-90fa4ad33af2"
+  "memo_surgical_robot::surgicalSoftware::safetyMonitorSw":
+    shortId: "SFT-6"
+    uuid: "ab447f3e-019d-5acd-9090-575c0b00c800"
+  "memo_surgical_robot_project::projectBinding":
+    shortId: "PRJ-1"
+    uuid: "5b7c74db-3e63-5f6d-b93f-56c69cb8e121"
+  "memo_surgical_robot_views::systemInterconnection":
+    shortId: "MMX-1"
+    uuid: "e63cc799-2d11-5298-805e-007fa27dae71"
+    viewShortId: "INT-1"

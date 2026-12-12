@@ -1,0 +1,7 @@
+name: robot-cell-family
+entrypoint: model/methodology/project.sysml
+include: [model]
+toolchain:
+  packager: internal
+dependencies:
+  robot-platform: "^1.0.0"

@@ -1,43 +1,44 @@
-# MEMO surgical robotics example
+# MEMO robotics examples
 
-An illustrative surgical robotic system modelled with
+Full, end-to-end robotics models built with
 [MEMO](https://github.com/memoarchitect/memo), plus a prototype of a
-read-only **companion viewer** that presents a MEMO model to people who
-need to understand it without editing it.
+read-only companion viewer.
 
-> The system described here is made up for demonstration. It does not
-> describe a real device.
+The focused examples that each explain one MEMO concept stay in the
+[memo repository](https://github.com/memoarchitect/memo/tree/main/examples).
+For robotics those are `surgical-robot` (redundant and monitor channels, an
+interlock, a mechanical-force flow, a haptic operator interface) and
+`ros-mobile-robot` (the ROS middleware extension). This repository holds the
+complete models.
 
-## Contents
+> Every system here is fictional. None describes a real device.
 
-| Path | What it is |
-|---|---|
-| `memo.package.yaml` | MEMO package manifest (OpenSysML compiler) |
-| `model/catalog/system.sysml` | Logical architecture: console, patient cart, vision, compute and software, integration, with their parts, ports and exchanges |
-| `model/catalog/views.sysml` | Interconnection (IBD) view |
-| `model/methodology/project.sysml` | Methodology binding |
-| `companion/index.html` | Companion viewer prototype (single file, open it in a browser) |
+## Models
 
-## Check the model
+| Folder | What it is | Status |
+|---|---|---|
+| [`surgical-robotic-system/`](surgical-robotic-system) | A surgical robot: console, patient cart with arms and instruments, vision tower, control software and integration. Logical architecture, the hardware and software that realize it, and the safety patterns of memo's `surgical-robot` example applied in place | `memo validate`: 0 errors, 0 warnings, 75/75 elements complete |
+| [`robot-cell-family/`](robot-cell-family) | A product family: a robot cell as a system of systems (navigation, manipulation, perception), its interface control documents, a functional chain, clinical use cases, and the robotic arm modelled down to realization. Carries its `robot-platform` dependency in `memo_packages/` | Moved unchanged from memo; `memo validate`: 0 parse errors, 125/125 elements complete |
+| [`companion/`](companion) | A cognitively simple, read-only viewer prototype for the surgical model. Open `companion/index.html` in a browser | Still uses embedded sample data |
 
-With the `memo` CLI from [`@memoarchitect/tools`](https://www.npmjs.com/package/@memoarchitect/tools):
+## Check a model
+
+With the `memo` CLI from
+[`@memoarchitect/tools`](https://www.npmjs.com/package/@memoarchitect/tools),
+from the model's folder:
 
 ```bash
-memo compile .
+cd surgical-robotic-system
 memo validate .
 ```
 
-The model compiles as valid SysML. `memo validate` currently reports
-warnings that mark the next modelling steps: place the surgeon and patient in
-context, and add the physical and software parts that realize each logical
-component.
-
-Open it in [meMO Architect](https://github.com/memoarchitect/memo-architect)
-with `memo-architect dev` from this folder.
+Open a model in [meMO Architect](https://github.com/memoarchitect/memo-architect)
+with `memo-architect dev` from its folder.
 
 ## Companion viewer
 
-`companion/index.html` is a cognitively simple, read-only view of the model:
+`companion/index.html` presents the surgical model to people who need to
+understand it, not edit it:
 
 - one level at a time (System → Subsystems → Components), with breadcrumbs;
 - the same plain-language layout on every element page: what it does, what it
@@ -46,15 +47,16 @@ with `memo-architect dev` from this folder.
   architecture, safety and risk, verification;
 - search and a keyword-based Ask (no AI).
 
-The prototype currently embeds its own sample data. The next step is to read
-it from this model.
+Its "Engineering details" name the real elements in
+`surgical-robotic-system/`. Its risks, controls and checks are sample data
+until the surgical model has a safety-risk layer.
 
 ## Next steps
 
-- Import the robot-arm models (hazards, risk controls, requirements,
-  verification) into `model/`.
-- Generate the companion's data from the compiled model instead of the
-  embedded sample.
+- Add the risk layer (hazards, hazardous situations, risk control measures),
+  requirements and verification to `surgical-robotic-system/`, from the
+  robot-arm models.
+- Generate the companion's data from the compiled model.
 
 ## Licence
 

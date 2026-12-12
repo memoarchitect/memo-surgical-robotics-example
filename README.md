@@ -46,10 +46,18 @@ any MEMO model. It knows nothing about robots: it reads models exported by
   (or a generated diagram of the system and its subsystems), an at-a-glance
   panel (purpose, users, key parts, intended use, classification), a
   System → Subsystems → Components stepper and the book's chapters.
-- **The book**, laid out like an MkDocs site: a nested menu where each
-  viewpoint is a chapter that folds open to its pages (clinical use, what it
-  does, how it is structured, what is built, what it must do, what could go
-  wrong, how it is protected, how we know it works, regulatory records).
+- **The book**, laid out like an MkDocs site and ordered like a system
+  architecture description: a nested menu where each viewpoint is a chapter
+  that folds open to its pages — 1 System context (boundary diagram,
+  intended use, users, use environment, external entities), 2 Clinical use
+  cases (use cases, workflows step by step, use errors), 3 Requirements,
+  4 Functional view, 5 Logical architecture (subsystems, interfaces,
+  independence), 6 Software architecture (software items, SOUP, deployment),
+  7 Hardware architecture (assemblies, physical interfaces, computing
+  hardware), 8 Risk management, 9 Cybersecurity, 10 Verification &
+  validation, 11 Regulatory & records. Software and hardware are told apart
+  by element kind, and each element is written out in the first chapter
+  that claims it, so every element of the model has one place in the book.
   Each page is written out from the model: prose built from each element's
   text, parts and relationships ("It is met by …. It is checked by ….
   It comes from …."), hazard chains told from cause to harm with their

@@ -135,6 +135,20 @@ dialog::backdrop{background:#0b111b88}
 .xl{color:var(--blue);text-decoration:none;border-bottom:1px solid light-dark(#1666e033,#4d8ff555)}
 .xl:hover{border-bottom-color:var(--blue)}
 .doc .crumbs{margin-bottom:10px}
+/* context diagram */
+.ctx{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:18px;align-items:center;margin:18px 0 22px;max-width:820px}
+.ctx.c2{grid-template-columns:1fr 1.4fr}.ctx.c1{grid-template-columns:1fr}
+.ctxcol{display:flex;flex-direction:column;gap:8px;position:relative}
+.ctxh{font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.ctx a.xl{display:block;padding:9px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-size:14px;background:var(--card,#fff);color:inherit}
+.ctx a.ctxp{border-radius:999px;text-align:center}
+.ctx a.ctxe{border-style:dashed}
+.ctxsys{border:2px solid var(--blue);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--blueSoft)}
+.ctx a.ctxt{font-weight:700;font-size:16px;border-color:var(--blue)}
+.ctxin{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px}
+.ctx a.ctxs{font-size:13px;padding:7px 9px}
+.ctx a.xl:hover{border-color:var(--blue)}
+@media(max-width:700px){.ctx,.ctx.c2{grid-template-columns:1fr}}
 .facts-t,.tbl{border-collapse:collapse;width:100%;max-width:760px;font-size:15px;margin-top:14px}
 .facts-t th,.facts-t td,.tbl th,.tbl td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--line)}
 .facts-t th{width:34%;color:var(--mute);font-weight:500}
@@ -681,7 +695,7 @@ const KINDTITLE={User:'Users',UseContext:'Where it is used',OperationalEntity:'T
  Benefit:'Benefits',SafetyRelatedCharacteristic:'Safety-related characteristics',FMEAWorksheet:'Failure modes and effects',FaultTree:'Fault trees',
  CybersecurityAsset:'Assets to protect',TrustBoundary:'Trust boundaries',Threat:'Threats',Vulnerability:'Vulnerabilities',CyberHazard:'Cyber hazards',CyberRisk:'Cyber risks',CyberMitigation:'Protections',
  VerificationCase:'Verification cases',ValidationCase:'Validation cases',RegulatedDevice:'Regulated device records',MarkdownDocumentSource:'Documents',
- ProcessingNode:'Processors',MemoryDevice:'Memory',RuntimeEnvironment:'Runtime environments',SoftwareDeploymentUnit:'Deployable software'};
+ ProcessingNode:'Processors',ActionUsage:'Actions',OperativeScenario:'Scenarios',OperativeAction:'Actions',LogicalInterface:'Logical interfaces',HardwareAssembly:'Hardware assemblies',MemoryDevice:'Memory',RuntimeEnvironment:'Runtime environments',SoftwareDeploymentUnit:'Deployable software'};
 const kindTitle=k=>KINDTITLE[k]||human(k).replace(/([^aeiou])y$/,'$1ies').replace(/([^s])$/,'$1s');
 const rels=(e,dir,re)=>((dir==='out'?out:inc).get(e.id)||[]).filter(r=>re.test(r.kind)).map(r=>byId.get(dir==='out'?r.target:r.source)).filter(Boolean);
 const uniq=a=>[...new Set(a)];
@@ -717,93 +731,138 @@ function flowCard(s){const st=steps(s);return `<section class="flowcard" id="x-$
  <ol class="flow">${st.map((a,i)=>`<li><button data-go="${href(a)}"><span class="num">${i+1}</span><b>${esc(a.name)}</b>${a.attrs.taskGoal||a.text?`<span>${esc(a.attrs.taskGoal||a.text)}</span>`:''}</button></li>`).join('')}</ol>${s.attrs.postCondition?`<p class="note">Ends with: ${esc(s.attrs.postCondition)}</p>`:''}</section>`}
 
 // a section: a title, a lead sentence, the elements it covers, and how to draw them
-const S=(title,els,lead,draw)=>({title,els,lead,draw:draw||(()=>entries(els))});
+const S=(title,els,lead,draw,refs)=>({title,els,lead,draw:draw||(()=>entries(els)),refs:refs||[]});
 const byKindIn=(pool,k)=>pool.filter(e=>e.kind===k);
 
+// an architecture description: each chapter is one viewpoint, in the order a reviewer reads it.
+// `has` says which elements a chapter may claim; an element appears in the first chapter that claims it.
+const SWKIND=/Software|SOUP|DataInterface|RuntimeEnvironment|DeploymentUnit/;
+const inLayer=(...l)=>e=>l.includes(e.layer);
+// the roots of a part tree inside a pool, each with every part below it
+function trees(pool,take){
+ const rs=take(pool.filter(e=>e.layer==='implementation'&&kids.has(e.id)&&!(e.owner&&pool.includes(byId.get(e.owner)))));
+ return rs.map(r=>{const all=[];const walk=x=>{(kids.get(x.id)||[]).forEach(c=>{all.push(c);walk(c)})};walk(r);take(all);const c=kids.get(r.id)||[];
+  return S(r.name,[r,...all],r.text||`${plural(c.length,'part')}: ${names(c.slice(0,6))}${c.length>6?' and more':''}.`)});
+}
+// a context diagram: who and what is outside the boundary, and what is inside it
+function contextDiagram(t,people,things){
+ const box=(a,cls)=>a.map(e=>`<a class="xl ${cls}" href="#${href(e)}">${esc(e.name)}</a>`).join('');
+ const l1=kids.get(t.id)||[];
+ return `<div class="ctx c${1+!!people.length+!!things.length}" role="img" aria-label="Context diagram of ${esc(t.name)}">
+  ${people.length?`<div class="ctxcol"><span class="ctxh">Users</span>${box(people,'ctxp')}</div>`:''}
+  <div class="ctxsys"><span class="ctxh">System boundary</span><a class="xl ctxt" href="#${href(t)}">${esc(t.name)}</a>${l1.length?`<div class="ctxin">${box(l1,'ctxs')}</div>`:''}</div>
+  ${things.length?`<div class="ctxcol"><span class="ctxh">Around it</span>${box(things,'ctxe')}</div>`:''}</div>`;
+}
 const CHAPTERS=[
- {id:'clinical',title:'Clinical use',q:'Who uses it, for what, and how a procedure runs',icon:'users',layers:['operational','human-factors','human_factors'],
-  build(pool,take){const iu=take(byKindIn(pool,'IntendedUse')),us=take(byKindIn(pool,'User')),where=take(pool.filter(e=>/UseContext|OperationalEntity/.test(e.kind))),uc=take(byKindIn(pool,'OperationalUseCase')),
-   wf=take(byKindIn(pool,'OperationalWorkflow'));take(pool.filter(e=>/OperativeScenario|OperativeAction/.test(e.kind)));
-   const lead=[iu[0]&&`${top()?.name||D.name} is intended for ${(iu[0].attrs.indication||iu[0].text||iu[0].name).replace(/\.$/,'').replace(/^./,c=>c.toLowerCase())}.`,us.length&&`It is used by ${names(us).replace(/^./,c=>c)}.`].filter(Boolean).join(' ');
+ {id:'context',title:'System context',q:'What the system is, who uses it, where, and what lies outside its boundary',icon:'target',
+  has:e=>/^(IntendedUse|User|UseContext|OperationalEntity|Stakeholder|StakeholderConcern|Concern)$/.test(e.kind),
+  build(pool,take){const t=top(),iu=take(byKindIn(pool,'IntendedUse')),us=take(pool.filter(e=>/^(User|Stakeholder)$/.test(e.kind))),env=take(byKindIn(pool,'UseContext')),ext=take(byKindIn(pool,'OperationalEntity'));
+   const bd=t&&(t.attrs.systemBoundaryDescription||t.attrs.boundaryDescription);
+   const lead=[t&&`${t.name}${t.text&&t.text!==t.name?` — ${t.text.replace(/\.$/,'').replace(/^./,c=>c.toLowerCase())}`:''}.`,
+    iu[0]&&`It is intended for ${(iu[0].attrs.indication||iu[0].text||iu[0].name).replace(/\.$/,'').replace(/^./,c=>c.toLowerCase())}.`,us.length&&`It is used by ${names(us)}.`].filter(Boolean).join(' ');
    return {lead,sections:[
-    iu.length&&S('Intended use',iu,'',()=>iu.map(x=>{const f=[['Indication','indication'],['Patients','patientPopulation'],['Benefit','clinicalBenefit'],['Where','operationalContext'],['Not for','contraindication'],['Classification','regulatoryClassification']].filter(([,k])=>x.attrs[k]);
-     return `<div class="entry" id="x-${x.ix}"><h3><button data-go="${href(x)}">${esc(x.name)}</button>${x.ref?`<span class="ref">${esc(x.ref)}</span>`:''}</h3><p>${esc(x.text||x.attrs.shortDescription||'')}</p><div class="facts">${f.map(([t,k])=>`<div class="fact"><span>${t}</span><b>${esc(x.attrs[k])}</b></div>`).join('')}</div></div>`}).join('')),
-    us.length&&S('Users',us,`${plural(us.length,'kind')} of user.`),
-    where.length&&S('Where it is used',where),
-    uc.length&&S('Use cases',uc,`What people set out to do with it.`,()=>entries(uc,{facts:/goalStatement|successOutcome|useCaseKind/})),
-    ...wf.map(w=>S(w.name,[w],w.text||`${plural((kids.get(w.id)||[]).length,'scenario')}, step by step.`,()=>(kids.get(w.id)||[]).map(flowCard).join('')||entry(w)))]}}},
- {id:'functional',title:'What it does',q:'The functions it performs and the order they run in',icon:'flow',layers:['functional'],
-  build(pool,take){const fn=take(pool.filter(e=>/SystemFunction|ComponentFunction/.test(e.kind)&&!/SystemFunction|ComponentFunction|FunctionalFlow/.test(byId.get(e.owner)?.kind||''))),
-   sub=take(pool.filter(e=>/SystemFunction|ComponentFunction|ActionUsage/.test(e.kind))),fl=take(byKindIn(pool,'FunctionalFlow')),sm=take(byKindIn(pool,'StateMachine'));
-   return {lead:fn.length?`The model names ${plural(fn.length,'top-level function')}${sub.length?`, broken down into ${plural(sub.length,'step')}`:''}.`:'',sections:[
-    fn.length&&S('Functions',fn,'',()=>entries(fn,{facts:/outputDescription|inputDescription/})),
-    fl.length&&S('Functional flows',fl,'Each flow is the order its functions run in.',()=>fl.map(flowCard).join('')),
-    ...sm.map(m=>{const st=take(pool.filter(e=>{let p=byId.get(e.owner);while(p){if(p===m)return true;p=byId.get(p.owner)}return false}));return S(m.name,[m,...st],`${plural(st.length,'state')} and the transitions between them.`,()=>entries([m,...st],{noKids:true,maxRel:2}))})]}}},
- {id:'architecture',title:'How it is structured',q:'Its subsystems, their components, and what connects them',icon:'layers',layers:['logical'],
-  build(pool,take){const t=top(),l1=t?kids.get(t.id)||[]:[];if(t)take([t]);
-   const secs=l1.map(s=>{const c=take([s,...(kids.get(s.id)||[])]).slice(1);return S(s.name,[s,...c],s.text||(c.length?`${plural(c.length,'component')}: ${names(c)}.`:human(s.kind)),()=>entry(s,{noKids:true})+(c.length?entries(c):''))});
-   const it=interfaces().filter(r=>byId.get(r.source).layer==='logical');const ind=D.relationships.filter(r=>r.kind==='independentOf'&&byId.has(r.source)&&byId.has(r.target));
-   const others=take(pool.filter(e=>!e.owner&&isSys(e)&&e!==t));others.forEach(o=>take(kids.get(o.id)||[]));
-   return {lead:t?`${t.name} is made of ${plural(l1.length,'subsystem')}: ${names(l1)}.${it.length?` ${plural(it.length,'interface')} connect them.`:''}`:'',sections:[...secs,
-    it.length&&S('Interfaces',[],`${plural(it.length,'interface')}, read from sender to receiver.`,()=>`<table class="tbl"><thead><tr><th>Interface</th><th>From</th><th>To</th></tr></thead><tbody>${it.map(r=>`<tr><td>${esc(human(r.name||'')||human(r.kind))}</td><td>${link(byId.get(r.source))}</td><td>${link(byId.get(r.target))}</td></tr>`).join('')}</tbody></table>`),
-    ind.length&&S('Independence',[],'Parts declared independent of each other, so one failure cannot take out both.',()=>`<ul>${ind.map(r=>`<li>${link(byId.get(r.source))} is independent of ${link(byId.get(r.target))}.</li>`).join('')}</ul>`),
-    ...others.map(o=>S(o.name,[o],o.text||'',()=>entry(o)))]}}},
- {id:'built',title:'What is built',q:'The hardware and software that realize the design',icon:'cpu',layers:['implementation','realization'],
-  build(pool,take){const rootsI=take(pool.filter(e=>!e.owner&&kids.has(e.id)&&e.layer==='implementation'));
-   const secs=rootsI.map(r=>{const all=[];const walk=x=>{(kids.get(x.id)||[]).forEach(c=>{all.push(c);walk(c)})};walk(r);take(all);const c=kids.get(r.id)||[];
-    return S(r.name,[r,...all],r.text||`${plural(c.length,'part')}: ${names(c.slice(0,6))}${c.length>6?' and more':''}.`,()=>entries(c,{facts:/safetyClass|soupClassification|partNumber|manufacturer|version/}))});
-   const io=take(pool.filter(e=>/InterfaceItem|DataInterface|PhysicalInterface/.test(e.kind)));
-   const dep=take(pool.filter(e=>e.layer==='realization'));
-   return {lead:rootsI.length?`The design is built as ${names(rootsI)}.`:'',sections:[...secs,
-    io.length&&S('Data and signals exchanged',io,'',()=>entries(io,{maxRel:2})),
-    dep.length&&S('Where the software runs',dep,'',()=>entries(dep.filter(e=>!e.owner||!dep.includes(byId.get(e.owner)))))]}}},
- {id:'requirements',title:'What it must do',q:'Needs, and the requirements that come from them',icon:'clip',layers:['requirements'],
-  build(pool,take){const nd=take(byKindIn(pool,'Need'));take(byKindIn(pool,'IntendedUse'));const rq=take(byKindIn(pool,'Requirement'));
+    t&&S('System boundary',[],bd||`What is inside ${t.name}, and who and what is outside it.`,()=>`${contextDiagram(t,us,[...env,...ext])}
+     ${bd?'':t.text?`<p>${esc(dot(t.text))}</p>`:''}${(kids.get(t.id)||[]).length?`<p>Inside the boundary: ${links(kids.get(t.id))}.</p>`:''}${us.length||ext.length?`<p>Outside it: ${links([...us,...ext])}.</p>`:''}
+     <p class="note">The parts inside are described in the Logical architecture chapter.</p>`,[t]),
+    iu.length&&S('Intended use',iu),
+    us.length&&S('Users and stakeholders',us,`${plural(us.length,'kind')} of user.`),
+    env.length&&S('Use environment',env,'Where it is used, and the conditions it must work in.'),
+    ext.length&&S('External systems and entities',ext,'The people, equipment and systems around it that it works with.')]}}},
+ {id:'clinical',title:'Clinical use cases',q:'What people set out to do with it, and how a procedure runs step by step',icon:'users',
+  has:inLayer('operational','human-factors','human_factors'),
+  build(pool,take){const uc=take(byKindIn(pool,'OperationalUseCase')),cap=take(byKindIn(pool,'OperationalCapability')),wf=take(byKindIn(pool,'OperationalWorkflow'));
+   take(pool.filter(e=>/OperativeScenario|OperativeAction|ActionUsage/.test(e.kind)&&e.owner&&byId.has(e.owner)));const ue=take(byKindIn(pool,'UseError'));
+   return {lead:[uc.length&&`${plural(uc.length,'use case')}: ${names(uc)}.`,wf.length&&`${plural(wf.length,'workflow')} describe${wf.length===1?'s':''} how the work runs.`].filter(Boolean).join(' '),sections:[
+    uc.length&&S('Use cases',uc,'What people set out to do with it.'),
+    cap.length&&S('Capabilities',cap,'What it makes possible.'),
+    ...wf.map(w=>S(w.name,[w],w.text||`${plural((kids.get(w.id)||[]).length,'scenario')}, step by step.`)),
+    ue.length&&S('Use errors',ue,'Mistakes a user could make, found in usability analysis.')]}}},
+ {id:'requirements',title:'Requirements',q:'Needs, and the requirements that come from them',icon:'clip',has:inLayer('requirements'),
+  build(pool,take){const nd=take(byKindIn(pool,'Need')),rq=take(byKindIn(pool,'Requirement'));
    const byType={};for(const r of rq)(byType[r.attrs.requirementType||'']=byType[r.attrs.requirementType||'']||[]).push(r);
    const typed=Object.entries(byType);
    return {lead:`${plural(nd.length,'need')} and ${plural(rq.length,'requirement')}. ${rq.filter(checkedReq).length} of the requirements have a check.`,sections:[
     nd.length&&S('Needs',nd,'What users and stakeholders need, in their words.'),
-    ...typed.map(([t,a])=>S(typed.length>1&&t?`${human(t)} requirements`:'Requirements',a,'',()=>entries(a,{facts:/acceptanceCriteria|concernKind|priority/})))]}}},
- {id:'safety',title:'What could go wrong',q:'Hazards, what causes them, and how the design reduces them',icon:'shield',layers:['safety_risk'],
-  build(pool,take){const hz=take(byKindIn(pool,'Hazard'));take(pool.filter(e=>/HazardCause|HazardousSituation|Harm|SequenceOfEvents/.test(e.kind)));
+    ...typed.map(([t,a])=>S(typed.length>1&&t?`${human(t)} requirements`:'Requirements',a))]}}},
+ {id:'functional',title:'Functional view',q:'The functions it performs, the order they run in, and its modes',icon:'flow',has:inLayer('functional'),
+  build(pool,take){const fn=take(pool.filter(e=>/SystemFunction|ComponentFunction/.test(e.kind)&&!/SystemFunction|ComponentFunction|FunctionalFlow/.test(byId.get(e.owner)?.kind||''))),
+   sub=take(pool.filter(e=>/SystemFunction|ComponentFunction|ActionUsage/.test(e.kind)&&e.owner&&pool.includes(byId.get(e.owner)))),fl=take(byKindIn(pool,'FunctionalFlow')),sm=take(byKindIn(pool,'StateMachine'));
+   return {lead:fn.length?`The model names ${plural(fn.length,'top-level function')}${sub.length?`, broken down into ${plural(sub.length,'step')}`:''}.`:'',sections:[
+    fn.length&&S('Functions',fn),
+    fl.length&&S('Functional flows',fl,'Each flow is the order its functions run in.'),
+    ...sm.map(m=>{const st=take(pool.filter(e=>{let p=byId.get(e.owner);while(p){if(p===m)return true;p=byId.get(p.owner)}return false}));return S(m.name,[m,...st],`${plural(st.length,'state')} and the transitions between them.`)})]}}},
+ {id:'architecture',title:'Logical architecture',q:'Its subsystems, their components, and the interfaces between them',icon:'layers',
+  has:e=>e.layer==='logical'||e.kind==='InterfaceItem',
+  build(pool,take){const t=top(),l1=t?kids.get(t.id)||[]:[];if(t)take([t]);
+   const secs=l1.map(s=>{const c=take([s,...(kids.get(s.id)||[])]).slice(1);return S(s.name,[s,...c],s.text||(c.length?`${plural(c.length,'component')}: ${names(c)}.`:human(s.kind)))});
+   const it=interfaces().filter(r=>byId.get(r.source).layer==='logical');const ind=D.relationships.filter(r=>r.kind==='independentOf'&&byId.has(r.source)&&byId.has(r.target));
+   const others=take(pool.filter(e=>!e.owner&&isSys(e)&&e!==t));others.forEach(o=>take(kids.get(o.id)||[]));
+   const items=take(byKindIn(pool,'InterfaceItem'));
+   return {lead:t?`${t.name} is made of ${plural(l1.length,'subsystem')}: ${names(l1)}.${it.length?` ${plural(it.length,'interface')} connect them.`:''}`:'',sections:[...secs,
+    it.length&&S('Interfaces',[],`${plural(it.length,'interface')}, read from sender to receiver.`,()=>`<table class="tbl"><thead><tr><th>Interface</th><th>From</th><th>To</th></tr></thead><tbody>${it.map(r=>`<tr><td>${esc(human(r.name||'')||human(r.kind))}</td><td>${link(byId.get(r.source))}</td><td>${link(byId.get(r.target))}</td></tr>`).join('')}</tbody></table>`),
+    items.length&&S('Data and signals exchanged',items,'What flows across the interfaces.'),
+    ind.length&&S('Independence',[],'Parts declared independent of each other, so one failure cannot take out both.',()=>`<ul>${ind.map(r=>`<li>${link(byId.get(r.source))} is independent of ${link(byId.get(r.target))}.</li>`).join('')}</ul>`),
+    ...others.map(o=>S(o.name,[o],o.text||''))]}}},
+ {id:'software',title:'Software architecture',q:'The software items, third-party software, and where the software runs',icon:'gear',
+  has:e=>/implementation|realization/.test(e.layer)&&SWKIND.test(e.kind),
+  build(pool,take){const secs=trees(pool,take),di=take(byKindIn(pool,'DataInterface')),dep=take(pool.filter(e=>e.layer==='realization'));
+   const all=pool,soup=all.filter(e=>/SOUP/.test(e.kind)),cls=uniq(all.map(e=>e.attrs.safetyClass||e.attrs.softwareSafetyClass).filter(Boolean));
+   return {lead:[secs.length&&`The software is organised as ${names(secs.map(s=>s.els[0]))}, with ${plural(all.filter(e=>/implementation/.test(e.layer)).length-secs.length,'software item')}.`,
+    cls.length&&`Software safety class: ${listWords(cls)}.`,soup.length&&`${plural(soup.length,'item')} ${soup.length===1?'is':'are'} third-party software (SOUP).`].filter(Boolean).join(' '),sections:[...secs,
+    soup.length&&S('Third-party software (SOUP)',[],'Software from others, each with the version and the reason it is trusted.',()=>`<table class="tbl"><thead><tr><th>Item</th><th>Version</th><th>Supplier</th></tr></thead><tbody>${soup.map(e=>`<tr><td>${link(e)}</td><td>${esc(e.attrs.version||e.attrs.soupVersion||'—')}</td><td>${esc(e.attrs.manufacturer||e.attrs.supplier||e.attrs.vendor||'—')}</td></tr>`).join('')}</tbody></table>`),
+    di.length&&S('Data interfaces',di,'The data the software exchanges.'),
+    dep.length&&S('Deployment',dep.filter(e=>!e.owner||!dep.includes(byId.get(e.owner))),'What is deployed, and the runtime it runs on.')]}}},
+ {id:'hardware',title:'Hardware architecture',q:'The assemblies, sensors, actuators and electronics that are built',icon:'cpu',
+  has:inLayer('implementation','realization'),
+  build(pool,take){const secs=trees(pool,take),pi=take(byKindIn(pool,'PhysicalInterface')),cpu=take(pool.filter(e=>e.layer==='realization'));
+   const n=k=>pool.filter(e=>k.test(e.kind)).length,cnt=[[/Sensor/,'sensor'],[/Actuator/,'actuator'],[/Electronic/,'electronic component']].map(([k,w])=>n(k)&&plural(n(k),w)).filter(Boolean);
+   return {lead:[secs.length&&`The hardware is built as ${names(secs.map(s=>s.els[0]))}.`,cnt.length&&`It includes ${listWords(cnt)}.`].filter(Boolean).join(' '),sections:[...secs,
+    pi.length&&S('Physical interfaces',pi,'Connectors, cables and mechanical joins.'),
+    cpu.length&&S('Computing hardware',cpu.filter(e=>!e.owner||!cpu.includes(byId.get(e.owner))),'The processors and memory the software runs on.')]}}},
+ {id:'safety',title:'Risk management',q:'Hazards, what causes them, and how the design reduces them',icon:'shield',has:inLayer('safety_risk'),
+  build(pool,take){const hz=take(byKindIn(pool,'Hazard')),chain=take(pool.filter(e=>/HazardCause|HazardousSituation|Harm|SequenceOfEvents/.test(e.kind)));
    const rc=take(byKindIn(pool,'RiskControlMeasure')),rk=take(pool.filter(e=>/^(Risk|ResidualRisk|OverallResidualRiskEvaluation)$/.test(e.kind)));
    const fmea=take(pool.filter(e=>/^FMEA|^Failure|DetectionMethod/.test(e.kind))),ft=take(pool.filter(e=>/FaultTree|MinimalCutSet/.test(e.kind)));
    const unchecked=rc.filter(x=>!rels(x,'out',/verifiedBy/).length).length;
    return {lead:hz.length?`${plural(hz.length,'hazard')} ${hz.length===1?'is':'are'} analysed, and ${plural(rc.length,'risk control')} reduce${rc.length===1?'s':''} them. ${unchecked?`${unchecked} of the controls ${unchecked===1?'has':'have'} no check traced yet.`:'Every control has a check.'}`:'',sections:[
-    hz.length&&S('Hazards',hz,'Each reads from cause, to hazard, to what it can lead to, to the controls and their checks.',()=>`<div class="list">${hz.map(hazardCard).join('')}</div>`),
-    rc.length&&S('Risk controls',rc,'',()=>entries(rc,{facts:/controlKind|implementationKind|verificationStatus/})),
-    rk.length&&S('Risk estimates',rk,'',()=>entries(rk,{facts:/probability|severityEstimate|riskLevel|acceptability|benefitRisk/})),
-    fmea.length&&S('Failure modes and effects',fmea,'',()=>entries(fmea,{maxRel:3})),
-    ft.length&&S('Fault trees',ft,'',()=>entries(ft,{maxRel:3}))]}}},
- {id:'cyber',title:'How it is protected',q:'Assets, threats and the protections against them',icon:'lock',layers:['cybersecurity'],build:()=>({lead:'',sections:[]})},
- {id:'verification',title:'How we know it works',q:'The checks, and which requirements they cover',icon:'check',layers:['verification_validation'],
+    hz.length&&S('Hazards',hz,'Each reads from cause, to hazard, to what it can lead to, to the controls and their checks.',null,chain),
+    rc.length&&S('Risk controls',rc),
+    rk.length&&S('Risk estimates',rk),
+    fmea.length&&S('Failure modes and effects',fmea),
+    ft.length&&S('Fault trees',ft)]}}},
+ {id:'cyber',title:'Cybersecurity',q:'Assets, trust boundaries, threats and the protections against them',icon:'lock',has:inLayer('cybersecurity'),
+  build(pool,take){const order=['CybersecurityAsset','TrustBoundary','Threat','Vulnerability','CyberHazard','CyberRisk','CyberMitigation','SecurityRequirement'];
+   const g=order.map(k=>[k,take(byKindIn(pool,k))]).filter(([,a])=>a.length);const th=pool.filter(e=>e.kind==='Threat').length,mi=pool.filter(e=>e.kind==='CyberMitigation').length;
+   return {lead:th?`${plural(th,'threat')} ${th===1?'is':'are'} analysed${mi?`, with ${plural(mi,'protection')}`:''}.`:'',sections:g.map(([k,a])=>S(kindTitle(k),a))}}},
+ {id:'verification',title:'Verification & validation',q:'The checks, and which requirements and controls they cover',icon:'check',has:inLayer('verification_validation'),
   build(pool,take){const rq=reqs(),ok=rq.filter(checkedReq),vc=take(byKindIn(pool,'VerificationCase')),va=take(byKindIn(pool,'ValidationCase'));const by={};for(const r of rq)(by[r.kind]=by[r.kind]||[]).push(r);
    const miss=rq.filter(r=>!checkedReq(r));
    return {lead:rq.length?`${ok.length} of ${plural(rq.length,'requirement')} have a check. The model holds ${plural(vc.length,'verification case')}${va.length?` and ${plural(va.length,'validation case')}`:''}.`:'',sections:[
     rq.length&&S('Coverage',[],'A requirement counts as checked when a verification case traces to it.',()=>Object.entries(by).map(([k,a])=>{const n=a.filter(checkedReq).length;return `<div class="bar"><b>${esc(kindTitle(k))}</b><div class="track"><i style="width:${n/a.length*100}%;background:var(--grn)"></i></div><span>${n}/${a.length}</span></div>`}).join('')),
-    vc.length&&S('Verification cases',vc,'',()=>entries(vc,{facts:/methodKind|acceptanceCriteria|result/})),
-    va.length&&S('Validation cases',va,'',()=>entries(va,{facts:/methodKind|acceptanceCriteria|result/})),
+    vc.length&&S('Verification cases',vc,'Did we build it right: each case checks a requirement or a risk control.'),
+    va.length&&S('Validation cases',va,'Did we build the right thing: each case checks it meets the users’ needs.'),
     miss.length&&S('Not yet checked',[],`${plural(miss.length,'requirement')} with no check traced.`,()=>`<table class="tbl"><thead><tr><th>ID</th><th>Requirement</th></tr></thead><tbody>${miss.map(e=>`<tr><td><span class="ref">${esc(e.ref)}</span></td><td>${link(e)}${e.text&&e.text!==e.name?`<br><span class="note">${esc(cut(e.text,160))}</span>`:''}</td></tr>`).join('')}</tbody></table>`)]}}},
- {id:'regulatory',title:'Regulatory & records',q:'How it is classified, the standards cited, and its records',icon:'file',layers:['artifacts'],
+ {id:'regulatory',title:'Regulatory & records',q:'How it is classified, the standards cited, and its records',icon:'file',has:inLayer('artifacts'),
   build(pool,take){const cls=firstAttr(/regulatoryClassification/i),std=uniq(E.flatMap(e=>Object.entries(e.attrs||{}).filter(([k])=>/standardReference|regulationReference/i.test(k)).map(([,v])=>v)));
    return {lead:cls?`Classification: ${cls}`:'',sections:[
     (cls||std.length)&&S('Classification and standards',[],'',()=>`${cls?`<p class="bodytext">${esc(cls)}</p>`:''}${std.length?`<div class="chips" style="margin-top:12px">${std.map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div>`:''}`)]}}}];
 
 let BOOK=[],WHERE=new Map();
 function buildBook(){
- BOOK=[];WHERE=new Map();
+ BOOK=[];WHERE=new Map();const claimed=new Set();
  for(const c of CHAPTERS){
-  const pool=E.filter(e=>c.layers.includes(e.layer)),used=new Set();
+  const pool=E.filter(e=>c.has(e)&&!claimed.has(e.id)),used=new Set();
   const take=a=>{a.forEach(e=>used.add(e.id));return a};
   const r=c.build(pool,take);let secs=r.sections.filter(Boolean);
   // what the chapter did not feature still belongs in it: group it by kind
   const rest=pool.filter(e=>!used.has(e.id)&&!(e.owner&&byId.has(e.owner)&&pool.includes(byId.get(e.owner))));
   const by={};for(const e of rest)(by[e.kind]=by[e.kind]||[]).push(e);
   for(const [k,a] of Object.entries(by).sort((x,y)=>y[1].length-x[1].length))secs.push(S(kindTitle(k),a));
+  pool.forEach(e=>claimed.add(e.id));
   if(!secs.length)continue;
   const n=BOOK.length+1;const ch={...c,n,lead:r.lead,sections:secs};
   if(!ch.lead)ch.lead=`This chapter covers ${listWords(secs.map(s=>s.els.length?`${s.title.toLowerCase()} (${s.els.length})`:s.title.toLowerCase()))}.`;
-  secs.forEach((s,i)=>{const walk=e=>{if(!WHERE.has(e.id))WHERE.set(e.id,[ch,i]);(kids.get(e.id)||[]).forEach(walk)};s.els.forEach(walk)});
+  secs.forEach((s,i)=>{const walk=e=>{if(!WHERE.has(e.id))WHERE.set(e.id,[ch,i]);(kids.get(e.id)||[]).forEach(walk)};s.els.forEach(walk);s.refs.forEach(e=>{if(!WHERE.has(e.id))WHERE.set(e.id,[ch,i])})});
   BOOK.push(ch);
  }
 }
@@ -958,7 +1017,7 @@ const route=()=>(location.hash||'#overview').slice(1);
 function render(){
  let r=route();
  // older addresses now open their chapter
- const RED={'vp-clinical':'ch-clinical','vp-regulatory':'ch-regulatory',risks:'ch-safety',checks:'ch-verification',views:'contents'};
+ const RED={'vp-clinical':'ch-clinical','vp-regulatory':'ch-regulatory',risks:'ch-safety',checks:'ch-verification',views:'contents','ch-built':'ch-hardware'};
  if(D&&RED[r]&&(!RED[r].startsWith('ch-')||chOf(RED[r].slice(3)))){location.replace('#'+RED[r]);return}
  let html,focus=null;
  if(!D)html=empty();

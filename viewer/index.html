@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MEMO model viewer</title>
+<title>Medical Device Companion</title>
 <meta name="claude:search" content="A read-only, model-agnostic viewer for MEMO medical device engineering models. People pick or open an exported model and browse its structure, layers, relationships, risk chains, verification coverage and views in plain language, with search and a simple keyword ask. Clean white app layout with a blue accent and sidebar tree, like a model browser or product explorer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -86,7 +86,7 @@ button.chip:hover{background:var(--blueSoft);color:var(--blue)}
 .hi{background:var(--redSoft);color:var(--red)}.md{background:var(--ambSoft);color:var(--amb)}.lo{background:var(--grnSoft);color:var(--grn)}
 .facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:18px}
 .fact{background:var(--soft);border-radius:12px;padding:10px 14px}
-.fact span{display:block;color:var(--mute);font-size:13px}.fact b{font-weight:600;overflow-wrap:anywhere}
+.fact span{display:block;color:var(--mute);font-size:13px}.fact b{font-weight:500;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
 details.eng{margin-top:28px;border-top:1px solid var(--line);padding-top:14px;color:var(--mute);font-size:14px}
 details.eng summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-weight:600}
 details.eng dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:8px 0 0}
@@ -121,6 +121,68 @@ dialog::backdrop{background:#0b111b88}
 #sres button:hover,#sres button.sel{background:var(--soft)}
 #sres small{color:var(--mute);display:block;font-size:13px}
 [hidden]{display:none!important}
+/* overview, levels and viewpoints */
+.pagebar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.pagebar .crumbs{margin:0}.crumbs svg.i{width:18px;height:18px}
+.jump select{min-height:42px;border:1px solid var(--blue);color:var(--blue);border-radius:12px;background:var(--card);padding:0 12px;font-weight:600;font-size:15px}
+.jump span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+.hero>div:first-child{flex:1 1 420px}
+.stepper{display:flex;align-items:flex-start;padding-top:6px}
+.step{display:grid;justify-items:center;gap:8px;min-width:110px;position:relative;color:var(--mute);font-size:15px;padding:4px 6px}
+.step i{width:20px;height:20px;border-radius:50%;border:2px solid var(--shade);background:var(--card);position:relative;z-index:1}
+.step+.step::before{content:"";position:absolute;top:13px;right:calc(50% + 10px);width:calc(100% - 20px);height:2px;background:var(--shade)}
+.step.done i,.step.on i{border-color:var(--blue)}.step.on i{background:var(--blue);box-shadow:0 0 0 4px var(--blueSoft)}
+.step.on{color:var(--ink);font-weight:600}
+.step:hover span{color:var(--blue)}
+.ovgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:24px;margin-top:10px;align-items:center}
+.pic{margin:0}.picin{position:relative;margin-top:44px}
+.pic img{display:block;width:100%;height:auto}
+.callout{position:absolute;transform:translate(-50%,calc(-100% - 30px));background:var(--tealSoft);color:var(--ink);border:1px solid light-dark(#bfe6e1,#1f4a46);border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px;white-space:nowrap;box-shadow:0 2px 8px #0f1b2d14}
+.callout:hover{background:var(--blueSoft);border-color:var(--blue)}
+.lead{position:absolute;width:2px;height:30px;background:var(--teal);transform:translate(-50%,-100%)}
+.lead::after{content:"";position:absolute;bottom:-4px;left:-3px;width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.gen{margin:0;display:grid;justify-items:center;gap:0;padding:18px;background:var(--soft);border-radius:18px}
+.gsys{display:flex;align-items:center;gap:10px;padding:14px 22px;border-radius:14px;background:var(--blue);color:#fff;font-size:17px}
+.gsys .i{color:#fff}
+.gbus{width:2px;height:22px;background:var(--shade)}
+.gparts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;width:100%;border-top:2px solid var(--shade);padding-top:18px}
+.gpart{display:grid;justify-items:center;text-align:center;gap:4px;padding:14px 10px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.gpart:hover{border-color:var(--blue)}.gpart .i{color:var(--blue)}.gpart b{font-size:14px}.gpart span{font-size:12px;color:var(--mute)}
+.glance{background:var(--soft);border-radius:18px;padding:22px}
+.glance h2{margin-bottom:8px}
+.gl{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.gl:first-of-type{border-top:0}
+.gi{width:42px;height:42px;border-radius:50%;background:var(--tealSoft);color:var(--teal);display:grid;place-items:center;flex:none}
+.gl b{display:block}.gl p{color:var(--mute);font-size:15px;line-height:1.4}
+.vps{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.dd b{flex:1;font-size:15px}.dd .note:empty{display:none}
+.vp,.dd{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);border-radius:14px;padding:14px 14px;background:var(--card);transition:border-color .15s,box-shadow .15s}
+.vp:hover,.dd:hover{border-color:var(--blue);box-shadow:0 4px 14px light-dark(#1666e01a,#0006)}
+.vp>.i:first-child{width:30px;height:30px;color:var(--blue)}
+.vp div{flex:1}.vp b{display:block}.vp span{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.i.ch{width:18px;height:18px;color:var(--blue);margin-left:auto}
+.deeper{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.dd .i:first-child{color:var(--mute)}
+.dd.on{background:var(--blueSoft);border-color:light-dark(#b7d0f8,#2a4a7a)}.dd.on,.dd.on .i:first-child{color:var(--blue)}
+.nextbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+button.link{color:var(--ink);font:inherit}button.link:hover{color:var(--blue)}
+.ifc .chips{margin-top:6px;align-items:center}.ifc .chips>svg{width:18px;height:18px;color:var(--mute)}
+.flowcard{border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:12px;display:grid;gap:10px}
+.fh{display:flex;gap:10px;align-items:center}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;counter-reset:s}
+.flow button{width:100%;height:100%;display:grid;gap:4px;text-align:left;align-content:start;padding:12px;border-radius:12px;background:var(--soft);position:relative}
+.flow button:hover{background:var(--blueSoft)}
+.flow .num{width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.flow span:not(.num){color:var(--mute);font-size:14px;line-height:1.4}
+aside details.layers>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px}
+aside details.layers>summary::before{content:"›";font-size:18px;transition:transform .15s}
+aside details.layers[open]>summary::before{transform:rotate(90deg)}
+aside details.layers>summary::-webkit-details-marker{display:none}
+@media(max-width:1100px){.ovgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.step{min-width:84px;font-size:13px}.vps,.deeper{grid-template-columns:repeat(2,minmax(0,1fr))}.callout{font-size:12px;padding:4px 9px}.lead{height:22px}.callout{transform:translate(-50%,calc(-100% - 22px))}}
+@media(max-width:620px){.hero .stepper{width:100%;justify-content:space-between}.step{min-width:0;flex:1}.vps,.deeper{grid-template-columns:minmax(0,1fr)}.jump{width:100%}.jump select{width:100%}}
+
 .scrim{display:none}
 a.chip{text-decoration:none;color:inherit}
 .filter{display:flex;align-items:center;gap:10px;margin-top:20px;border:1px solid var(--line);border-radius:12px;padding:0 14px;max-width:520px}
@@ -164,7 +226,7 @@ details.extra[open]>summary{margin-bottom:12px}
  .card span{font-size:13px}
  .sec{margin-top:26px}
 }
-@media(max-width:620px){.brand small{display:none}.li>svg.i:first-child{display:none}.rel{grid-template-columns:minmax(0,1fr)}.rel>span{padding-top:0}.bar{grid-template-columns:minmax(0,1fr) auto}.bar .track{grid-column:1/-1;grid-row:2}}
+@media(max-width:620px){.brand small{display:none}.brand b{font-size:16px;line-height:1.15}.brand{flex:1 1 auto;min-width:0}.logo{width:38px;height:38px}.li>svg.i:first-child{display:none}.rel{grid-template-columns:minmax(0,1fr)}.rel>span{padding-top:0}.bar{grid-template-columns:minmax(0,1fr) auto}.bar .track{grid-column:1/-1;grid-row:2}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -173,7 +235,7 @@ details.extra[open]>summary{margin-bottom:12px}
  <button class="hbtn" id="menu" aria-label="Open navigation"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
  <div class="brand">
   <span class="logo"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="#fff"/></svg></span>
-  <div><b>MEMO Viewer</b><small>Understand · Explore · Ask</small></div>
+  <div><b>Medical Device Companion</b><small>Understand · Explore · Ask</small></div>
  </div>
  <nav class="top" id="topnav"></nav>
  <div class="pick"><label for="model" class="note">Model</label><select id="model"></select></div>
@@ -213,7 +275,7 @@ gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.6 4.6l2.1 2.
 lock:'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
 alert:'<path d="M12 4 2.5 20h19z"/><path d="M12 10v4.5M12 17.5h.01"/>',
 eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
-search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',chev:'<path d="m9 6 6 6-6 6"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'
+target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',chev:'<path d="m9 6 6 6-6 6"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'
 };
 const ic=(n,c='i')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||P.box}</svg>`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -272,7 +334,7 @@ function load(slug){
  for(const e of E)if(e.owner&&byId.has(e.owner))(kids.get(e.owner)||kids.set(e.owner,[]).get(e.owner)).push(e);
  for(const r of D.relationships){if(!byId.has(r.source)||!byId.has(r.target))continue;
   (out.get(r.source)||out.set(r.source,[]).get(r.source)).push(r);(inc.get(r.target)||inc.set(r.target,[]).get(r.target)).push(r)}
- computeRoots();if(roots()[0])open[roots()[0].id]=true;
+ computeRoots();open['g-hier']=true;
 }
 // the structure tree: top-level elements that contain others, plus systems; systems first, then by layer
 const isSys=e=>/^(System|SystemOfSystems)$/.test(e.kind);
@@ -297,25 +359,54 @@ const hazards=()=>ofKind('Hazard');
 /* ---------- chrome ---------- */
 function topnav(r){
  const items=[['overview','Overview','home'],['explore','Explore','layers'],['views','Viewpoints','grid'],['ask','Ask','chat']];
- const cur=r==='overview'?'overview':r==='ask'?'ask':/^(views|view-|risks|checks|layer-)/.test(r)?'views':'explore';
+ const cur=r==='overview'?'overview':r==='ask'?'ask':/^(views|view-|vp-|risks|checks|layer-)/.test(r)?'views':'explore';
  const nb=items.map(([h,t,i])=>`<button data-go="${h}" aria-current="${cur===h}">${ic(i)}<span>${t}</span></button>`).join('');
  document.getElementById('topnav').innerHTML=nb;document.getElementById('tabbar').innerHTML=nb;
  const sel=document.getElementById('model');
  sel.innerHTML=modelOptions();}
 const modelOptions=()=>Object.values(MODELS).map(m=>`<option value="${esc(m.slug)}"${D&&m.slug===D.slug?' selected':''}>${esc(m.name)}</option>`).join('');
+/* the system's levels: the top system, its subsystems, their components */
+const levels=()=>{const t=top();if(!t)return[[],[],[]];const l1=kids.get(t.id)||[];const l2=l1.flatMap(s=>kids.get(s.id)||[]);return[[t],l1,l2]};
+const LEVELS=[['System','level-0'],['Subsystems','level-1'],['Components','level-2']];
+const intended=()=>ofKind('IntendedUse')[0];
+const users=()=>ofKind('User');
+const workflows=()=>E.filter(e=>/OperationalWorkflow|OperationalUseCase/.test(e.kind));
+const vcases=()=>E.filter(e=>/VerificationCase|ValidationCase|TestCase/.test(e.kind));
+const regulatory=()=>E.filter(e=>e.layer==='artifacts'||/Regulat|Standard/.test(e.kind));
+const interfaces=()=>D.relationships.filter(r=>CONNECT.test(r.kind)&&byId.has(r.source)&&byId.has(r.target)&&r.source!==r.target);
+const firstAttr=re=>{for(const e of [intended(),top(),...E].filter(Boolean))for(const[k,v]of Object.entries(e.attrs||{}))if(re.test(k)&&v)return v;return''};
+// the viewpoints a reader picks from, each shown only when the model has something for it
+const VIEWPOINTS=[
+ ['clinical','Clinical','Use, workflow and outcomes','users',()=>workflows().length+users().length+(intended()?1:0)],
+ ['functional','Functional','What the system does','flow',()=>E.filter(e=>e.layer==='functional').length],
+ ['architecture','Architecture','How it is structured','layers',()=>levels()[1].length],
+ ['safety','Safety & risk','Hazards and controls','shield',()=>hazards().length||E.filter(e=>e.layer==='safety_risk').length],
+ ['verification','Verification','How it is checked','check',()=>reqs().length+vcases().length],
+ ['physical','Hardware & software','What is built','cpu',()=>E.filter(e=>e.layer==='implementation').length],
+ ['regulatory','Regulatory & standards','Classification and records','file',()=>regulatory().length+(firstAttr(/regulatoryClassification|standard/i)?1:0)]];
+const vpGo=id=>({architecture:'level-1',safety:hazards().length?'risks':'layer-safety_risk',verification:'checks',functional:'layer-functional',physical:'layer-implementation'})[id]||'vp-'+id;
+
 function side(r){
  if(!D){document.getElementById('side').innerHTML='<p class="note">No model loaded.</p>';return}
  const cur=r.startsWith('e-')?E[+r.slice(2)]:null;
- const twb=e=>kids.has(e.id)?`<button class="tw" data-tog="${e.ix}" aria-expanded="${!!open[e.id]}" aria-label="Expand ${esc(e.name)}">${ic('chev')}</button>`:'<span class="tw ph"></span>';
- const node=(e,d)=>`<li><div class="row">${twb(e)}<button class="item" data-go="${href(e)}" aria-current="${cur===e}">${ic(icon(e))}<span>${esc(e.name)}</span></button></div>${open[e.id]&&d<6?`<ul class="tree">${(kids.get(e.id)||[]).map(c=>node(c,d+1)).join('')}</ul>`:''}</li>`;
- const lk=(h,t,i,n)=>`<li><div class="row"><span class="tw ph"></span><button class="item" data-go="${h}" aria-current="${r===h}">${ic(i)}<span>${esc(t)}</span>${n!=null?`<span class="ct">${n}</span>`:''}</button></div></li>`;
- document.getElementById('side').innerHTML=`${Object.keys(MODELS).length>1?`<div class="drawerpick"><label class="note" for="model2">Model</label><select id="model2">${modelOptions()}</select></div>`:''}<div class="sys">${ic('layers')}${esc(D.name)}</div><ul class="tree">
-  ${lk('overview','Overview','home')}
-  ${hazards().length?lk('risks','Risk chains','shield',hazards().length):''}
-  ${reqs().length?lk('checks','Verification coverage','check'):''}
-  ${D.views.length?lk('views','Views','grid',D.views.length):''}
- </ul><div class="grp">Structure</div><ul class="tree">${roots().map(e=>node(e,0)).join('')}</ul>
- <div class="grp">Layers</div><ul class="tree">${presentLayers().map(([k,n])=>lk('layer-'+k,layerInfo(k).t,layerInfo(k).i,n)).join('')}</ul>`;
+ const twb=(id,has,label)=>has?`<button class="tw" data-tog="${esc(id)}" aria-expanded="${!!open[id]}" aria-label="Expand ${esc(label)}">${ic('chev')}</button>`:'<span class="tw ph"></span>';
+ const node=(e,d)=>`<li><div class="row">${twb(e.id,kids.has(e.id),e.name)}<button class="item" data-go="${href(e)}" aria-current="${cur===e}">${ic(icon(e))}<span>${esc(e.name)}</span></button></div>${open[e.id]&&d<6?`<ul class="tree">${(kids.get(e.id)||[]).map(c=>node(c,d+1)).join('')}</ul>`:''}</li>`;
+ // a section: a link with an optional list of elements under it
+ const sec=(id,h,t,i,list,n)=>`<li><div class="row">${twb('g-'+id,list.length,t)}<button class="item" data-go="${h}" aria-current="${r===h}">${ic(i)}<span>${esc(t)}</span>${n!=null?`<span class="ct">${n}</span>`:''}</button></div>${open['g-'+id]&&list.length?`<ul class="tree">${list.map(e=>node(e,1)).join('')}</ul>`:''}</li>`;
+ const t=top(),[,l1]=levels(),others=roots().filter(x=>x!==t);
+ const has=id=>VIEWPOINTS.find(v=>v[0]===id)[4]();
+ document.getElementById('side').innerHTML=`${Object.keys(MODELS).length>1?`<div class="drawerpick"><label class="note" for="model2">Model</label><select id="model2">${modelOptions()}</select></div>`:''}
+ <div class="sys">${ic(t?icon(t):'layers')}${esc(D.name)}</div><ul class="tree">
+  ${sec('ov','overview','System overview','home',[])}
+  ${has('clinical')?sec('clin','vp-clinical','Clinical workflow','clip',workflows()):''}
+  ${t?sec('hier','level-1','System hierarchy','layers',l1):''}
+  ${others.length?sec('built','built','Other structure','cpu',others):''}
+  ${has('safety')?sec('risk',vpGo('safety'),'Risks & safety','shield',hazards(),hazards().length||null):''}
+  ${has('verification')?sec('ver','checks','Verification & validation','check',vcases(),vcases().length||null):''}
+  ${has('regulatory')?sec('reg','vp-regulatory','Regulatory & standards','file',regulatory()):''}
+ </ul><details class="layers"${open.layers?' open':''}><summary class="grp">All layers</summary><ul class="tree">${presentLayers().map(([k,n])=>sec('l-'+k,'layer-'+k,layerInfo(k).t,layerInfo(k).i,[],n)).join('')}
+  ${D.views.length?sec('views','views','Model views','grid',[],D.views.length):''}</ul></details>`;
+ document.querySelector('aside details.layers').addEventListener('toggle',ev=>open.layers=ev.target.open);
 }
 
 /* ---------- pages ---------- */
@@ -323,19 +414,89 @@ function empty(){return `<div class="empty"><div class="eyebrow">MEMO Viewer</di
  <p class="lede">Export a MEMO model with <code>node viewer/export.mjs &lt;model-folder&gt;</code>, then reload this page, or open an exported file with the folder button above.</p>
  <label class="cta">Open an exported model<input type="file" id="file2" accept=".js,.json" hidden></label></div>`}
 
+// page header shared by the overview and the level pages: breadcrumb, jump to level, title, level stepper
+function levelHead(at,eyebrow,title,lede){
+ const lv=levels();
+ const steps=LEVELS.map(([t,h],i)=>lv[i].length?`<button class="step${i===at?' on':''}${i<at?' done':''}" data-go="${i===0?'overview':h}" aria-current="${i===at}"><i></i><span>${t}</span></button>`:'').join('');
+ return `<div class="pagebar"><div class="crumbs"><button data-go="overview" aria-label="Overview">${ic('home')}</button>›<button data-go="overview">${esc(D.name)}</button>›<span>${esc(at<0?eyebrow:LEVELS[at][0]==='System'?'System overview':LEVELS[at][0])}</span></div>
+ <label class="jump"><span>Jump to level</span><select id="jump" aria-label="Jump to level"><option value="">Jump to level</option>${LEVELS.map(([t,h],i)=>lv[i].length?`<option value="${i===0?'overview':h}">${t} (${lv[i].length})</option>`:'').join('')}<option value="interfaces">Interfaces (${interfaces().length})</option>${reqs().length?`<option value="layer-requirements">Requirements (${reqs().length})</option>`:''}</select></label></div>
+ <div class="hero"><div><div class="eyebrow">${esc(eyebrow)}</div><h1>${esc(title)}</h1>${lede?`<p class="lede">${esc(lede)}</p>`:''}</div>${at>=0&&lv[1].length?`<div class="stepper" role="navigation" aria-label="Levels">${steps}</div>`:''}</div>`;
+}
+
+function figure(){
+ const p=D.picture,[,l1]=levels();
+ if(p&&p.src)return `<figure class="pic"><div class="picin"><img src="${esc(p.src)}" alt="Picture of ${esc(D.name)}">${(p.callouts||[]).map(c=>{const e=byId.get(c.element);return e?`<span class="lead" style="left:${+c.x}%;top:${+c.y}%"></span><button class="callout" style="left:${+c.x}%;top:${+c.y}%" data-go="${href(e)}">${esc(e.name)}</button>`:''}).join('')}</div></figure>`;
+ // no picture: draw the system and its subsystems
+ const t=top();if(!t)return '';
+ return `<figure class="gen" aria-label="${esc(t.name)} and its parts"><button class="gsys" data-go="${href(t)}">${ic(icon(t))}<b>${esc(t.name)}</b></button>
+  ${l1.length?`<div class="gbus"></div><div class="gparts">${l1.slice(0,8).map(s=>`<button class="gpart" data-go="${href(s)}">${ic(icon(s))}<b>${esc(s.name)}</b>${kids.has(s.id)?`<span>${plural(kids.get(s.id).length,'part')}</span>`:''}</button>`).join('')}</div>`:''}</figure>`;
+}
+
 function overview(){
- const t=top(),all=presentLayers(),MAIN=['operational','functional','logical','implementation','requirements','safety_risk','verification_validation'],lay=all.filter(([k])=>MAIN.includes(k)),rest=all.filter(([k])=>!MAIN.includes(k)),hz=hazards(),rq=reqs(),ok=rq.filter(checkedReq).length;
- const parts=roots().filter(e=>kids.has(e.id));
- return `<div class="eyebrow">Model overview</div><h1>${esc(D.name)}</h1><p class="lede">${esc(t?.text||`A MEMO model with ${plural(E.length,'element')}.`)}</p>
- <div class="sec"><h2>At a glance</h2><div class="cards">
-  ${(lay.length?lay:all).map(([k,n])=>`<button class="card" data-go="layer-${esc(k)}">${ic(layerInfo(k).i)}<div><div class="n">${n}</div><b>${esc(layerInfo(k).t)}</b><span>${esc(layerInfo(k).s)}</span></div></button>`).join('')}
- </div>${lay.length&&rest.length?`<details class="extra more"><summary>${plural(rest.length,'more layer')}</summary><div class="cards mini">${rest.map(([k,n])=>`<button class="card" data-go="layer-${esc(k)}">${ic(layerInfo(k).i)}<div><div class="n">${n}</div><b>${esc(layerInfo(k).t)}</b></div></button>`).join('')}</div></details>`:''}</div>
- ${parts.length?`<div class="sec"><h2>What it is made of</h2><div class="cards">${parts.slice(0,9).map(e=>`<button class="card" data-go="${href(e)}">${ic(icon(e))}<div><b>${esc(e.name)}</b><span>${esc(cut(e.text)||human(e.kind))}</span><span style="margin-top:6px">${plural(kids.get(e.id).length,'part')}</span></div></button>`).join('')}</div></div>`:''}
- ${hz.length||rq.length?`<div class="sec"><h2>Safety and evidence</h2><div class="cards">
-  ${hz.length?`<button class="card" data-go="risks">${ic('shield')}<div><div class="n">${hz.length}</div><b>${hz.length===1?'Hazard':'Hazards'}</b><span>${ofKind('RiskControlMeasure').length} risk control measures</span></div></button>`:''}
-  ${rq.length?`<button class="card" data-go="checks">${ic('check')}<div><div class="n">${Math.round(ok/rq.length*100)}%</div><b>Requirements checked</b><span>${ok} of ${rq.length} have a verification</span></div></button>`:''}
- </div></div>`:''}
- <p class="note" style="margin-top:24px">Exported ${esc(D.generatedAt.slice(0,10))} · model check: ${D.validation.errors} errors, ${D.validation.warnings} warnings · read only</p>`;
+ const t=top(),iu=intended(),[,l1,l2]=levels(),us=users();
+ const purpose=iu?.attrs?.clinicalBenefit||t?.text||'';
+ const glance=[
+  ['target','Purpose',purpose],
+  ['users','Primary users',us.map(u=>u.name).join(', ')],
+  ['gear','Key parts',l1.map(s=>s.name).join(', ')],
+  ['shield','Intended use',iu?(iu.attrs.indication||iu.text||iu.name):''],
+  ['file','Classification',firstAttr(/regulatoryClassification/i)||top()?.attrs?.safetyClass||'']].filter(g=>g[2]);
+ const vps=VIEWPOINTS.filter(v=>v[4]()).slice(0,5);
+ const deeper=[['System','overview','box',1],['Subsystems','level-1','layers',l1.length],['Components','level-2','cpu',l2.length],['Interfaces','interfaces','link',interfaces().length],['Requirements','layer-requirements','clip',reqs().length]].filter(d=>d[3]);
+ const next=l1.length?['level-1','Next: Explore subsystems']:['explore','Next: Explore the model'];
+ return `${levelHead(0,'System overview',D.name,iu?.attrs?.shortDescription||iu?.text||t?.text||'')}
+ <div class="ovgrid">${figure()}
+  ${glance.length?`<section class="glance"><h2>At a glance</h2>${glance.map(([i,k,v])=>`<div class="gl"><span class="gi">${ic(i)}</span><div><b>${esc(k)}</b><p>${esc(cut(v,140))}</p></div></div>`).join('')}</section>`:''}</div>
+ ${vps.length?`<div class="sec"><h2>Explore by viewpoint</h2><div class="vps">${vps.map(([id,t,s,i])=>`<button class="vp" data-go="${vpGo(id)}">${ic(i)}<div><b>${esc(t)}</b><span>${esc(s)}</span></div>${ic('chev','i ch')}</button>`).join('')}</div></div>`:''}
+ <div class="sec"><h2>Next: dive deeper</h2><div class="deeper">${deeper.map(([t,h,i],k)=>`<button class="dd${k===0?' on':''}" data-go="${h}">${ic(i)}<b>${t}</b>${ic('chev','i ch')}</button>`).join('')}</div></div>
+ <div class="nextbar"><p class="note">Exported ${esc(D.generatedAt.slice(0,10))} · model check: ${D.validation.errors} errors, ${D.validation.warnings} warnings · read only</p><button class="cta" data-go="${next[0]}">${next[1]} ${ic('arrow')}</button></div>`;
+}
+
+function levelPage(n){
+ const lv=levels(),items=lv[n]||[];
+ if(n===0)return overview();
+ const parentOf=e=>byId.get(e.owner);
+ const inside=e=>(kids.get(e.id)||[]).map(c=>c.name).join(', ');
+ const card=e=>`<button class="card" data-go="${href(e)}">${ic(icon(e))}<div><b>${esc(e.name)}</b><span>${esc(cut(e.text,110)||cut(inside(e),110)||human(e.kind))}</span>${kids.has(e.id)?`<span style="margin-top:6px">${plural(kids.get(e.id).length,'part')}</span>`:''}</div></button>`;
+ const body=n===1?`<div class="cards sec">${items.map(card).join('')}</div>`
+  :lv[1].map(s=>{const c=kids.get(s.id)||[];return c.length?`<div class="sec"><h2><button class="link" data-go="${href(s)}">${esc(s.name)}</button> <span class="note">${c.length}</span></h2><div class="cards">${c.map(card).join('')}</div></div>`:''}).join('');
+ const nx=n===1&&lv[2].length?['level-2','Next: Explore components']:['interfaces','Next: See the interfaces'];
+ return `${levelHead(n,LEVELS[n][0],n===1?`${plural(items.length,'subsystem')}`:`${plural(items.length,'component')}`,n===1?`The main parts of ${top().name}. Pick one to see what it is made of and how it connects.`:`Every component, grouped by the subsystem it belongs to.`)}
+ ${body}<div class="nextbar"><span></span><button class="cta" data-go="${nx[0]}">${nx[1]} ${ic('arrow')}</button></div>`;
+}
+
+function interfacesPage(){
+ const it=interfaces(),lv=levels(),sub=new Map();
+ for(const s of lv[1]){const walk=e=>{sub.set(e.id,s);(kids.get(e.id)||[]).forEach(walk)};walk(s)}
+ const groups={};for(const r of it){const a=byId.get(r.source),b=byId.get(r.target);const k=sub.get(a.id)&&sub.get(b.id)&&sub.get(a.id)!==sub.get(b.id)?'Between subsystems':'Inside a subsystem';(groups[k]=groups[k]||[]).push([r,a,b])}
+ return `${levelHead(-1,'Interfaces',plural(it.length,'interface'),'What connects to what. Each row reads from the sender to the receiver.')}
+ ${Object.entries(groups).sort().map(([k,a])=>`<div class="sec"><h2>${k} <span class="note">${a.length}</span></h2><div class="list">${a.map(([r,x,y])=>`<div class="li ifc"><div class="t"><b>${esc(human(r.name||'')||human(r.kind))}</b><div class="chips">${chip(x)}${ic('arrow')}${chip(y)}</div></div></div>`).join('')}</div></div>`).join('')||'<p class="note sec">No interfaces are modelled.</p>'}`;
+}
+
+// order a scenario's steps by its "first … then …" successions
+function steps(s){const c=kids.get(s.id)||[];const ids=new Set(c.map(x=>x.id)),nx=new Map(),hasIn=new Set();
+ for(const x of c)for(const r of out.get(x.id)||[])if(r.kind==='succession'&&ids.has(r.target)){nx.set(x.id,r.target);hasIn.add(r.target)}
+ let cur=c.find(x=>!hasIn.has(x.id)),res=[],seen=new Set();while(cur&&!seen.has(cur.id)){res.push(cur);seen.add(cur.id);cur=byId.get(nx.get(cur.id))}
+ return res.concat(c.filter(x=>!seen.has(x.id)))}
+
+function clinical(){
+ const iu=intended(),us=users(),wf=E.filter(e=>e.kind==='OperationalWorkflow'),uc=ofKind('OperationalUseCase');
+ const facts=iu?[['Indication','indication'],['Patients','patientPopulation'],['Benefit','clinicalBenefit'],['Where','operationalContext'],['Not for','contraindication']].filter(([,k])=>iu.attrs[k]):[];
+ return `${levelHead(-1,'Viewpoint · Clinical','Clinical use','Who uses it, for what, and how a procedure runs.')}
+ ${iu?`<section class="panel sec"><h3>${ic('shield')}Intended use</h3><p style="font-size:17px">${esc(iu.text||iu.name)}</p><div class="facts">${facts.map(([t,k])=>`<div class="fact"><span>${t}</span><b>${esc(iu.attrs[k])}</b></div>`).join('')}</div></section>`:''}
+ ${us.length?`<div class="sec"><h2>Who uses it</h2><div class="chips">${us.map(chip).join('')}</div></div>`:''}
+ ${uc.length?`<div class="sec"><h2>What they do with it</h2><div class="list">${uc.map(u=>`<button class="li" data-go="${href(u)}">${ic('users')}<div class="t"><b>${esc(u.name)}</b><span>${esc(u.attrs.goalStatement||u.text||'')}</span></div>${ic('chev')}</button>`).join('')}</div></div>`:''}
+ ${wf.map(w=>`<div class="sec"><h2>${esc(w.name)}</h2>${(kids.get(w.id)||[]).map(s=>{const st=steps(s);return `<section class="flowcard"><div class="fh"><b>${esc(s.name)}</b>${s.attrs.scenarioKind?`<span class="tag ${s.attrs.scenarioKind==='nominal'?'lo':'md'}">${esc(human(s.attrs.scenarioKind))}</span>`:''}</div>${s.attrs.preCondition?`<p class="note">Starts when: ${esc(s.attrs.preCondition)}</p>`:''}
+  <ol class="flow">${st.map((a,i)=>`<li><button data-go="${href(a)}"><span class="num">${i+1}</span><b>${esc(a.name)}</b>${a.attrs.taskGoal?`<span>${esc(a.attrs.taskGoal)}</span>`:''}</button></li>`).join('')}</ol>${s.attrs.postCondition?`<p class="note">Ends with: ${esc(s.attrs.postCondition)}</p>`:''}</section>`}).join('')||'<p class="note">No steps are modelled.</p>'}</div>`).join('')}`;
+}
+
+function regulatoryPage(){
+ const cls=firstAttr(/regulatoryClassification/i),std=[...new Set(E.flatMap(e=>Object.entries(e.attrs||{}).filter(([k])=>/standardReference|regulationReference|electricalStandard/i.test(k)).map(([,v])=>v)))].filter(v=>!/\//.test(v));
+ const r=regulatory();
+ return `${levelHead(-1,'Viewpoint · Regulatory','Regulatory & standards','How the device is classified, the standards the model cites, and its records.')}
+ ${cls?`<section class="panel sec"><h3>${ic('file')}Classification</h3><p style="font-size:17px">${esc(cls)}</p></section>`:''}
+ ${std.length?`<div class="sec"><h2>Standards cited</h2><div class="chips">${std.map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div></div>`:''}
+ ${r.length?`<div class="sec"><h2>Records</h2><div class="list">${r.map(e=>row(e,false)).join('')}</div></div>`:''}`;
 }
 
 function explore(){
@@ -460,7 +621,12 @@ function render(){
  if(!D)html=empty();
  else if(r==='overview')html=overview();
  else if(r==='explore')html=explore();
- else if(r.startsWith('e-')){const e=E[+r.slice(2)];if(e){let p=byId.get(e.owner);while(p){open[p.id]=true;p=byId.get(p.owner)}}html=element(e)}
+ else if(/^level-[0-2]$/.test(r))html=levelPage(+r.slice(6));
+ else if(r==='interfaces')html=interfacesPage();
+ else if(r==='vp-clinical')html=clinical();
+ else if(r==='vp-regulatory')html=regulatoryPage();
+ else if(r==='built')html=explore();
+ else if(r.startsWith('e-')){const e=E[+r.slice(2)];if(e){let p=byId.get(e.owner),last=e;while(p){open[p.id]=true;last=p;p=byId.get(p.owner)}if(last===top())open['g-hier']=true;else if(e.kind==='Hazard')open['g-risk']=true;else if(/Workflow|UseCase/.test(last.kind))open['g-clin']=true;else if(last!==e)open['g-built']=true}html=element(e)}
  else if(r.startsWith('layer-'))html=layer(r.slice(6));
  else if(r==='views')html=viewsPage();
  else if(r.startsWith('view-'))html=view(+r.slice(5));
@@ -484,11 +650,11 @@ document.addEventListener('click',ev=>{
  const sa=ev.target.closest('[data-showall]');if(sa){sa.parentElement.querySelectorAll('[data-extra]').forEach(x=>{x.hidden=false;x.removeAttribute('data-extra')});sa.remove();return}
  const j=ev.target.closest('[data-jump]');if(j){ev.preventDefault();document.getElementById(j.dataset.jump)?.scrollIntoView({block:'start'});return}
  const t=ev.target.closest('[data-go],[data-tog],[data-ask]');if(!t)return;
- if(t.dataset.tog){const e=E[+t.dataset.tog];open[e.id]=!open[e.id];side(route());return}
+ if(t.dataset.tog){open[t.dataset.tog]=!open[t.dataset.tog];side(route());return}
  if(t.dataset.ask){doAsk(t.dataset.ask);return}
  if(dlg.open)dlg.close();go(t.dataset.go);
 });
-document.addEventListener('change',ev=>{if(ev.target.id==='model'||ev.target.id==='model2'){load(ev.target.value);go('overview')}});
+document.addEventListener('change',ev=>{if(ev.target.id==='jump'&&ev.target.value){go(ev.target.value);return}if(ev.target.id==='model'||ev.target.id==='model2'){load(ev.target.value);go('overview')}});
 document.getElementById('menu').onclick=()=>document.body.classList.add('nav');
 document.getElementById('scrim').onclick=()=>document.body.classList.remove('nav');
 

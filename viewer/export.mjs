@@ -8,7 +8,12 @@
 // knows nothing about a particular model: it keeps the elements, their
 // containment, layers and documentation, the relationships between them, and
 // the model's own views and viewpoints.
-import { mkdirSync, readdirSync, writeFileSync } from 'node:fs';
+//
+// A model folder may also hold a picture of the device (picture.svg, .png,
+// .jpg or .webp) and picture.json, which places callouts on it:
+//   { "callouts": [ { "element": "<provided ID or name>", "x": 24, "y": 30 } ] }
+// x and y are percentages of the picture's width and height.
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildProjectSnapshot } from '@memoarchitect/tools';
@@ -23,11 +28,33 @@ mkdirSync(outDir, { recursive: true });
 const NOISE = /^(usageType|isReference|label|providedId|selectionQuery\..*|expose|viewpointDefinition)$/;
 const plainValue = v => String(v).replace(/^[A-Za-z]+Kind::/, '').replace(/^"|"$/g, '');
 
+const MIME = { svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp' };
+function picture(root, els) {
+    const ext = Object.keys(MIME).find(x => existsSync(resolve(root, `picture.${x}`)));
+    if (!ext) return null;
+    const src = `data:${MIME[ext]};base64,${readFileSync(resolve(root, `picture.${ext}`)).toString('base64')}`;
+    const spec = existsSync(resolve(root, 'picture.json')) ? JSON.parse(readFileSync(resolve(root, 'picture.json'), 'utf8')) : {};
+    const callouts = [];
+    for (const c of spec.callouts ?? []) {
+        const e = els.find(x => x.ref === c.element) ?? els.find(x => x.name === c.element);
+        if (!e) { console.warn(`picture.json: no element "${c.element}"; callout skipped`); continue; }
+        callouts.push({ element: e.id, x: Number(c.x), y: Number(c.y) });
+    }
+    return { src, callouts };
+}
+
 async function exportModel(dir) {
     const root = resolve(dir);
     const snapshot = await buildProjectSnapshot(root);
     const { elements, relationships, diagrams = [], viewpoints = [] } = snapshot.model;
     const all = Object.values(elements);
+    // Some nested usages (actions inside a scenario, for one) come without an
+    // owner; their qualified name still says what holds them.
+    for (const e of all) {
+        if (e.owner) continue;
+        const parent = e.id.includes('::') ? e.id.slice(0, e.id.lastIndexOf('::')) : null;
+        if (parent && elements[parent]) e.owner = parent;
+    }
 
     // Ports are connection points, not things a reader looks up: a relationship
     // that ends on a port is shown on the port's owner.
@@ -101,6 +128,7 @@ async function exportModel(dir) {
             elements: [...new Set((d.elementIds ?? []).map(canon))].filter(id => keptIds.has(id)),
         })),
     };
+    data.picture = picture(root, data.elements);
     const file = resolve(outDir, `${slug}.js`);
     writeFileSync(file, `// Exported by viewer/export.mjs from ${basename(root)}. Do not edit.\n(window.MEMO_MODELS = window.MEMO_MODELS || {})[${JSON.stringify(slug)}] = ${JSON.stringify(data)};\n`);
     console.log(`${name}: ${data.elements.length} elements, ${rels.length} relationships, ${data.views.length} views -> ${file}`);

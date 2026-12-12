@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" role="img" aria-label="Surgeon at a console, a patient cart with four arms over a draped table, and a vision tower with a monitor">
+  <defs>
+    <linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe5ec"/></linearGradient>
+    <linearGradient id="arm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f7f9fb"/><stop offset="1" stop-color="#cfd7e1"/></linearGradient>
+    <linearGradient id="drape" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa2f0"/><stop offset="1" stop-color="#2f7fe0"/></linearGradient>
+    <linearGradient id="scrubs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c95e8"/><stop offset="1" stop-color="#2b72cf"/></linearGradient>
+    <radialGradient id="scope" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#3a0d12"/><stop offset=".35" stop-color="#a8323c"/><stop offset=".75" stop-color="#d9737a"/><stop offset="1" stop-color="#7a1f2a"/></radialGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3442"/><stop offset="1" stop-color="#121820"/></linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0f1b2d" flood-opacity=".14"/></filter>
+  </defs>
+
+  <!-- floor shadows -->
+  <ellipse cx="160" cy="418" rx="130" ry="10" fill="#0f1b2d" opacity=".08"/>
+  <ellipse cx="455" cy="418" rx="170" ry="10" fill="#0f1b2d" opacity=".08"/>
+  <ellipse cx="760" cy="418" rx="90" ry="9" fill="#0f1b2d" opacity=".08"/>
+
+  <!-- ===== Surgical console ===== -->
+  <g filter="url(#soft)">
+    <!-- base cabinet -->
+    <path d="M60 410 L60 300 Q60 270 90 262 L210 236 Q240 230 250 255 L280 400 Q282 412 270 412 L72 412 Q60 412 60 410Z" fill="url(#white)" stroke="#c4ccd6"/>
+    <!-- arm rest -->
+    <rect x="150" y="268" width="120" height="16" rx="8" fill="#e9eef3" stroke="#c4ccd6"/>
+    <!-- viewer hood and screen -->
+    <path d="M150 205 L250 160 Q268 154 272 172 L282 232 Q284 246 270 248 L170 262 Q156 264 152 250Z" fill="url(#white)" stroke="#c4ccd6"/>
+    <rect x="186" y="88" width="104" height="72" rx="6" fill="url(#screen)" transform="rotate(-6 238 124)"/>
+    <ellipse cx="238" cy="124" rx="40" ry="26" fill="url(#scope)" transform="rotate(-6 238 124)"/>
+    <rect x="232" y="158" width="10" height="18" fill="#c4ccd6"/>
+    <!-- foot pedals -->
+    <rect x="200" y="392" width="56" height="12" rx="4" fill="#9aa6b4"/>
+    <circle cx="96" cy="300" r="7" fill="#4c95e8"/>
+  </g>
+  <!-- surgeon (seated, from behind) -->
+  <g>
+    <rect x="70" y="350" width="80" height="14" rx="6" fill="#7d8896"/>
+    <rect x="104" y="362" width="10" height="44" fill="#7d8896"/>
+    <rect x="80" y="402" width="58" height="8" rx="4" fill="#5c6673"/>
+    <path d="M58 268 Q58 248 80 244 L110 240 Q134 238 136 262 L140 352 L64 352Z" fill="#59636f"/>
+    <path d="M96 246 Q132 236 150 258 L176 272 Q186 278 180 288 L150 300 L118 350 L96 350 Q84 300 96 246Z" fill="url(#scrubs)"/>
+    <path d="M150 262 L196 270 Q206 272 204 282 L198 290 L156 286Z" fill="url(#scrubs)"/>
+    <circle cx="130" cy="214" r="24" fill="#f1c7a8"/>
+    <path d="M106 210 Q108 186 132 186 Q156 188 156 210 Q140 202 106 210Z" fill="#3c86de"/>
+    <rect x="148" y="214" width="12" height="16" rx="5" fill="#a9d0f7"/>
+    <path d="M118 354 L150 354 L176 404 L160 410Z" fill="#2b72cf"/>
+  </g>
+
+  <!-- ===== Patient cart ===== -->
+  <!-- table and drape -->
+  <path d="M330 340 Q340 318 380 316 L540 316 Q580 318 590 340 L606 404 Q608 412 598 412 L322 412 Q312 412 314 404Z" fill="url(#drape)"/>
+  <path d="M376 316 Q400 300 460 298 Q520 300 544 316Z" fill="#7cb6f4"/>
+  <path d="M350 360 Q460 372 570 360" stroke="#2669c4" stroke-width="2" fill="none" opacity=".5"/>
+  <!-- column and boom -->
+  <g filter="url(#soft)">
+    <rect x="440" y="40" width="34" height="56" rx="6" fill="url(#arm)" stroke="#c4ccd6"/>
+    <path d="M352 92 Q352 78 368 78 L548 78 Q564 78 564 92 L564 104 Q564 116 548 116 L368 116 Q352 116 352 104Z" fill="url(#arm)" stroke="#c4ccd6"/>
+    <rect x="430" y="82" width="54" height="30" rx="5" fill="#3b4655"/>
+  </g>
+  <!-- four arms: shoulder, elbow, instrument -->
+  <g stroke="#c4ccd6" stroke-linejoin="round">
+    <!-- arm 1 -->
+    <path d="M362 110 L346 168 L376 176 L388 116Z" fill="url(#arm)"/>
+    <circle cx="361" cy="172" r="14" fill="#f4f7fa"/>
+    <path d="M350 178 L380 254 L398 246 L372 172Z" fill="url(#arm)"/>
+    <!-- arm 2 -->
+    <path d="M408 112 L404 176 L430 178 L432 112Z" fill="url(#arm)"/>
+    <circle cx="417" cy="180" r="13" fill="#f4f7fa"/>
+    <path d="M408 186 L424 262 L442 258 L428 182Z" fill="url(#arm)"/>
+    <!-- arm 3 -->
+    <path d="M484 112 L486 178 L512 176 L508 112Z" fill="url(#arm)"/>
+    <circle cx="499" cy="180" r="13" fill="#f4f7fa"/>
+    <path d="M490 182 L474 258 L492 262 L510 186Z" fill="url(#arm)"/>
+    <!-- arm 4 -->
+    <path d="M530 116 L544 176 L572 168 L556 110Z" fill="url(#arm)"/>
+    <circle cx="557" cy="172" r="14" fill="#f4f7fa"/>
+    <path d="M546 172 L520 246 L538 254 L568 178Z" fill="url(#arm)"/>
+  </g>
+  <!-- instruments converging on the port site -->
+  <g stroke-linecap="round">
+    <path d="M389 250 L452 318" stroke="#5c6673" stroke-width="5"/>
+    <path d="M433 260 L456 318" stroke="#5c6673" stroke-width="5"/>
+    <path d="M483 260 L462 318" stroke="#5c6673" stroke-width="5"/>
+    <path d="M529 250 L466 318" stroke="#5c6673" stroke-width="5"/>
+    <g fill="#4c95e8"><circle cx="389" cy="250" r="5"/><circle cx="433" cy="260" r="5"/><circle cx="483" cy="260" r="5"/><circle cx="529" cy="250" r="5"/></g>
+  </g>
+
+  <!-- ===== Vision tower ===== -->
+  <g filter="url(#soft)">
+    <rect x="690" y="118" width="148" height="104" rx="8" fill="#2a3442"/>
+    <rect x="698" y="126" width="132" height="88" rx="4" fill="url(#screen)"/>
+    <ellipse cx="764" cy="170" rx="54" ry="38" fill="url(#scope)"/>
+    <rect x="756" y="222" width="16" height="20" fill="#9aa6b4"/>
+    <rect x="712" y="240" width="104" height="160" rx="8" fill="url(#white)" stroke="#c4ccd6"/>
+    <rect x="724" y="256" width="80" height="28" rx="4" fill="#e9eef3" stroke="#c4ccd6"/>
+    <rect x="724" y="294" width="80" height="28" rx="4" fill="#e9eef3" stroke="#c4ccd6"/>
+    <rect x="724" y="332" width="80" height="28" rx="4" fill="#e9eef3" stroke="#c4ccd6"/>
+    <circle cx="790" cy="270" r="4" fill="#4c95e8"/><circle cx="790" cy="308" r="4" fill="#0e9f95"/>
+    <rect x="732" y="264" width="40" height="5" rx="2" fill="#b5bfca"/><rect x="732" y="302" width="40" height="5" rx="2" fill="#b5bfca"/><rect x="732" y="340" width="40" height="5" rx="2" fill="#b5bfca"/>
+  </g>
+  <g fill="#3b4655"><circle cx="726" cy="410" r="8"/><circle cx="802" cy="410" r="8"/></g>
+</svg>

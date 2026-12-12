@@ -406,6 +406,126 @@ elements:
   "memo_surgical_robot::surgicalSoftware::safetyMonitorSw":
     shortId: "SFT-6"
     uuid: "ab447f3e-019d-5acd-9090-575c0b00c800"
+  "memo_surgical_robot_clinical_safety::exchangeInterlock":
+    shortId: "RSK-1"
+    uuid: "1bc62d04-646d-568a-a7e2-d0aed1ebc134"
+  "memo_surgical_robot_clinical_safety::exchangeLockInspection":
+    shortId: "VRF-1"
+    uuid: "d0fc4983-a0c0-54b6-8f0e-75deaa044807"
+  "memo_surgical_robot_clinical_safety::exchangeNotSensed":
+    shortId: "HZR-1"
+    uuid: "539f1197-5f3b-5f44-a8f9-184a4efbcf71"
+  "memo_surgical_robot_clinical_safety::gentleTissueHandling":
+    shortId: "NDX-2"
+    uuid: "e70d1e77-b498-56cc-ac74-faaa562488ac"
+  "memo_surgical_robot_clinical_safety::handAtMovingArm":
+    shortId: "HZD-1"
+    uuid: "6628bef1-a26c-5750-9d38-1ace3e1d4ec7"
+  "memo_surgical_robot_clinical_safety::handMovedWithHeadOut":
+    shortId: "HZR-2"
+    uuid: "9572d815-81f0-5696-967f-c13e590b1e35"
+  "memo_surgical_robot_clinical_safety::headPresenceInterlock":
+    shortId: "RSK-2"
+    uuid: "a7298f8f-f21a-53b5-8d83-e5fb7cabbf17"
+  "memo_surgical_robot_clinical_safety::headSensorTest":
+    shortId: "VRF-2"
+    uuid: "ce670c88-baa5-599c-b2c3-64d8b353627d"
+  "memo_surgical_robot_clinical_safety::holdOnVideoLoss":
+    shortId: "REQ-1"
+    uuid: "12d655a2-c813-565d-b038-566286334ea8"
+  "memo_surgical_robot_clinical_safety::independentPositionMonitor":
+    shortId: "RSK-3"
+    uuid: "cdbabe27-3ef4-5ff3-b11b-182b6330a4d6"
+  "memo_surgical_robot_clinical_safety::instrumentMovesInsidePatient":
+    shortId: "HZD-2"
+    uuid: "90753e0a-8646-538d-9316-e896b9cfc47c"
+  "memo_surgical_robot_clinical_safety::jointDriveRunaway":
+    shortId: "HZR-3"
+    uuid: "867a2cdf-3f18-59c1-8488-3a402408237d"
+  "memo_surgical_robot_clinical_safety::limitTipForce":
+    shortId: "REQ-2"
+    uuid: "4b4be155-095b-5a67-96db-bad0e7c9f9df"
+  "memo_surgical_robot_clinical_safety::lockArmDuringExchange":
+    shortId: "REQ-3"
+    uuid: "58513e3a-b568-54c9-b26d-d58c8c4098fb"
+  "memo_surgical_robot_clinical_safety::lossOfView":
+    shortId: "HZD-3"
+    uuid: "bc84afef-c855-5148-9964-6eaf32a2081e"
+  "memo_surgical_robot_clinical_safety::motionDuringExchange":
+    shortId: "HZD-4"
+    uuid: "ea36ae38-454e-565a-b0f5-bd9e1d51bafd"
+  "memo_surgical_robot_clinical_safety::moveOnlyWithHeadIn":
+    shortId: "REQ-4"
+    uuid: "de2ae232-6644-5e34-bf52-5d7c91bad8d4"
+  "memo_surgical_robot_clinical_safety::movingWithoutSight":
+    shortId: "HZD-5"
+    uuid: "3831ec5b-9aaa-53e3-88ee-17eef8c2ae1e"
+  "memo_surgical_robot_clinical_safety::performRoboticProcedure":
+    shortId: "USE-1"
+    uuid: "40e5f453-ec2f-500e-94af-0a1e1d90d54b"
+  "memo_surgical_robot_clinical_safety::pinchInjury":
+    shortId: "HRM-1"
+    uuid: "5ab648ab-9781-5be3-8c25-8fe7723e09ba"
+  "memo_surgical_robot_clinical_safety::positionMismatchTest":
+    shortId: "VRF-3"
+    uuid: "56a0bc2c-8dcd-5a1b-b6ac-4ab7de9d945b"
+  "memo_surgical_robot_clinical_safety::srsIntendedUse":
+    shortId: "INT-1"
+    uuid: "78226384-de8e-57f4-99d0-12034c8aff22"
+  "memo_surgical_robot_clinical_safety::stopOnPositionMismatch":
+    shortId: "REQ-5"
+    uuid: "a5e1df3e-927f-5d06-832c-77fc9870d61d"
+  "memo_surgical_robot_clinical_safety::surgeonInControl":
+    shortId: "NDX-1"
+    uuid: "f68abec6-7e40-5237-a967-c4c8c88b2aaa"
+  "memo_surgical_robot_clinical_safety::surgicalProcedure":
+    shortId: "WFL-1"
+    uuid: "d14ab667-f75a-5f0e-a873-96325c846853"
+  "memo_surgical_robot_clinical_safety::surgicalProcedure::nominalProcedure":
+    shortId: "OPR-3"
+    uuid: "b9884907-3ede-5572-82c8-8e10142132a8"
+  "memo_surgical_robot_clinical_safety::surgicalProcedure::nominalProcedure::dockTheCart":
+    shortId: "OPR-4"
+    uuid: "f4dbadcf-b2af-5d2e-99ff-1a4bc8528515"
+  "memo_surgical_robot_clinical_safety::surgicalProcedure::nominalProcedure::exchangeAnInstrument":
+    shortId: "OPR-5"
+    uuid: "ea1bc512-48ec-54fc-a127-e560482b074e"
+  "memo_surgical_robot_clinical_safety::surgicalProcedure::nominalProcedure::insertInstruments":
+    shortId: "OPR-6"
+    uuid: "062ce8a2-426f-56de-b58b-d3f727c7c3fc"
+  "memo_surgical_robot_clinical_safety::surgicalProcedure::nominalProcedure::operate":
+    shortId: "OPR-7"
+    uuid: "d63a2251-01ec-5983-aa38-0806b53f5ae3"
+  "memo_surgical_robot_clinical_safety::surgicalProcedure::nominalProcedure::undockTheCart":
+    shortId: "OPR-8"
+    uuid: "9a10dcb6-8a0c-5b9c-a8bc-17a7d71f4c3d"
+  "memo_surgical_robot_clinical_safety::surgicalProcedure::respondToAnArmFault":
+    shortId: "OPR-9"
+    uuid: "0168a6fd-6640-53af-b4b2-f0bfa4135a69"
+  "memo_surgical_robot_clinical_safety::surgicalProcedure::respondToAnArmFault::alertTheTeam":
+    shortId: "OPR-10"
+    uuid: "c1d21e97-3863-5b21-abbb-a5179623abfd"
+  "memo_surgical_robot_clinical_safety::surgicalProcedure::respondToAnArmFault::holdTheArms":
+    shortId: "OPR-11"
+    uuid: "c92a1707-56a6-5b26-94ef-7cbd50a121db"
+  "memo_surgical_robot_clinical_safety::surgicalProcedure::respondToAnArmFault::removeInstrumentsByHand":
+    shortId: "OPR-12"
+    uuid: "25b14f1e-766e-59b5-bfdc-5a6c4fcf38ff"
+  "memo_surgical_robot_clinical_safety::tissueInjury":
+    shortId: "HRM-2"
+    uuid: "f3cfac2e-e011-5bfb-8039-462ed7354235"
+  "memo_surgical_robot_clinical_safety::unintendedMotion":
+    shortId: "HZD-6"
+    uuid: "e1362eeb-f756-51e1-8402-5df580bc7179"
+  "memo_surgical_robot_clinical_safety::videoFreezeTest":
+    shortId: "VRF-4"
+    uuid: "8a7b9f7a-0f4f-529b-adbe-b6da584fe39a"
+  "memo_surgical_robot_clinical_safety::videoPipelineFreeze":
+    shortId: "HZR-4"
+    uuid: "36813232-c273-59a4-90ff-07237ea92268"
+  "memo_surgical_robot_clinical_safety::videoWatchdog":
+    shortId: "RSK-4"
+    uuid: "3a086d36-a25d-5d55-a5d0-ff60cc06bf79"
   "memo_surgical_robot_project::projectBinding":
     shortId: "PRJ-1"
     uuid: "5b7c74db-3e63-5f6d-b93f-56c69cb8e121"

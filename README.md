@@ -17,7 +17,7 @@ complete models.
 
 | Folder | What it is | Status |
 |---|---|---|
-| [`surgical-robotic-system/`](surgical-robotic-system) | A surgical robot: console, patient cart with arms and instruments, vision tower, control software and integration. Logical architecture, the hardware and software that realize it, and the safety patterns of memo's `surgical-robot` example applied in place | `memo validate`: 0 errors, 0 warnings, 75/75 elements complete |
+| [`surgical-robotic-system/`](surgical-robotic-system) | A surgical robot: console, patient cart with arms and instruments, vision tower, control software and integration. Logical architecture, the hardware and software that realize it, the safety patterns of memo's `surgical-robot` example applied in place, plus intended use, the clinical workflow, three hazard chains with their controls, requirements and verification cases (illustrative, no real device) | `memo validate`: 0 errors; 4 warnings that the planned tests have no recorded results yet; 115/115 elements complete |
 | [`robot-cell-family/`](robot-cell-family) | A product family: a robot cell as a system of systems (navigation, manipulation, perception), its interface control documents, a functional chain, clinical use cases, and the robotic arm modelled down to realization. Carries its `robot-platform` dependency in `memo_packages/` | Moved unchanged from memo; `memo validate`: 0 parse errors, 125/125 elements complete |
 | [`viewer/`](viewer) | A read-only viewer that works with any MEMO model. Open `viewer/index.html` in a browser | Everything shown comes from the exported models |
 | [`companion/`](companion) | A cognitively simple, read-only viewer prototype for the surgical model. Open `companion/index.html` in a browser | Structure generated from the model; risks, checks and workflow are sample data |
@@ -38,19 +38,26 @@ with `memo-architect dev` from its folder.
 
 ## Model viewer
 
-`viewer/index.html` is a read-only viewer for any MEMO model. It knows
-nothing about robots: it reads models exported by `viewer/export.mjs` and
-shows them in plain words.
+`viewer/index.html` is the Medical Device Companion: a read-only viewer for
+any MEMO model. It knows nothing about robots: it reads models exported by
+`viewer/export.mjs` and shows them in plain words.
 
-- **Overview**: what the model is, how many elements each layer holds, its
-  main parts, and a safety and evidence summary.
-- **Explore**: the structure tree, and a page per element with what it is
-  made of, what it is part of and how it relates to the rest.
-- **Viewpoints**: one page per layer, the model's own views, the risk chains
-  (cause, hazard, what it leads to, the controls and their checks) and
-  verification coverage. Risk and coverage pages appear only when the model
-  has hazards or requirements.
+- **System overview**: the device's picture with callouts on its main parts
+  (or a generated diagram of the system and its subsystems), an at-a-glance
+  panel (purpose, users, key parts, intended use, classification), a
+  System → Subsystems → Components stepper, viewpoint cards and next steps.
+- **Levels**: the subsystems, the components grouped by subsystem, and the
+  interfaces between them. "Jump to level" reaches each from any page.
+- **Viewpoints**: clinical use (intended use, users, workflows step by
+  step), functions, architecture, hardware and software, risk chains (cause,
+  hazard, what it leads to, the controls and their checks), verification
+  coverage, and regulatory classification and records. Each appears only when
+  the model has content for it.
 - **Ask** and search (press `/`): keyword matching over the model, no AI.
+
+To give a model a picture, put `picture.svg` (or .png, .jpg, .webp) in its
+folder, and `picture.json` to place callouts on it. See
+`surgical-robotic-system/picture.json`.
 
 Both models in this repository are already exported. To export again, or to
 add another model:
@@ -97,11 +104,10 @@ workflow are sample data until the surgical model has those layers.
 
 ## Next steps
 
-- Add the risk layer (hazards, hazardous situations, risk control measures),
-  requirements and verification to `surgical-robotic-system/`, from the
-  robot-arm models.
-- Generate the companion's risks, checks and workflow from the model once
-  those layers exist.
+- Record verification results as evidence for the surgical model's tests.
+- Retire `companion/` in favour of `viewer/`, which now shows everything the
+  prototype did, from the model.
+- Fold in the robot-arm models from the sandbox once they are available.
 
 ## Licence
 

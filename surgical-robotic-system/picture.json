@@ -1,0 +1,8 @@
+{
+  "about": "Callouts the MEMO viewer draws on picture.svg. element is an element's provided ID or name; x and y are where the leader line ends, as a percentage of the picture's width and height.",
+  "callouts": [
+    { "element": "SRS-SUB-001", "x": 24, "y": 30 },
+    { "element": "SRS-SUB-002", "x": 51, "y": 12 },
+    { "element": "SRS-SUB-003", "x": 85, "y": 30 }
+  ]
+}

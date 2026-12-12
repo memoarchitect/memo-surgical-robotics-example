@@ -164,7 +164,7 @@ details.eng dd{margin:0;font-family:ui-monospace,Menlo,monospace;overflow-wrap:a
 .blk text{fill:var(--ink);font:600 15px Inter,sans-serif}
 .blk .s{fill:var(--mute);font:400 12.5px Inter,sans-serif}
 .wire{stroke:var(--teal);stroke-width:2.5;fill:none}
-.wlab{fill:var(--mute);font:500 12.5px Inter,sans-serif}
+.wlab{fill:var(--mute);font:500 12.5px Inter,sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:6px;stroke-linejoin:round}
 
 /* ask */
 .askbox{display:flex;gap:10px;margin-top:22px}
@@ -224,6 +224,7 @@ dialog::backdrop{background:#0b111b88}
  <div id="sres"></div>
 </dialog>
 
+<script src="model-data.js"></script>
 <script>
 {
 const P={
@@ -333,6 +334,33 @@ const VP=[
  {id:'verification',t:'Verification',s:'How it is validated',i:'check'}
 ];
 
+/* ---------- the real model, when companion/model-data.js is present ---------- */
+const M=window.MODEL_DATA;
+if(M){
+ const SHORT={SurgicalRobotSystem:'sys',surgicalConsole:'console',patientCart:'cart',visionAndImaging:'vision',computeAndSoftware:'compute',systemIntegration:'integ'};
+ for(const [k,v] of Object.entries(SYS))SHORT[v]=k;
+ const ICON={Subsystem:'layers',Component:'box'};
+ const idOf=full=>{const e=M.elements.find(x=>x.id===full);return e?(SHORT[e.shortName]||e.shortName):null};
+ const keep=new Set(M.elements.map(e=>idOf(e.id)));
+ for(const id of Object.keys(N))if(!keep.has(id))delete N[id];
+ for(const e of M.elements){
+  const id=idOf(e.id),old=N[id]||{};
+  N[id]={...old,id,name:e.name,kind:e.kind,parent:e.owner?idOf(e.owner):undefined,icon:old.icon||ICON[e.kind]||'box',
+   summary:old.summary||e.responsibility,does:old.does&&old.does.length?old.does:(e.responsibility?[e.responsibility]:[]),
+   resp:e.responsibility,sysml:e.id,file:e.file,pid:e.providedId,role:e.channelRole,
+   built:(M.realizedBy[e.id]||[]),children:[],links:[]};
+ }
+ for(const n of Object.values(N))if(n.parent&&N[n.parent])N[n.parent].children.push(n.id);
+ const top=id=>{let p=id;while(N[p]&&N[p].parent&&N[p].parent!=='sys')p=N[p].parent;return p};
+ for(const i of M.interfaces){
+  const a=idOf(i.from),b=idOf(i.to);if(!N[a]||!N[b])continue;
+  const link=(x,y)=>{if(x!==y&&!N[x].links.includes(y))N[x].links.push(y)};
+  link(a,b);link(b,a);link(top(a),top(b));link(top(b),top(a));
+ }
+ for(const h of H){h.parts=h.parts.filter(p=>N[p]);h.ctl=h.ctl.filter(c=>N[c[1]])}
+ for(const w of WF)w.parts=w.parts.filter(p=>N[p]);
+}
+
 /* helpers */
 const nm=id=>N[id].short||N[id].name;
 const under=(id,root)=>{let p=id;while(p){if(p===root)return true;p=N[p].parent}return false};
@@ -422,7 +450,7 @@ function overview(){
  </div></div>
  <div class="sec"><h2>Explore by viewpoint</h2>${vpCards()}</div>
  <div class="foot"><button class="cta" data-go="explore">Next: explore subsystems ${ic('arrow')}</button></div>
- <p class="note" style="margin-top:18px">Sample model for this prototype. It does not describe a real device.</p>`;
+ <p class="note" style="margin-top:18px">${M?`Structure from the model (${esc(M.model)}, generated ${esc(M.generatedAt.slice(0,10))}). Risks, controls, checks and the workflow are sample data.`:'Sample model for this prototype.'} It does not describe a real device.</p>`;
 }
 const vpCards=()=>`<div class="cards">${VP.map(v=>`<button class="card" data-go="view-${v.id}">${ic(v.i)}<div><b>${v.t}</b><span>${v.s}</span></div>${ic('chev','i go')}</button>`).join('')}</div>`;
 
@@ -445,8 +473,9 @@ function node(id){
   <section class="panel"><h3>${ic('alert')}Risks</h3>${rs.length?`<div style="display:grid;gap:10px">${rs.map(h=>`<button class="card" data-go="risk-${h.id}" style="min-height:0;padding:12px"><div style="flex:1"><b>${esc(h.title)}</b></div><span class="tag ${h.sev}">${h.sev}</span></button>`).join('')}</div>`:'<p class="note">No risks traced to this part.</p>'}</section>
   <section class="panel"><h3>${ic('check')}How we know it works</h3>${ck.length?`<p><span class="big">${st('Passed')}</span> of ${ck.length} checks passed</p><div class="track" style="margin:12px 0"><i style="width:${st('Passed')/ck.length*100}%;background:var(--grn)"></i><i style="width:${st('Running')/ck.length*100}%;background:var(--amb)"></i></div><p class="note">${st('Running')} running · ${st('Planned')} planned</p>`:'<p class="note">No checks are attached directly to this part.</p>'}</section>
   ${n.links.length?`<section class="panel"><h3>${ic('net')}Connects to</h3><div class="chips">${n.links.map(l=>link(l)).join('')}</div></section>`:''}
+  ${n.built&&n.built.length?`<section class="panel"><h3>${ic('gear')}Built from</h3><ul class="does">${n.built.map(b=>`<li>${esc(b.name)} <span class="note">${esc(b.kind.replace(/([a-z])([A-Z])/g,'$1 $2').toLowerCase())}</span></li>`).join('')}</ul></section>`:''}
  </div></div>
- <details class="eng"><summary>Engineering details</summary><dl><dt>Model element</dt><dd>${esc(n.sysml)}</dd><dt>Source file</dt><dd>${esc(n.file)}</dd><dt>MEMO kind</dt><dd>${n.kind==='Component'?'part (component)':n.kind==='Subsystem'?'part (subsystem)':'part (system of interest)'}</dd></dl></details>`;
+ <details class="eng"><summary>Engineering details</summary><dl><dt>Model element</dt><dd>${esc(n.sysml)}</dd><dt>Source file</dt><dd>${esc(n.file)}</dd><dt>MEMO kind</dt><dd>${n.kind==='Component'?'part (component)':n.kind==='Subsystem'?'part (subsystem)':'part (system of interest)'}</dd>${n.pid?`<dt>ID</dt><dd>${esc(n.pid)}</dd>`:''}${n.role?`<dt>Channel role</dt><dd>${esc(n.role)}</dd>`:''}${n.resp&&n.resp!==n.summary?`<dt>Responsibility</dt><dd>${esc(n.resp)}</dd>`:''}</dl></details>`;
 }
 
 function riskCard(h){
@@ -463,10 +492,14 @@ function view(v,focus){
   <section class="panel" style="margin-top:16px"><h3>${ic('users')}${s.t} · ${s.who}</h3><p style="margin-bottom:14px">${esc(s.d)}</p><div class="chips">${s.parts.map(p=>link(p)).join('')}</div></section>`}
  if(v==='functional'){const G=[['See','camera',['scope','imgproc','viewer','orDisplay']],['Command','user',['hands','pedals','viewer']],['Move','robot',['arms','instr','motion']],['Protect','shield',['safety','safesw','power']],['Connect','net',['network','log']]];
   return head('What the system does','Five plain jobs. Each lists the parts that carry it out.')+`<div style="display:grid;gap:14px;margin-top:24px">${G.map(([t,i,ps])=>`<section class="panel"><h3>${ic(i)}${t}</h3><div style="display:grid;gap:8px">${ps.map(p=>`<div style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center"><span style="flex:1 1 260px">${esc(N[p].does[0])}</span>${link(p)}</div>`).join('')}</div></section>`).join('')}</div>`}
- if(v==='architecture'){const B={console:[20,40],cart:[460,40],vision:[20,250],compute:[240,145],integ:[460,250]};const W=[['console','compute','Commands'],['compute','cart','Motion'],['vision','console','3D video'],['integ','cart','Power'],['integ','vision','Network']];
+ if(v==='architecture'){const B={console:[20,40],cart:[460,40],vision:[20,250],compute:[240,145],integ:[460,250]};let W=[['console','compute','Commands'],['compute','cart','Motion'],['vision','console','3D video'],['integ','cart','Power'],['integ','vision','Network']];
+  if(M){const pairs={};const top=id=>{let p=id;while(N[p]&&N[p].parent!=='sys')p=N[p].parent;return p};
+   const short=x=>M.elements.find(e=>e.id===x);
+   for(const i of M.interfaces){const a=top(Object.keys(N).find(k=>N[k].sysml===i.from)),b=top(Object.keys(N).find(k=>N[k].sysml===i.to));if(!a||!b||a===b||!B[a]||!B[b])continue;const k=[a,b].sort().join('|');(pairs[k]??=[]).push(i.name.replace(/([a-z])([A-Z])/g,'$1 $2').toLowerCase())}
+   W=Object.entries(pairs).map(([k,v])=>{const [a,b]=k.split('|');return [a,b,v.length>1?`${v[0]} +${v.length-1}`:v[0]]})}
   const cx=id=>B[id][0]+90,cy=id=>B[id][1]+38;
-  return head('How it is structured','Five subsystems and the main things that flow between them. Select a block to open it.')+`<div class="diagram"><svg viewBox="0 0 660 340">${W.map(([a,b,t])=>`<path class="wire" d="M${cx(a)} ${cy(a)}L${cx(b)} ${cy(b)}"/><text class="wlab" x="${(cx(a)+cx(b))/2}" y="${(cy(a)+cy(b))/2-8}" text-anchor="middle">${t}</text>`).join('')}
-  ${Object.entries(B).map(([id,[x,y]])=>`<g class="blk" tabindex="0" role="link" data-go="node-${id}"><rect x="${x}" y="${y}" width="180" height="76" rx="14"/><text x="${x+90}" y="${y+34}" text-anchor="middle">${esc(nm(id))}</text><text class="s" x="${x+90}" y="${y+54}" text-anchor="middle">${N[id].children.length} parts</text></g>`).join('')}</svg></div>`}
+  return head('How it is structured','Five subsystems and the main things that flow between them. Select a block to open it.')+`<div class="diagram"><svg viewBox="0 0 660 340">${W.map(([a,b])=>`<path class="wire" d="M${cx(a)} ${cy(a)}L${cx(b)} ${cy(b)}"/>`).join('')}
+  ${Object.entries(B).filter(([id])=>N[id]).map(([id,[x,y]])=>`<g class="blk" tabindex="0" role="link" data-go="node-${id}"><rect x="${x}" y="${y}" width="180" height="76" rx="14"/><text x="${x+90}" y="${y+34}" text-anchor="middle">${esc(nm(id))}</text><text class="s" x="${x+90}" y="${y+54}" text-anchor="middle">${N[id].children.length} part${N[id].children.length===1?'':'s'}</text></g>`).join('')}${W.map(([a,b,t])=>`<text class="wlab" x="${(cx(a)+cx(b))/2}" y="${(cy(a)+cy(b))/2+4}" text-anchor="middle">${esc(t)}</text>`).join('')}</svg></div>`}
  if(v==='safety'){const c={High:0,Medium:0,Low:0};H.forEach(h=>c[h.sev]++);
   return head('Hazards and how they are controlled','Each risk reads left to right: what could go wrong, how the design prevents it, and how that was proven.')+
   `<div class="kpis"><div class="kpi"><span>Risks identified</span><div class="big">${H.length}</div></div><div class="kpi"><span>High severity</span><div class="big" style="color:var(--red)">${c.High}</div></div><div class="kpi"><span>Controls in place</span><div class="big">${H.reduce((a,h)=>a+h.ctl.length,0)}</div></div></div><div class="chain">${H.map(riskCard).join('')}</div>`}

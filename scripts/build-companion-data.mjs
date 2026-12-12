@@ -55,7 +55,7 @@ const pick = e => ({
     owner: e.id === system.id ? null : e.owner,
     responsibility: e.attributes?.responsibility ?? e.attributes?.systemBoundaryDescription ?? '',
     providedId: e.attributes?.providedId ?? e.displayId ?? '',
-    channelRole: e.attributes?.channelRole ?? '',
+    channelRole: String(e.attributes?.channelRole ?? '').split('::').pop(),
     file: `surgical-robotic-system/${e.file}`,
 });
 

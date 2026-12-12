@@ -100,9 +100,10 @@ any MEMO model. It knows nothing about robots: it reads models exported by
   boxes in layers along the connectors and the caption says the arrangement
   is the viewer's, not the model's. A view whose `includeRelationshipKinds`
   names connectors other than `Composes` is a trace: it is drawn flat, without
-  nesting, and only what those connectors touch is drawn; the caption says how
-  many selected elements have no such connector, which is the untraced
-  remainder. A drawing's page lists the elements another page already writes
+  nesting, and only what those connectors touch is drawn; the caption names
+  the selected elements that have no such connector, the untraced remainder
+  (a performed step that subsets a drawn function is that function, not a
+  gap). A drawing's page lists the elements another page already writes
   out, and writes out only the rest. Boxes open the element they show.
   **Maximize** (or a click on the drawing) opens it over the whole window,
   like the model's canvas: drag to pan, scroll or +/− to zoom, Fit and 1:1,

@@ -895,7 +895,7 @@ function diagramSvg(g){
 }
 function viewFigure(v,no){const g=v.diagram;if(!g)return '';
  return `<figure class="dg" aria-label="${esc(human(v.name))}"><div class="dgbar"><b>${esc(human(v.name))}</b><span>${esc(human(v.kind))} view</span><button data-dgmax aria-label="Maximize ${esc(human(v.name))}" title="Maximize (pan and zoom)">⤢ Maximize</button></div><div class="dgscroll">${diagramSvg(g)}</div>
- <figcaption>${no?`<b>Figure ${esc(no)}.</b> `:''}${esc(v.description?dot(v.description):human(v.name))}<span class="note">${g.authored?'Drawn from the layout saved in the view.':'Arranged by the viewer: the model saves no layout for this view.'}${g.untraced?` ${g.untraced} element${g.untraced>1?'s':''} in this view ${g.untraced>1?'have':'has'} no connector of these kinds and ${g.untraced>1?'are':'is'} not drawn.`:''} Select a box to read about it.</span></figcaption></figure>
+ <figcaption>${no?`<b>Figure ${esc(no)}.</b> `:''}${esc(v.description?dot(v.description):human(v.name))}<span class="note">${g.authored?'Drawn from the layout saved in the view.':'Arranged by the viewer: the model saves no layout for this view.'}${g.untraced?.length?` Not drawn, with no connector of these kinds: ${links(g.untraced.map(id=>byId.get(id)).filter(Boolean))}.`:''} Select a box to read about it.</span></figcaption></figure>
  ${v.doc?`<p class="dgdoc">${esc(dot(v.doc))}</p>`:''}`}
 
 // each view that conforms to it is a section, and the view's presentation kind says how it is drawn

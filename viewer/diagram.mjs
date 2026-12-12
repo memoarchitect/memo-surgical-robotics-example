@@ -164,7 +164,7 @@ function placed(d, model, h) {
     // Containment is drawn as nesting only when the view shows it: it names
     // Composes, or names no relationship kinds at all. A view that names other
     // kinds (a trace, an allocation) asks for those connectors, drawn flat.
-    let untraced = 0;
+    const untraced = [];
     const nests = !d.relationshipTypes?.length || d.relationshipTypes.some(t => /^composes$/i.test(t));
     const parentOf = new Map();
     for (const id of ids) {
@@ -196,7 +196,13 @@ function placed(d, model, h) {
         for (const id of [...ids]) if (!touched.has(id) && holds(id)) { ids.delete(id); parentOf.delete(id); }
         // A trace draws what is traced. Elements no connector touches are
         // left out and counted, so the caption can say what is untraced.
-        if (links.length) for (const id of [...ids]) if (!touched.has(id)) { ids.delete(id); parentOf.delete(id); untraced++; }
+        // A performed step that subsets a drawn element is that element, not a gap.
+        const performs = new Set(model.relationships.filter(r => r.type === 'subsets' && touched.has(r.targetId)).map(r => r.sourceId));
+        if (links.length) for (const id of [...ids]) if (!touched.has(id)) {
+            ids.delete(id); parentOf.delete(id);
+            const l = performs.has(id) ? null : h.link(id);
+            if (l) untraced.push(l);
+        }
     }
     const kids = new Map();
     for (const id of ids) {
@@ -292,7 +298,7 @@ function placed(d, model, h) {
         points: route(boxOf(nodes, l.sn), boxOf(nodes, l.tn), portAt.get(l.sp), portAt.get(l.tp), lane(l)),
         dashed: /allocat|realiz|satisf|verif|trace|deriv/i.test(l.r.type ?? ''),
     }));
-    return fit({ authored: false, nodes, ports, edges, notes: [], untraced });
+    return fit({ authored: false, nodes, ports, edges, notes: [], untraced: untraced.length ? untraced : undefined });
 }
 
 const humanKind = k => String(k).replace(/([a-z])([A-Z])/g, '$1 $2');

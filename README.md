@@ -45,14 +45,17 @@ any MEMO model. It knows nothing about robots: it reads models exported by
 - **System overview**: the device's picture with callouts on its main parts
   (or a generated diagram of the system and its subsystems), an at-a-glance
   panel (purpose, users, key parts, intended use, classification), a
-  System → Subsystems → Components stepper, viewpoint cards and next steps.
-- **Levels**: the subsystems, the components grouped by subsystem, and the
-  interfaces between them. "Jump to level" reaches each from any page.
-- **Viewpoints**: clinical use (intended use, users, workflows step by
-  step), functions, architecture, hardware and software, risk chains (cause,
-  hazard, what it leads to, the controls and their checks), verification
-  coverage, and regulatory classification and records. Each appears only when
-  the model has content for it.
+  System → Subsystems → Components stepper and the book's chapters.
+- **The book**: every viewpoint is a numbered chapter with numbered
+  sections. Clinical use, what it does, how it is structured, what is built,
+  what it must do, what could go wrong, how it is protected, how we know it
+  works, and regulatory records. Chapters, sections, counts and the sentences
+  that introduce them are generated from the model; a chapter or section
+  appears only when the model has content for it, and whatever a chapter does
+  not feature is still listed in it, grouped by kind. Each chapter has an "In
+  this chapter" list and previous/next links; the contents page lists them
+  all; an appendix holds the parts list, every layer and the model's views.
+- **Elements**: each element's page says which section of the book covers it.
 - **Ask** and search (press `/`): keyword matching over the model, no AI.
 
 To give a model a picture, put `picture.svg` (or .png, .jpg, .webp) in its

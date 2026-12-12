@@ -39,8 +39,10 @@ with `memo-architect dev` from its folder.
 ## Model viewer
 
 `viewer/index.html` is the Medical Device Companion: a read-only viewer for
-any MEMO model. It knows nothing about robots: it reads models exported by
-`viewer/export.mjs` and shows them in plain words.
+any MEMO model. It knows nothing about robots: it shows exported models in
+plain words. The viewer is part of MEMO Architect: `memo-architect view`
+opens any project in it, and `viewer/` here is that viewer written out, with
+this repository's models, by `memo-architect view --output viewer`.
 
 - **System overview**: the device's picture with callouts on its main parts
   (or a generated diagram of the system and its subsystems), an at-a-glance
@@ -119,21 +121,23 @@ folder, and `picture.json` to place callouts on it. See
 `surgical-robotic-system/picture.json`.
 
 Both models in this repository are already exported. To export again, or to
-add another model:
+add another model (this needs an Architect with the `view` command: a release
+after 0.26.2, or the local checkouts linked with `scripts/link-local.sh`):
 
 ```bash
 npm run viewer:export
 ```
 
 ```bash
-node viewer/export.mjs path/to/another-model
+npx memo-architect view --output viewer path/to/another-model
 ```
 
-The second command adds the model to the viewer's model list. The page can
+The second command adds the model to the viewer's model list. To read one
+project without writing anything here, run `npx memo-architect view` in it. The page can
 also open an exported file with the folder button, without changing
 `viewer/models/`. The export format is `memo-viewer/1`: elements, their
 relationships, viewpoints and views, with ports folded into their owners.
-A canvas view also carries `diagram` (`viewer/diagram.mjs`): absolute boxes,
+A canvas view also carries `diagram`: absolute boxes,
 ports and routed connectors, and `authored`, which says whether the layout
 came from the model.
 

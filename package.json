@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "companion:data": "node scripts/build-companion-data.mjs"
+    "companion:data": "node scripts/build-companion-data.mjs",
+    "viewer:export": "node viewer/export.mjs surgical-robotic-system robot-cell-family"
   },
   "devDependencies": {
     "@memoarchitect/tools": "0.26.2"

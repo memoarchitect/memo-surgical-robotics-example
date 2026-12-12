@@ -19,6 +19,7 @@ complete models.
 |---|---|---|
 | [`surgical-robotic-system/`](surgical-robotic-system) | A surgical robot: console, patient cart with arms and instruments, vision tower, control software and integration. Logical architecture, the hardware and software that realize it, and the safety patterns of memo's `surgical-robot` example applied in place | `memo validate`: 0 errors, 0 warnings, 75/75 elements complete |
 | [`robot-cell-family/`](robot-cell-family) | A product family: a robot cell as a system of systems (navigation, manipulation, perception), its interface control documents, a functional chain, clinical use cases, and the robotic arm modelled down to realization. Carries its `robot-platform` dependency in `memo_packages/` | Moved unchanged from memo; `memo validate`: 0 parse errors, 125/125 elements complete |
+| [`viewer/`](viewer) | A read-only viewer that works with any MEMO model. Open `viewer/index.html` in a browser | Everything shown comes from the exported models |
 | [`companion/`](companion) | A cognitively simple, read-only viewer prototype for the surgical model. Open `companion/index.html` in a browser | Structure generated from the model; risks, checks and workflow are sample data |
 
 ## Check a model
@@ -34,6 +35,38 @@ memo validate .
 
 Open a model in [meMO Architect](https://github.com/memoarchitect/memo-architect)
 with `memo-architect dev` from its folder.
+
+## Model viewer
+
+`viewer/index.html` is a read-only viewer for any MEMO model. It knows
+nothing about robots: it reads models exported by `viewer/export.mjs` and
+shows them in plain words.
+
+- **Overview**: what the model is, how many elements each layer holds, its
+  main parts, and a safety and evidence summary.
+- **Explore**: the structure tree, and a page per element with what it is
+  made of, what it is part of and how it relates to the rest.
+- **Viewpoints**: one page per layer, the model's own views, the risk chains
+  (cause, hazard, what it leads to, the controls and their checks) and
+  verification coverage. Risk and coverage pages appear only when the model
+  has hazards or requirements.
+- **Ask** and search (press `/`): keyword matching over the model, no AI.
+
+Both models in this repository are already exported. To export again, or to
+add another model:
+
+```bash
+npm run viewer:export
+```
+
+```bash
+node viewer/export.mjs path/to/another-model
+```
+
+The second command adds the model to the viewer's model list. The page can
+also open an exported file with the folder button, without changing
+`viewer/models/`. The export format is `memo-viewer/1`: elements, their
+relationships, viewpoints and views, with ports folded into their owners.
 
 ## Companion viewer
 

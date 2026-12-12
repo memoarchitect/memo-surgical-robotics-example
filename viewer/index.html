@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MEMO model viewer</title>
+<meta name="claude:search" content="A read-only, model-agnostic viewer for MEMO medical device engineering models. People pick or open an exported model and browse its structure, layers, relationships, risk chains, verification coverage and views in plain language, with search and a simple keyword ask. Clean white app layout with a blue accent and sidebar tree, like a model browser or product explorer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f7fb,#0b111b);--card:light-dark(#fff,#121b29);--soft:light-dark(#eef4fd,#17243a);
+--ink:light-dark(#0f1b2d,#e9eef6);--mute:light-dark(#4f5d70,#a3b0c2);--line:light-dark(#e2e8f1,#24324a);
+--blue:light-dark(#1666e0,#4d8ff5);--blueSoft:light-dark(#e3eefe,#1a2d4d);--teal:light-dark(#0e9f95,#2cc5b8);--tealSoft:light-dark(#dff5f2,#12302f);
+--red:light-dark(#c8341f,#ff7a66);--redSoft:light-dark(#fde8e4,#3a1a16);--amb:light-dark(#9a6200,#f2b84b);--ambSoft:light-dark(#fff2d6,#33270f);
+--grn:light-dark(#137a43,#4fd18b);--grnSoft:light-dark(#e1f5ea,#123222);--shade:light-dark(#b9c3cf,#3a4658)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4vw,44px)}h2{font-size:22px}h3{font-size:17px}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px max(16px,2vw);background:var(--card);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;flex:none}
+.logo{width:44px;height:44px;border-radius:12px;background:var(--blue);display:grid;place-items:center}
+.brand b{display:block;font:700 19px/1.1 "Inter Tight",sans-serif}.brand small{color:var(--mute);font-size:13px}
+nav.top{display:flex;gap:4px;margin-inline:auto}
+nav.top button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;font-weight:500}
+nav.top button[aria-current=true]{background:var(--blueSoft);color:var(--blue)}
+nav.top button:hover{background:var(--soft)}
+.hbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+.hbtn:hover{background:var(--soft)}
+#menu{display:none}
+.pick{display:flex;align-items:center;gap:8px}
+.pick select{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px;max-width:240px;font-size:16px}
+
+.shell{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;padding:20px max(16px,2vw);max-width:1500px;margin:0 auto}
+aside{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;align-self:start;position:sticky;top:86px;max-height:calc(100vh - 106px);overflow:auto}
+.sys{display:flex;align-items:center;gap:10px;padding:8px 8px 14px;border-bottom:1px solid var(--line);margin-bottom:8px;font:700 17px "Inter Tight",sans-serif}
+.grp{font-size:13px;font-weight:600;color:var(--mute);padding:14px 10px 4px}
+.tree{list-style:none;margin:0;padding:0}
+.tree .tree{padding-left:20px}
+.row{display:flex;align-items:center;gap:2px}
+.tw{width:28px;height:36px;display:grid;place-items:center;color:var(--mute);flex:none}
+.tw svg{width:16px;height:16px;transition:transform .15s}
+.tw[aria-expanded=true] svg{transform:rotate(90deg)}
+.tw.ph{visibility:hidden}
+.item{flex:1;display:flex;align-items:center;gap:10px;min-height:38px;padding:6px 10px;border-radius:10px;text-align:left;font-size:15px}
+.item:hover{background:var(--soft)}
+.item[aria-current=true]{background:var(--blueSoft);color:var(--blue);font-weight:600}
+.item .i{color:var(--mute);width:20px;height:20px}.item[aria-current=true] .i{color:var(--blue)}
+.item .ct{margin-left:auto;color:var(--mute);font-size:13px}
+
+main{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,40px);min-height:70vh}
+.eyebrow{color:var(--mute);font-size:14px;font-weight:600;margin-bottom:8px}
+.lede{color:var(--mute);font-size:17px;margin-top:10px;max-width:70ch}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;color:var(--mute);margin-bottom:14px}
+.crumbs button{color:var(--blue);padding:4px 2px}
+.sec{margin-top:34px}.sec>h2{margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card);min-height:76px;transition:border-color .15s,box-shadow .15s}
+button.card:hover{border-color:var(--blue);box-shadow:0 4px 14px light-dark(#1666e01a,#0006)}
+.card .i{color:var(--blue);width:26px;height:26px}
+.card b{display:block;font-size:16px}.card span{display:block;color:var(--mute);font-size:14px;line-height:1.4}
+.card .n{font:700 30px/1 "Inter Tight",sans-serif;color:var(--ink);margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin-top:26px}
+.col{display:grid;gap:20px;align-content:start}
+.panel{border:1px solid var(--line);border-radius:16px;padding:20px}
+.panel h3{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.panel h3 .i{color:var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;border-radius:999px;background:var(--soft);font-size:14px;font-weight:500;text-align:left}
+button.chip:hover{background:var(--blueSoft);color:var(--blue)}
+.chip .i{width:18px;height:18px;color:var(--mute)}
+.rel{display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr);gap:8px 14px;padding:10px 0;border-top:1px dashed var(--line)}
+.rel:first-of-type{border-top:0;padding-top:0}
+.rel>span{color:var(--mute);font-size:14px;font-weight:600;padding-top:7px}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;background:var(--soft);color:var(--mute)}
+.hi{background:var(--redSoft);color:var(--red)}.md{background:var(--ambSoft);color:var(--amb)}.lo{background:var(--grnSoft);color:var(--grn)}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:18px}
+.fact{background:var(--soft);border-radius:12px;padding:10px 14px}
+.fact span{display:block;color:var(--mute);font-size:13px}.fact b{font-weight:600;overflow-wrap:anywhere}
+details.eng{margin-top:28px;border-top:1px solid var(--line);padding-top:14px;color:var(--mute);font-size:14px}
+details.eng summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-weight:600}
+details.eng dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:8px 0 0}
+details.eng dd{margin:0;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere;color:var(--ink)}
+.list{display:grid;gap:8px}
+.li{display:flex;gap:12px;align-items:center;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line)}
+button.li:hover{border-color:var(--blue)}
+.li .t{flex:1}.li .t b{display:block;font-weight:600}.li .t span{display:block;color:var(--mute);font-size:14px;line-height:1.4}
+.bar{display:grid;grid-template-columns:minmax(120px,220px) minmax(0,1fr) auto;gap:14px;align-items:center;margin:8px 0}
+.track{height:14px;border-radius:99px;background:var(--soft);display:flex;overflow:hidden}
+.track i{display:block;height:100%}
+.risk{border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:10px}
+.risk .top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.risk .top h3{flex:1}
+.empty{display:grid;justify-items:start;gap:14px;max-width:60ch}
+.askbox{display:flex;gap:10px;margin-top:22px}
+.askbox input{flex:1;min-height:52px;border:1px solid var(--line);border-radius:14px;padding:0 16px;background:var(--card);font-size:17px}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;background:var(--blue);color:#fff;font-weight:600}
+.ghost{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);font-weight:500}
+.ghost:hover{border-color:var(--blue);color:var(--blue)}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.thread{display:grid;gap:14px;margin-top:24px}
+.q{justify-self:end;background:var(--blue);color:#fff;padding:10px 16px;border-radius:16px 16px 4px 16px;max-width:80%}
+.a{background:var(--soft);padding:16px 18px;border-radius:16px 16px 16px 4px;max-width:92%;display:grid;gap:10px}
+.note{font-size:13px;color:var(--mute)}
+dialog{border:0;border-radius:18px;padding:0;width:min(640px,calc(100vw - 32px));background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0005}
+dialog::backdrop{background:#0b111b88}
+.sx{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.sx input{flex:1;border:0;background:none;font-size:18px;min-height:44px;outline:none}
+#sres{max-height:60vh;overflow:auto;padding:8px}
+#sres button{width:100%;display:flex;gap:12px;align-items:center;text-align:left;padding:10px 12px;border-radius:10px;min-height:52px}
+#sres button:hover,#sres button.sel{background:var(--soft)}
+#sres small{color:var(--mute);display:block;font-size:13px}
+.scrim{display:none}
+@media(max-width:1100px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){
+ .shell{grid-template-columns:minmax(0,1fr)}
+ aside{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);max-height:none;top:0;border-radius:0 18px 18px 0;z-index:40;transform:translateX(-105%);transition:transform .2s}
+ body.nav aside{transform:none}
+ body.nav .scrim{display:block;position:fixed;inset:0;background:#0b111b66;z-index:30}
+ #menu{display:grid}
+ nav.top button span{display:none}
+ nav.top button{padding:0 12px}
+ .brand small,.pick label{display:none}
+}
+@media(max-width:620px){.brand div{display:none}.pick select{max-width:130px}.rel{grid-template-columns:minmax(0,1fr)}.rel>span{padding-top:0}.bar{grid-template-columns:minmax(0,1fr) auto}.bar .track{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <button class="hbtn" id="menu" aria-label="Open navigation"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+ <div class="brand">
+  <span class="logo"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="#fff"/></svg></span>
+  <div><b>MEMO Viewer</b><small>Understand · Explore · Ask</small></div>
+ </div>
+ <nav class="top" id="topnav"></nav>
+ <div class="pick"><label for="model" class="note">Model</label><select id="model"></select></div>
+ <button class="hbtn" id="openSearch" aria-label="Search the model"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+ <label class="hbtn" title="Open an exported model file" aria-label="Open an exported model file"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h6l2 2h8v10H4z"/><path d="M12 12v5M9.5 14.5 12 12l2.5 2.5"/></svg><input type="file" id="file" accept=".js,.json" hidden></label>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell">
+ <aside id="side" aria-label="Model navigation"></aside>
+ <main id="main" tabindex="-1"><p>Loading…</p></main>
+</div>
+<dialog id="search" aria-label="Search">
+ <div class="sx"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sq" placeholder="Find anything in the model" autocomplete="off"><button class="hbtn" id="sclose" aria-label="Close search">✕</button></div>
+ <div id="sres"></div>
+</dialog>
+<script src="models/index.js"></script>
+<script>
+{
+/* ---------- icons ---------- */
+const P={
+home:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01"/>',
+clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 11h7M8.5 15h5"/>',
+shield:'<path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/>',
+check:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M9 3v4M15 3v4"/><path d="m8.5 13.5 2.5 2.5 4.5-5"/>',
+file:'<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',
+box:'<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>',
+cpu:'<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
+net:'<circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M12 7.2v4M12 11.2 6.5 16.3M12 11.2l5.5 5.1"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 21c.8-4 3.8-6.5 7.5-6.5s6.7 2.5 7.5 6.5"/>',
+users:'<circle cx="9" cy="8" r="3"/><path d="M3.5 19c.5-3 2.7-5 5.5-5s5 2 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14c2.4 0 4 1.6 4.5 4"/>',
+flow:'<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5V12H5v4.5M12 12h7v4.5"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M2.5 12h3M18.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/>',
+lock:'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+alert:'<path d="M12 4 2.5 20h19z"/><path d="M12 10v4.5M12 17.5h.01"/>',
+eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+chev:'<path d="m9 6 6 6-6 6"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'
+};
+const ic=(n,c='i')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||P.box}</svg>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const human=s=>String(s).replace(/^memo/i,'').replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim().replace(/^./,c=>c.toUpperCase());
+const plural=(n,w)=>`${n} ${w}${n===1?'':(/s$/.test(w)?'':'s')}`;
+const cut=(s,n=110)=>s&&s.length>n?s.slice(0,n-1).replace(/\s+\S*$/,'')+'…':s||'';
+
+/* ---------- what the MEMO ontology's layers and relationships mean, in plain words ---------- */
+const LAYERS=[
+ ['operational','Use & workflows','How people use it','users'],
+ ['functional','Functions','What it does','flow'],
+ ['logical','Architecture','How it is structured','layers'],
+ ['implementation','Hardware & software','What is built','cpu'],
+ ['realization','Realization','How it is made','gear'],
+ ['requirements','Requirements','What it must do','clip'],
+ ['safety_risk','Risks','What could go wrong and how it is controlled','shield'],
+ ['verification_validation','Verification','How we know it works','check'],
+ ['cybersecurity','Cybersecurity','Threats and protections','lock'],
+ ['human-factors','Usability','How people use it safely','eye'],
+ ['human_factors','Usability','How people use it safely','eye'],
+ ['artifacts','Documents','Records and evidence','file'],
+ ['core','Shared definitions','Values and terms used across the model','box'],
+ ['unknown','Other','Other model content','box']];
+const LAYER=Object.fromEntries(LAYERS.map(([k,t,s,i])=>[k,{t,s,i}]));
+const layerInfo=l=>LAYER[l]||{t:human(l),s:'',i:'box'};
+// [outgoing phrase, incoming phrase]
+const REL={
+ mitigates:['Reduces','Reduced by'],verifiedBy:['Checked by','Checks'],validates:['Validates','Validated by'],
+ satisfiedBy:['Met by','Meets'],derivesFrom:['Comes from','Leads to'],realizedBy:['Built as','Builds'],realizes:['Builds','Built as'],
+ allocatedTo:['Assigned to','Responsible for'],tracesRisk:['Leads to','Comes from'],causes:['Can cause','Caused by'],
+ performs:['Performs','Performed by'],producesEvidence:['Produces evidence','Evidence from'],conformsTo:['Conforms to','Followed by'],
+ independentOf:['Independent of','Independent of'],succession:['Followed by','Follows'],flow:['Sends to','Receives from'],
+ requires:['Requires','Required by'],dependency:['Depends on','Needed by'],buildsInto:['Builds into','Built from'],
+ deployedOn:['Runs on','Runs'],deploysTo:['Deploys to','Receives'],hostedBy:['Hosted by','Hosts'],
+ hasFailureMode:['Can fail by','Failure mode of'],detectedBy:['Detected by','Detects'],reducedBy:['Reduced by','Reduces'],
+ estimatedFor:['Estimated for','Estimate'],assessedAgainst:['Assessed against','Assesses'],tracesToDocument:['Recorded in','Records'],
+ realizesUseCase:['Carries out','Carried out by'],containsEvent:['Contains','Part of'],participatesIn:['Takes part in','Involves'],
+ impactsSafety:['Affects safety of','Safety affected by'],threatenedBy:['Threatened by','Threatens'],exploits:['Exploits','Exploited by']};
+const CONNECT=/interface|exchange|connect|transfer|connector|bind/i;
+const relPhrase=(k,out)=>CONNECT.test(k)?'Connects to':REL[k]?REL[k][out?0:1]:(out?human(k):human(k)+' (from)');
+const SEV=v=>/catastroph|critical|serious|high|major/i.test(v)?'hi':/moderate|medium/i.test(v)?'md':/minor|negligible|low/i.test(v)?'lo':'';
+const KEYATTR=/severity|probability|criticality|status|priority|acceptance|safetyClass|riskLevel|result|verdict|method|requirementType|actorKind|channelRole|responsibility/i;
+
+/* ---------- state ---------- */
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const MODELS=window.MEMO_MODELS||{};
+let D=null,E=[],byId=new Map(),kids=new Map(),out=new Map(),inc=new Map(),open={},thread=[];
+
+function load(slug){
+ D=MODELS[slug]||Object.values(MODELS)[0]||null;thread=[];open={};
+ if(!D)return;
+ store.set('mv-model',D.slug);
+ E=D.elements.filter(e=>e.construct!=='view'&&e.kind!=='ModelMethodBinding'&&e.layer!=='methodology');
+ E.forEach((e,i)=>{e.ix=i;e.name=nice(e.name)});
+ byId=new Map(E.map(e=>[e.id,e]));kids=new Map();out=new Map();inc=new Map();
+ for(const e of E)if(e.owner&&byId.has(e.owner))(kids.get(e.owner)||kids.set(e.owner,[]).get(e.owner)).push(e);
+ for(const r of D.relationships){if(!byId.has(r.source)||!byId.has(r.target))continue;
+  (out.get(r.source)||out.set(r.source,[]).get(r.source)).push(r);(inc.get(r.target)||inc.set(r.target,[]).get(r.target)).push(r)}
+ computeRoots();if(roots()[0])open[roots()[0].id]=true;
+}
+// the structure tree: top-level elements that contain others, plus systems; systems first, then by layer
+const isSys=e=>/^(System|SystemOfSystems)$/.test(e.kind);
+const LORDER=['logical','implementation','realization','functional','operational'];
+const lrank=l=>{const i=LORDER.indexOf(l);return i<0?LORDER.length+LAYERS.findIndex(([k])=>k===l):i};
+let ROOTS=[];
+const roots=()=>ROOTS;
+function computeRoots(){ROOTS=E.filter(e=>!e.owner&&(kids.has(e.id)||isSys(e))&&!['core','unknown'].includes(e.layer))
+ .sort((a,b)=>(isSys(b)&&kids.has(b.id))-(isSys(a)&&kids.has(a.id))||lrank(a.layer)-lrank(b.layer)||(kids.get(b.id)||[]).length-(kids.get(a.id)||[]).length)}
+// identifiers such as gpcaDevice or GpcaPumpSystem read as words; names with spaces, acronyms or underscores stay as written
+const nice=n=>/\s|_|[A-Z]{2}/.test(n)||!/[a-z][A-Z]/.test(n)?n:n.replace(/([a-z0-9])([A-Z])/g,'$1 $2').toLowerCase().replace(/^./,c=>c.toUpperCase());
+const ofKind=k=>E.filter(e=>e.kind===k);
+const href=e=>`e-${e.ix}`;
+const icon=e=>layerInfo(e.layer).i;
+const chip=e=>`<button class="chip" data-go="${href(e)}">${ic(icon(e))}${esc(e.name)}</button>`;
+const presentLayers=()=>{const c={};for(const e of E)c[e.layer]=(c[e.layer]||0)+1;return LAYERS.filter(([k])=>c[k]).map(([k])=>[k,c[k]]).concat(Object.keys(c).filter(k=>!LAYER[k]).map(k=>[k,c[k]]))};
+const top=()=>roots()[0];
+const reqs=()=>E.filter(e=>e.layer==='requirements'&&/requirement/i.test(e.construct+e.kind));
+const checkedReq=r=>(out.get(r.id)||[]).some(x=>x.kind==='verifiedBy')||(inc.get(r.id)||[]).some(x=>/verif|validat/i.test(x.kind));
+const hazards=()=>ofKind('Hazard');
+
+/* ---------- chrome ---------- */
+function topnav(r){
+ const items=[['overview','Overview','home'],['explore','Explore','layers'],['views','Viewpoints','grid'],['ask','Ask','chat']];
+ const cur=r==='overview'?'overview':r==='ask'?'ask':/^(views|view-|risks|checks|layer-)/.test(r)?'views':'explore';
+ document.getElementById('topnav').innerHTML=items.map(([h,t,i])=>`<button data-go="${h}" aria-current="${cur===h}">${ic(i)}<span>${t}</span></button>`).join('');
+ const sel=document.getElementById('model');
+ sel.innerHTML=Object.values(MODELS).map(m=>`<option value="${esc(m.slug)}"${D&&m.slug===D.slug?' selected':''}>${esc(m.name)}</option>`).join('');
+}
+function side(r){
+ if(!D){document.getElementById('side').innerHTML='<p class="note">No model loaded.</p>';return}
+ const cur=r.startsWith('e-')?E[+r.slice(2)]:null;
+ const twb=e=>kids.has(e.id)?`<button class="tw" data-tog="${e.ix}" aria-expanded="${!!open[e.id]}" aria-label="Expand ${esc(e.name)}">${ic('chev')}</button>`:'<span class="tw ph"></span>';
+ const node=(e,d)=>`<li><div class="row">${twb(e)}<button class="item" data-go="${href(e)}" aria-current="${cur===e}">${ic(icon(e))}<span>${esc(e.name)}</span></button></div>${open[e.id]&&d<6?`<ul class="tree">${(kids.get(e.id)||[]).map(c=>node(c,d+1)).join('')}</ul>`:''}</li>`;
+ const lk=(h,t,i,n)=>`<li><div class="row"><span class="tw ph"></span><button class="item" data-go="${h}" aria-current="${r===h}">${ic(i)}<span>${esc(t)}</span>${n!=null?`<span class="ct">${n}</span>`:''}</button></div></li>`;
+ document.getElementById('side').innerHTML=`<div class="sys">${ic('layers')}${esc(D.name)}</div><ul class="tree">
+  ${lk('overview','Overview','home')}
+  ${hazards().length?lk('risks','Risk chains','shield',hazards().length):''}
+  ${reqs().length?lk('checks','Verification coverage','check'):''}
+  ${D.views.length?lk('views','Views','grid',D.views.length):''}
+ </ul><div class="grp">Structure</div><ul class="tree">${roots().map(e=>node(e,0)).join('')}</ul>
+ <div class="grp">Layers</div><ul class="tree">${presentLayers().map(([k,n])=>lk('layer-'+k,layerInfo(k).t,layerInfo(k).i,n)).join('')}</ul>`;
+}
+
+/* ---------- pages ---------- */
+function empty(){return `<div class="empty"><div class="eyebrow">MEMO Viewer</div><h1>No model loaded</h1>
+ <p class="lede">Export a MEMO model with <code>node viewer/export.mjs &lt;model-folder&gt;</code>, then reload this page, or open an exported file with the folder button above.</p>
+ <label class="cta">Open an exported model<input type="file" id="file2" accept=".js,.json" hidden></label></div>`}
+
+function overview(){
+ const t=top(),lay=presentLayers(),hz=hazards(),rq=reqs(),ok=rq.filter(checkedReq).length;
+ const parts=roots().filter(e=>kids.has(e.id));
+ return `<div class="eyebrow">Model overview</div><h1>${esc(D.name)}</h1><p class="lede">${esc(t?.text||`A MEMO model with ${plural(E.length,'element')}.`)}</p>
+ <div class="sec"><h2>At a glance</h2><div class="cards">
+  ${lay.map(([k,n])=>`<button class="card" data-go="layer-${esc(k)}">${ic(layerInfo(k).i)}<div><div class="n">${n}</div><b>${esc(layerInfo(k).t)}</b><span>${esc(layerInfo(k).s)}</span></div></button>`).join('')}
+ </div></div>
+ ${parts.length?`<div class="sec"><h2>What it is made of</h2><div class="cards">${parts.slice(0,9).map(e=>`<button class="card" data-go="${href(e)}">${ic(icon(e))}<div><b>${esc(e.name)}</b><span>${esc(cut(e.text)||human(e.kind))}</span><span style="margin-top:6px">${plural(kids.get(e.id).length,'part')}</span></div></button>`).join('')}</div></div>`:''}
+ ${hz.length||rq.length?`<div class="sec"><h2>Safety and evidence</h2><div class="cards">
+  ${hz.length?`<button class="card" data-go="risks">${ic('shield')}<div><div class="n">${hz.length}</div><b>${hz.length===1?'Hazard':'Hazards'}</b><span>${ofKind('RiskControlMeasure').length} risk control measures</span></div></button>`:''}
+  ${rq.length?`<button class="card" data-go="checks">${ic('check')}<div><div class="n">${Math.round(ok/rq.length*100)}%</div><b>Requirements checked</b><span>${ok} of ${rq.length} have a verification</span></div></button>`:''}
+ </div></div>`:''}
+ <p class="note" style="margin-top:24px">Exported ${esc(D.generatedAt.slice(0,10))} · model check: ${D.validation.errors} errors, ${D.validation.warnings} warnings · read only</p>`;
+}
+
+function explore(){
+ const r=roots();
+ return `<div class="eyebrow">Explore</div><h1>Structure</h1><p class="lede">The top-level parts of the model. Pick one to see what it does, what it is made of and how it relates to the rest.</p>
+ <div class="cards sec">${r.map(e=>`<button class="card" data-go="${href(e)}">${ic(icon(e))}<div><b>${esc(e.name)}</b><span>${esc(cut(e.text)||human(e.kind))}</span>${kids.has(e.id)?`<span style="margin-top:6px">${plural(kids.get(e.id).length,'part')}</span>`:''}</div></button>`).join('')}</div>`;
+}
+
+function crumbs(e){const a=[];let p=e;while(p){a.unshift(p);p=byId.get(p.owner)}
+ return `<div class="crumbs"><button data-go="layer-${esc(e.layer)}">${esc(layerInfo(e.layer).t)}</button>›${a.map((x,i)=>i<a.length-1?`<button data-go="${href(x)}">${esc(x.name)}</button>›`:`<span>${esc(x.name)}</span>`).join(' ')}</div>`}
+
+function element(e){
+ if(!e)return explore();
+ const groups=new Map();
+ const addG=(phrase,other)=>{if(!groups.has(phrase))groups.set(phrase,new Set());groups.get(phrase).add(other)};
+ for(const r of out.get(e.id)||[])addG(relPhrase(r.kind,true),byId.get(r.target));
+ for(const r of inc.get(e.id)||[])addG(relPhrase(r.kind,false),byId.get(r.source));
+ const ch=kids.get(e.id)||[];
+ const attrs=Object.entries(e.attrs||{});
+ const key=attrs.filter(([k])=>KEYATTR.test(k)&&k!=='responsibility').slice(0,8);
+ const sev=attrs.find(([k])=>/severity/i.test(k));
+ const parent=byId.get(e.owner);
+ return `${crumbs(e)}<div class="eyebrow">${esc(human(e.kind))}${e.ref?` · ${esc(e.ref)}`:''}</div><h1>${esc(e.name)}</h1>
+ ${e.text?`<p class="lede">${esc(e.text)}</p>`:''}
+ ${key.length?`<div class="facts">${key.map(([k,v])=>`<div class="fact"><span>${esc(human(k))}</span><b>${/severity/i.test(k)?`<span class="tag ${SEV(v)}">${esc(human(v))}</span>`:esc(cut(human(v),120))}</b></div>`).join('')}</div>`:''}
+ <div class="grid2"><div class="col">
+  ${ch.length?`<section><h2 style="margin:4px 0 12px">Made of</h2><div class="cards">${ch.map(c=>`<button class="card" data-go="${href(c)}">${ic(icon(c))}<div><b>${esc(c.name)}</b><span>${esc(cut(c.text,90)||human(c.kind))}</span></div></button>`).join('')}</div></section>`:''}
+  ${groups.size?`<section class="panel"><h3>${ic('net')}How it relates</h3>${[...groups].map(([ph,set])=>`<div class="rel"><span>${esc(ph)}</span><div class="chips">${[...set].map(chip).join('')}</div></div>`).join('')}</section>`:''}
+  ${!ch.length&&!groups.size?`<p class="note" style="margin-top:6px">Nothing is inside this element and nothing in the model relates to it yet.</p>`:''}
+ </div><div class="col">
+  ${parent?`<section class="panel"><h3>${ic('layers')}Part of</h3><div class="chips">${chip(parent)}</div>${(kids.get(parent.id)||[]).length>1?`<p class="note" style="margin-top:10px">Alongside: ${(kids.get(parent.id)).filter(x=>x!==e).slice(0,8).map(x=>esc(x.name)).join(', ')}</p>`:''}</section>`:''}
+  <section class="panel"><h3>${ic(layerInfo(e.layer).i)}${esc(layerInfo(e.layer).t)}</h3><p class="note">${esc(layerInfo(e.layer).s)}. ${plural(E.filter(x=>x.layer===e.layer).length,'element')} in this layer.</p><div style="margin-top:10px"><button class="ghost" data-go="layer-${esc(e.layer)}">See the layer ${ic('arrow')}</button></div></section>
+  ${D.views.filter(v=>v.elements.includes(e.id)).length?`<section class="panel"><h3>${ic('grid')}Shown in</h3><div class="chips">${D.views.map((v,i)=>v.elements.includes(e.id)?`<button class="chip" data-go="view-${i}">${ic('grid')}${esc(human(v.name))}</button>`:'').join('')}</div></section>`:''}
+ </div></div>
+ <details class="eng"><summary>Engineering details</summary><dl><dt>Element</dt><dd>${esc(e.id)}</dd><dt>Kind</dt><dd>${esc(e.kind)} (${esc(e.construct)}${e.def?' definition':''})</dd><dt>Source file</dt><dd>${esc(e.file)}</dd>${attrs.map(([k,v])=>`<dt>${esc(human(k))}</dt><dd>${esc(v)}</dd>`).join('')}</dl></details>`;
+}
+
+function layer(k){
+ const els=E.filter(e=>e.layer===k),L=layerInfo(k),by={};
+ for(const e of els)(by[e.kind]=by[e.kind]||[]).push(e);
+ const groups=Object.entries(by).sort((a,b)=>b[1].length-a[1].length);
+ return `<div class="eyebrow">Layer</div><h1>${esc(L.t)}</h1><p class="lede">${esc(L.s)}. ${plural(els.length,'element')} of ${plural(groups.length,'kind')}.</p>
+ <div class="chips sec" style="margin-top:20px">${groups.map(([kd,a])=>`<a class="chip" href="#layer-${esc(k)}" data-jump="k-${esc(kd)}">${esc(human(kd))} <span class="note">${a.length}</span></a>`).join('')}</div>
+ ${groups.map(([kd,a])=>`<div class="sec" id="k-${esc(kd)}"><h2>${esc(human(kd))}</h2><div class="list">${a.map(e=>`<button class="li" data-go="${href(e)}">${ic(icon(e))}<div class="t"><b>${esc(e.name)}${e.ref?` <span class="note">${esc(e.ref)}</span>`:''}</b>${e.text?`<span>${esc(cut(e.text,160))}</span>`:''}</div>${ic('chev')}</button>`).join('')}</div></div>`).join('')}`;
+}
+
+function viewsPage(){
+ const vp=new Map((D.viewpoints||[]).map(v=>[v.id,v]));const by={};
+ D.views.forEach((v,i)=>(by[v.viewpoint||'']=by[v.viewpoint||'']||[]).push([v,i]));
+ return `<div class="eyebrow">Viewpoints</div><h1>Look at the model one way at a time</h1><p class="lede">Each layer answers one question. The model's own views each select what one review needs.</p>
+ <div class="sec"><h2>By layer</h2><div class="cards">${presentLayers().map(([k,n])=>`<button class="card" data-go="layer-${esc(k)}">${ic(layerInfo(k).i)}<div><b>${esc(layerInfo(k).t)}</b><span>${esc(layerInfo(k).s)} · ${n}</span></div></button>`).join('')}
+  ${hazards().length?`<button class="card" data-go="risks">${ic('shield')}<div><b>Risk chains</b><span>From cause to harm, with the controls</span></div></button>`:''}
+  ${reqs().length?`<button class="card" data-go="checks">${ic('check')}<div><b>Verification coverage</b><span>Which requirements have a check</span></div></button>`:''}</div></div>
+ ${D.views.length?`<div class="sec"><h2>The model's views</h2>${Object.entries(by).map(([p,a])=>`<h3 style="margin:18px 0 10px">${esc(human(vp.get(p)?.name||p||'Other views').replace(/ viewpoint$/i,''))}</h3><div class="list">${a.map(([v,i])=>`<button class="li" data-go="view-${i}">${ic('grid')}<div class="t"><b>${esc(human(v.name))}</b><span>${esc(v.description||human(v.kind)+' view')} · ${plural(v.elements.length,'element')}</span></div>${ic('chev')}</button>`).join('')}</div>`).join('')}</div>`:'<p class="note sec">This model defines no views of its own.</p>'}`;
+}
+
+function view(i){
+ const v=D.views[i];if(!v)return viewsPage();
+ const els=v.elements.map(id=>byId.get(id)).filter(Boolean),by={};
+ for(const e of els)(by[e.kind]=by[e.kind]||[]).push(e);
+ return `<div class="crumbs"><button data-go="views">Viewpoints</button>›<span>${esc(human(v.name))}</span></div><div class="eyebrow">${esc(human(v.kind))} view</div><h1>${esc(human(v.name))}</h1>${v.description?`<p class="lede">${esc(v.description)}</p>`:''}
+ ${Object.entries(by).map(([k,a])=>`<div class="sec"><h2>${esc(human(k))} <span class="note">${a.length}</span></h2><div class="chips">${a.map(chip).join('')}</div></div>`).join('')||'<p class="note sec">This view selects no elements.</p>'}`;
+}
+
+function risks(){
+ const hz=hazards();if(!hz.length)return `<h1>No hazards</h1><p class="lede">This model has no hazards yet.</p>`;
+ const rel=(id,dir,kinds)=>((dir==='out'?out:inc).get(id)||[]).filter(r=>kinds.test(r.kind)).map(r=>byId.get(dir==='out'?r.target:r.source));
+ const chain=e=>{const seen=new Set(),res=[];let front=[e];for(let d=0;d<4;d++){const nx=[];for(const f of front)for(const x of rel(f.id,'out',/tracesRisk|causes|leadsTo|resultsIn/)){if(!seen.has(x.id)&&x!==e){seen.add(x.id);res.push(x);nx.push(x)}}front=nx}return res};
+ const sev=e=>Object.entries(e.attrs).find(([k])=>/severity/i.test(k))?.[1]||'';
+ return `<div class="eyebrow">Viewpoint · Risk</div><h1>${plural(hz.length,'hazard')}, ${plural(ofKind('RiskControlMeasure').length,'control')}</h1><p class="lede">Each hazard reads from what causes it, to what it can lead to, to how the design reduces it and how that was checked.</p>
+ <div class="list sec">${hz.map(h=>{const c=rel(h.id,'in',/tracesRisk|causes/),l=chain(h),m=rel(h.id,'in',/mitigates|reduces/),s=sev(h);
+  return `<article class="risk"><div class="top">${s?`<span class="tag ${SEV(s)}">${esc(human(s))}</span>`:''}<h3><button data-go="${href(h)}" style="text-align:left">${esc(h.name)}</button></h3><span class="note">${esc(h.ref)}</span></div>${h.text?`<p class="note" style="font-size:15px">${esc(h.text)}</p>`:''}
+  ${c.length?`<div class="rel"><span>Comes from</span><div class="chips">${c.map(chip).join('')}</div></div>`:''}
+  ${l.length?`<div class="rel"><span>Can lead to</span><div class="chips">${l.map(chip).join('')}</div></div>`:''}
+  ${m.length?`<div class="rel"><span>Reduced by</span><div class="list">${m.map(x=>{const v=rel(x.id,'out',/verifiedBy/);return `<div>${chip(x)}${v.length?` <span class="note">checked by</span> ${v.map(chip).join(' ')}`:` <span class="tag md">no check traced</span>`}</div>`}).join('')}</div></div>`:'<div class="rel"><span>Reduced by</span><div><span class="tag hi">no control traced</span></div></div>'}</article>`}).join('')}</div>`;
+}
+
+function checks(){
+ const rq=reqs(),ok=rq.filter(checkedReq);if(!rq.length)return `<h1>No requirements</h1>`;
+ const by={};for(const r of rq)(by[r.kind]=by[r.kind]||[]).push(r);
+ const cases=E.filter(e=>/VerificationCase|ValidationCase|TestCase/.test(e.kind));
+ return `<div class="eyebrow">Viewpoint · Verification</div><h1>${ok.length} of ${rq.length} requirements have a check</h1><p class="lede">A requirement counts as checked when a verification case traces to it. ${plural(cases.length,'verification or validation case')} in the model.</p>
+ <div class="sec">${Object.entries(by).map(([k,a])=>{const n=a.filter(checkedReq).length;return `<div class="bar"><b>${esc(human(k))}</b><div class="track"><i style="width:${n/a.length*100}%;background:var(--grn)"></i></div><span>${n}/${a.length}</span></div>`}).join('')}</div>
+ ${rq.length-ok.length?`<div class="sec"><h2>Not yet checked</h2><div class="list">${rq.filter(r=>!checkedReq(r)).slice(0,60).map(e=>`<button class="li" data-go="${href(e)}">${ic('clip')}<div class="t"><b>${esc(e.name)} <span class="note">${esc(e.ref)}</span></b>${e.text?`<span>${esc(cut(e.text,140))}</span>`:''}</div>${ic('chev')}</button>`).join('')}</div></div>`:''}`;
+}
+
+/* ---------- ask: keyword matching over the model, no AI ---------- */
+function find(q){const s=q.toLowerCase();let best=null,bl=0;
+ for(const e of E){const n=e.name.toLowerCase();if(n.length>2&&s.includes(n)&&n.length>bl){best=e;bl=n.length}}
+ if(best)return best;
+ const words=s.split(/[^a-z0-9]+/).filter(w=>w.length>3&&!/^(what|which|does|made|risks?|checked|verified|there|about|this|that|with|from|have|show)$/.test(w));
+ let sc=0;for(const e of E){const n=(e.name+' '+e.kind).toLowerCase();const c=words.filter(w=>n.includes(w.replace(/s$/,''))).length;if(c>sc){sc=c;best=e}}
+ return best}
+function answer(q){
+ const s=q.toLowerCase(),e=find(q);
+ if(/risk|hazard|danger|harm|go wrong/.test(s)){const hz=hazards();if(!hz.length)return '<p>This model has no hazards yet.</p>';
+  const rel=e?hz.filter(h=>[...(out.get(h.id)||[]),...(inc.get(h.id)||[])].some(r=>r.source===e.id||r.target===e.id)||h===e):[];
+  const list=rel.length?rel:hz;return `<p>${rel.length?`Hazards related to <b>${esc(e.name)}</b>`:'The hazards in this model'}:</p><div class="chips">${list.map(chip).join('')}</div><div class="chips"><button class="chip" data-go="risks">${ic('shield')}Risk chains</button></div>`}
+ if(/check|verif|test|prove|know|valid/.test(s)){if(e){const v=[...(out.get(e.id)||[]).filter(r=>/verif|valid/i.test(r.kind)).map(r=>byId.get(r.target)),...(inc.get(e.id)||[]).filter(r=>/verif|valid/i.test(r.kind)).map(r=>byId.get(r.source))];
+  return v.length?`<p><b>${esc(e.name)}</b> is checked by:</p><div class="chips">${v.map(chip).join('')}</div>`:`<p>No check is traced to <b>${esc(e.name)}</b>.</p><div class="chips">${chip(e)}</div>`}
+  const rq=reqs();return rq.length?`<p>${rq.filter(checkedReq).length} of ${rq.length} requirements have a check.</p><div class="chips"><button class="chip" data-go="checks">${ic('check')}Verification coverage</button></div>`:'<p>This model has no requirements yet.</p>'}
+ if(/made of|parts|contain|inside|consist/.test(s)&&e){const c=kids.get(e.id)||[];return c.length?`<p><b>${esc(e.name)}</b> is made of:</p><div class="chips">${c.map(chip).join('')}</div>`:`<p><b>${esc(e.name)}</b> has no parts inside it.</p>`}
+ if(/connect|talk|interface|link/.test(s)&&e){const c=[...(out.get(e.id)||[]),...(inc.get(e.id)||[])].filter(r=>CONNECT.test(r.kind)).map(r=>byId.get(r.source===e.id?r.target:r.source));return c.length?`<p><b>${esc(e.name)}</b> connects to:</p><div class="chips">${[...new Set(c)].map(chip).join('')}</div>`:`<p>No connections are modelled for <b>${esc(e.name)}</b>.</p>`}
+ if(e)return `<p><b>${esc(e.name)}</b> (${esc(human(e.kind))}). ${esc(e.text||'')}</p><div class="chips">${chip(e)}</div>`;
+ return '<p>I couldn’t match that to anything in the model. Try naming a part, or ask about risks or checks.</p>'}
+function ask(){
+ const r=roots(),t=r.find(e=>kids.has(e.id)),sub=t&&kids.get(t.id)[0];
+ const sugg=['What could go wrong?',t&&`What is ${t.name} made of?`,sub&&`How is ${sub.name} checked?`,sub&&`What does ${sub.name} connect to?`].filter(Boolean);
+ return `<div class="eyebrow">Ask</div><h1>Ask about ${esc(D.name)}</h1><p class="lede">Ask in plain words. Answers come straight from the model, with links to what they mention.</p>
+ <form class="askbox" id="askf"><input id="askq" placeholder="For example: what is it made of?" autocomplete="off" aria-label="Your question"><button class="cta" type="submit">Ask</button></form>
+ <div class="sugg">${sugg.map(q=>`<button class="chip" data-ask="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+ <div class="thread" id="thread">${thread.map(([q,a])=>`<div class="q">${esc(q)}</div><div class="a">${a}</div>`).join('')}</div>
+ <p class="note" style="margin-top:18px">Questions are matched against the model by keywords. No AI is used.</p>`}
+
+/* ---------- render ---------- */
+const route=()=>(location.hash||'#overview').slice(1);
+function render(){
+ const r=route();let html;
+ if(!D)html=empty();
+ else if(r==='overview')html=overview();
+ else if(r==='explore')html=explore();
+ else if(r.startsWith('e-')){const e=E[+r.slice(2)];if(e){let p=byId.get(e.owner);while(p){open[p.id]=true;p=byId.get(p.owner)}}html=element(e)}
+ else if(r.startsWith('layer-'))html=layer(r.slice(6));
+ else if(r==='views')html=viewsPage();
+ else if(r.startsWith('view-'))html=view(+r.slice(5));
+ else if(r==='risks')html=risks();
+ else if(r==='checks')html=checks();
+ else if(r==='ask')html=ask();
+ else html=overview();
+ topnav(r);side(r);
+ document.getElementById('main').innerHTML=html;
+ document.body.classList.remove('nav');window.scrollTo(0,0);
+ const af=document.getElementById('askf');if(af)af.addEventListener('submit',ev=>{ev.preventDefault();const q=document.getElementById('askq').value.trim();if(q)doAsk(q)});
+ const f2=document.getElementById('file2');if(f2)f2.addEventListener('change',openFile);
+}
+function doAsk(q){thread.push([q,answer(q)]);render();document.getElementById('thread')?.lastElementChild?.scrollIntoView({block:'nearest'});document.getElementById('askq')?.focus()}
+const go=h=>{if(location.hash==='#'+h)render();else location.hash=h};
+
+document.addEventListener('click',ev=>{
+ const j=ev.target.closest('[data-jump]');if(j){ev.preventDefault();document.getElementById(j.dataset.jump)?.scrollIntoView({block:'start'});return}
+ const t=ev.target.closest('[data-go],[data-tog],[data-ask]');if(!t)return;
+ if(t.dataset.tog){const e=E[+t.dataset.tog];open[e.id]=!open[e.id];side(route());return}
+ if(t.dataset.ask){doAsk(t.dataset.ask);return}
+ if(dlg.open)dlg.close();go(t.dataset.go);
+});
+document.getElementById('model').addEventListener('change',ev=>{load(ev.target.value);go('overview')});
+document.getElementById('menu').onclick=()=>document.body.classList.add('nav');
+document.getElementById('scrim').onclick=()=>document.body.classList.remove('nav');
+
+/* open an exported file (.js from export.mjs, or plain JSON) */
+function openFile(ev){const f=ev.target.files[0];if(!f)return;f.text().then(txt=>{
+ try{const json=txt.trim().startsWith('{')?txt:txt.slice(txt.indexOf('= {')+2).replace(/;\s*$/,'');const data=JSON.parse(json);
+  if(data.format!=='memo-viewer/1'||!Array.isArray(data.elements))throw new Error('not a MEMO viewer export');
+  MODELS[data.slug]=data;load(data.slug);go('overview')}
+ catch(err){document.getElementById('main').innerHTML=`<h1>That file could not be opened</h1><p class="lede">${esc(err.message)}. Open a file written by viewer/export.mjs.</p>`}})}
+document.getElementById('file').addEventListener('change',openFile);
+
+/* search */
+const dlg=document.getElementById('search'),sq=document.getElementById('sq'),sres=document.getElementById('sres');
+let sel=0;
+function drawS(){if(!D)return;const q=sq.value.toLowerCase().trim();
+ const r=(q?E.filter(e=>q.split(/\s+/).every(w=>(e.name+' '+e.kind+' '+e.ref+' '+(e.text||'')).toLowerCase().includes(w))).sort((a,b)=>(b.name.toLowerCase().includes(q))-(a.name.toLowerCase().includes(q))):roots()).slice(0,14);
+ sel=Math.min(sel,Math.max(r.length-1,0));
+ sres.innerHTML=r.length?r.map((e,i)=>`<button data-go="${href(e)}" class="${i===sel?'sel':''}">${ic(icon(e))}<span><b>${esc(e.name)}</b><small>${esc(human(e.kind))} · ${esc(layerInfo(e.layer).t)}${e.ref?' · '+esc(e.ref):''}</small></span></button>`).join(''):'<p class="note" style="padding:12px">Nothing found.</p>'}
+function openS(){if(!D)return;sq.value='';sel=0;drawS();dlg.showModal();sq.focus()}
+document.getElementById('openSearch').onclick=openS;
+document.getElementById('sclose').onclick=()=>dlg.close();
+sq.addEventListener('input',()=>{sel=0;drawS()});
+sq.addEventListener('keydown',ev=>{const b=sres.querySelectorAll('button');if(ev.key==='ArrowDown'){sel=Math.min(sel+1,b.length-1);drawS();ev.preventDefault()}if(ev.key==='ArrowUp'){sel=Math.max(sel-1,0);drawS();ev.preventDefault()}if(ev.key==='Enter'&&b[sel])b[sel].click()});
+document.addEventListener('keydown',ev=>{if(ev.key==='/'&&!/INPUT|SELECT/.test(ev.target.tagName)){ev.preventDefault();openS()}});
+
+window.addEventListener('hashchange',render);
+load(store.get('mv-model'));
+render();
+}
+</script>
+</body>
+</html>

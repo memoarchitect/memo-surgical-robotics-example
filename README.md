@@ -17,7 +17,7 @@ complete models.
 
 | Folder | What it is | Status |
 |---|---|---|
-| [`surgical-robotic-system/`](surgical-robotic-system) | A surgical robot: console, patient cart with arms and instruments, vision tower, control software and integration. Logical architecture, the hardware and software that realize it, the safety patterns of memo's `surgical-robot` example applied in place, plus intended use, the operating-room context, the clinical workflow, a teleoperation function chain, three hazard chains with their controls, a small threat model, requirements and verification cases, and the viewpoints and views that make up its book (illustrative, no real device) | `memo validate`: 0 errors; 5 warnings that the planned tests have no recorded results yet; 166/166 elements complete |
+| [`surgical-robotic-system/`](surgical-robotic-system) | A surgical robot: console, patient cart with arms and instruments, vision tower, control software and integration. Logical architecture, the hardware and software that realize it, the safety patterns of memo's `surgical-robot` example applied in place, plus intended use, the operating-room context, the clinical workflow, a teleoperation function chain, three hazard chains with their controls, a small threat model, requirements and verification cases, and the viewpoints and views that make up its book (illustrative, no real device) | `memo validate`: 0 errors; 5 warnings that the planned tests have no recorded results yet; every element complete |
 | [`robot-cell-family/`](robot-cell-family) | A product family: a robot cell as a system of systems (navigation, manipulation, perception), its interface control documents, a functional chain, clinical use cases, and the robotic arm modelled down to realization. Carries its `robot-platform` dependency in `memo_packages/` | Moved unchanged from memo; `memo validate`: 0 parse errors, 125/125 elements complete |
 | [`viewer/`](viewer) | A read-only viewer that works with any MEMO model. Open `viewer/index.html` in a browser | Everything shown comes from the exported models |
 | [`companion/`](companion) | A cognitively simple, read-only viewer prototype for the surgical model. Open `companion/index.html` in a browser | Structure generated from the model; risks, checks and workflow are sample data |
@@ -50,16 +50,26 @@ any MEMO model. It knows nothing about robots: it reads models exported by
   viewpoint is a chapter that folds open to its pages.
   **The model defines the book.** Every `MemoViewpoint` the project gives an
   `explorerOrder` is a chapter, in that order: its label is the title, its
-  `purpose` the subtitle and its `doc` the introduction. Every view that
+  `purpose` the subtitle and its `doc` the introduction. Under the subtitle
+  the chapter says who it is written for and the concerns it answers: the
+  viewpoint's `memoStakeholders` and `framedConcerns`, as ISO/IEC/IEEE 42010
+  frames a viewpoint, each concern with its own text. Every view that
   conforms to it (`viewpointDefinition`) is a section, in the order written,
   covering what its `selectionQuery` selects. The view's `presentationKind`
-  says how it is drawn: `blockDiagram` over users and use contexts draws the
+  says how it is drawn: `blockDiagram` over only users and use contexts draws the
   context diagram, `internalDiagram`/`interconnection` an interface table,
   `traceMatrix` verification coverage, `riskTable` hazard chains, and
   `activityDiagram` numbered steps; anything else is written out as prose.
   See [`surgical-robotic-system/model/catalog/book.sysml`](surgical-robotic-system/model/catalog/book.sysml):
-  ten viewpoints and their views form an architecture description. The
-  appendix lists any element no view selects.
+  the system's own concerns (the surgeon stays in control, no unintended
+  motion, never move without a live view, motion commands only from the
+  console, declared interfaces, the design is built as described, every
+  requirement traced, intended use stated), and viewpoints, each written for
+  the engineers who hold those concerns, that frame them. Most chapters open
+  or close on a diagram: use cases, requirement traceability, function
+  allocation and realization, software and hardware structure, hazard
+  chains, independent monitoring, the threat model and verification
+  traceability. The appendix lists any element no view selects.
   A model that orders no viewpoints of its own gets the built-in book,
   ordered like a system architecture description — 1 System context (boundary diagram,
   intended use, users, use environment, external entities), 2 Clinical use
@@ -88,7 +98,12 @@ any MEMO model. It knows nothing about robots: it reads models exported by
   sequence lifelines and saved connector routes; a connector the layout does
   not route is drawn box to box. When it saves none, the export arranges the
   boxes in layers along the connectors and the caption says the arrangement
-  is the viewer's, not the model's. Boxes open the element they show.
+  is the viewer's, not the model's. A view whose `includeRelationshipKinds`
+  names connectors other than `Composes` is a trace: it is drawn flat, without
+  nesting, and only what those connectors touch is drawn; the caption says how
+  many selected elements have no such connector, which is the untraced
+  remainder. A drawing's page lists the elements another page already writes
+  out, and writes out only the rest. Boxes open the element they show.
   **Maximize** (or a click on the drawing) opens it over the whole window,
   like the model's canvas: drag to pan, scroll or +/− to zoom, Fit and 1:1,
   Esc to close. In the model-defined book a figure

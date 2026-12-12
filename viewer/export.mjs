@@ -113,6 +113,12 @@ async function exportModel(dir) {
     const model = snapshot.model;
     const layouts = loadViewLayouts(snapshot.projectRoot, diagrams, id => savedNodeIdResolver(model)(id), portKeyCodec(model));
 
+    const names = v => String(v ?? '').replace(/[()]/g, '').split(',').map(x => x.trim()).filter(Boolean);
+    const humanName = n => n.replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase().replace(/^./, c => c.toUpperCase());
+    const shortIndex = new Map();
+    for (const e of all) if (e.shortName && !shortIndex.has(e.shortName)) shortIndex.set(e.shortName, e);
+    const byShort = n => shortIndex.get(n.split('::').pop());
+
     const binding = all.find(e => e.kind === 'ModelMethodBinding');
     const name = binding?.attributes?.modelName?.replace(/^"|"$/g, '') || snapshot.config?.name || basename(root);
     const slug = (snapshot.config?.name || basename(root)).replace(/[^A-Za-z0-9]+/g, '-').toLowerCase();
@@ -127,6 +133,7 @@ async function exportModel(dir) {
         relationships: rels,
         // A viewpoint the project orders (explorerOrder) is a chapter of the
         // viewer's book; the views that conform to it are its sections.
+        // ISO/IEC/IEEE 42010: who the viewpoint is written for, and the concerns it frames.
         viewpoints: viewpoints.map(p => {
             const el = elements[p.elementId] ?? {}, at = el.attributes ?? {};
             const order = p.explorerOrder ?? at.explorerOrder;
@@ -134,6 +141,11 @@ async function exportModel(dir) {
                 id: p.id, name: p.label ?? p.name ?? p.id, description: p.description ?? at.shortDescription ?? '',
                 purpose: at.purpose ?? '', doc: el.doc ?? '', group: p.group ?? at.group ?? '',
                 order: order == null || order === '' ? null : Number(order),
+                stakeholders: names(at.memoStakeholders).map(n => byShort(n)?.name || humanName(n)),
+                concerns: names(at.framedConcerns).map(n => {
+                    const c = byShort(n);
+                    return { name: c?.name || humanName(n), text: plainValue(c?.doc ?? ''), ref: c?.displayId || c?.attributes?.providedId || '', kind: c?.kind ?? '' };
+                }),
             };
         }),
         // A canvas view also carries its drawing: the layout saved in the view

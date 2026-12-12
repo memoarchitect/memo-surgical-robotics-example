@@ -406,6 +406,9 @@ elements:
   "memo_surgical_robot::surgicalSoftware::safetyMonitorSw":
     shortId: "SFT-6"
     uuid: "ab447f3e-019d-5acd-9090-575c0b00c800"
+  "memo_surgical_robot_book::allocationViewpoint":
+    shortId: "MMX-34"
+    uuid: "a3aaed4e-35c9-559c-a138-a838b9f6be4c"
   "memo_surgical_robot_book::architectureDescription":
     shortId: "MMX-2"
     uuid: "e9f57305-fd0d-5e0c-bf1c-213d7bf400e5"
@@ -416,6 +419,9 @@ elements:
   "memo_surgical_robot_book::clinicalUseCasesViewpoint":
     shortId: "MMX-7"
     uuid: "fe76ed85-9ba7-5883-ae08-e3ce1ff5b246"
+  "memo_surgical_robot_book::commandIntegrity":
+    shortId: "CYB-3"
+    uuid: "e324a958-0a68-55d5-8d3e-3d847494c315"
   "memo_surgical_robot_book::coverageView":
     shortId: "MMX-8"
     uuid: "283bdf6c-e88f-506d-b374-3951d87fcaab"
@@ -427,6 +433,13 @@ elements:
     shortId: "MMX-10"
     uuid: "6af99ec2-426e-54b5-abac-3a45276f6a9a"
     viewShortId: "GEN-2"
+  "memo_surgical_robot_book::designIsBuilt":
+    shortId: "RGL-1"
+    uuid: "0bfe45cf-ac60-579f-a053-95ffeed22889"
+  "memo_surgical_robot_book::functionAllocationView":
+    shortId: "MMX-35"
+    uuid: "1683af0e-abf8-5b45-9a82-09f383c8bc1a"
+    viewShortId: "GEN-3"
   "memo_surgical_robot_book::functionalFlowsView":
     shortId: "MMX-11"
     uuid: "0f1f4100-ac44-52ae-b409-7916ccbbcf51"
@@ -442,13 +455,28 @@ elements:
     shortId: "MMX-14"
     uuid: "2cddb068-4bbf-59fa-acc2-f7f8c0db87d1"
     viewShortId: "BRW-8"
+  "memo_surgical_robot_book::hardwareStructureView":
+    shortId: "MMX-36"
+    uuid: "d62bdec6-084c-52b2-8dfe-8de315ec05f9"
+    viewShortId: "GEN-6"
   "memo_surgical_robot_book::hardwareViewpoint":
     shortId: "MMX-15"
     uuid: "eb89f46b-aa6f-5590-8be3-9696443dbc23"
+  "memo_surgical_robot_book::hazardChainView":
+    shortId: "MMX-37"
+    uuid: "b5258e87-55db-5af4-84d1-04557d330186"
+    viewShortId: "GEN-8"
   "memo_surgical_robot_book::hazardsView":
     shortId: "MMX-16"
     uuid: "0e2c1256-bc87-51e8-b98f-474ddf4e3db0"
     viewShortId: "BRW-11"
+  "memo_surgical_robot_book::independentMonitoringView":
+    shortId: "MMX-38"
+    uuid: "48525260-bca0-59a8-b016-6d9c6bf0c9fc"
+    viewShortId: "INT-3"
+  "memo_surgical_robot_book::intendedUseStated":
+    shortId: "RGL-2"
+    uuid: "243143c1-fd07-5e19-8ab2-7623b46964c9"
   "memo_surgical_robot_book::intendedUseView":
     shortId: "MMX-3"
     uuid: "c377181f-1ff9-5738-8ce7-39fad8f6c54d"
@@ -457,6 +485,12 @@ elements:
     shortId: "MMX-17"
     uuid: "7feb9b5b-c0be-53b4-9e22-a234233308e8"
     viewShortId: "INT-2"
+  "memo_surgical_robot_book::interfacesDeclared":
+    shortId: "INT-2"
+    uuid: "55e24b50-bbd0-5be4-a8ab-72866f94cea7"
+  "memo_surgical_robot_book::liveViewDuringMotion":
+    shortId: "SFT-7"
+    uuid: "42f9a2b4-8ffe-539d-a87c-8029411634e2"
   "memo_surgical_robot_book::logicalViewpoint":
     shortId: "MMX-18"
     uuid: "86fb65b9-e8ad-521c-8d29-dbdfc36dd5d4"
@@ -464,6 +498,17 @@ elements:
     shortId: "MMX-19"
     uuid: "e9acbd77-a469-54dc-b40b-b4f8ded1f709"
     viewShortId: "BRW-9"
+  "memo_surgical_robot_book::noUnintendedMotion":
+    shortId: "SFT-8"
+    uuid: "46c0993d-a4a1-51da-b8ab-09e78e78d2d7"
+  "memo_surgical_robot_book::realizationView":
+    shortId: "MMX-39"
+    uuid: "90d239d5-2058-5f67-9f69-10d0c522bd0b"
+    viewShortId: "GEN-4"
+  "memo_surgical_robot_book::requirementTraceView":
+    shortId: "MMX-40"
+    uuid: "67fcc839-5358-5c34-b081-39af8a4763b6"
+    viewShortId: "GEN-7"
   "memo_surgical_robot_book::requirementsViewpoint":
     shortId: "MMX-20"
     uuid: "a9a2e0f4-eaf4-551d-a017-a831f7492e94"
@@ -482,9 +527,16 @@ elements:
     shortId: "MMX-24"
     uuid: "30044b6b-236c-59b0-b5fb-7a530860b0de"
     viewShortId: "BRW-13"
+  "memo_surgical_robot_book::softwareStructureView":
+    shortId: "MMX-41"
+    uuid: "866ee1cf-81a1-500e-b734-83c68dddf6d2"
+    viewShortId: "GEN-9"
   "memo_surgical_robot_book::softwareViewpoint":
     shortId: "MMX-25"
     uuid: "abf394dd-9995-5eb5-9d62-b015258e421c"
+  "memo_surgical_robot_book::surgeonInControl":
+    shortId: "CLN-1"
+    uuid: "97961927-93a5-5c5f-8551-756a41bbf49e"
   "memo_surgical_robot_book::systemBoundaryView":
     shortId: "MMX-4"
     uuid: "16847d06-65c6-5206-9fe0-f8ad9d8d2a59"
@@ -496,10 +548,21 @@ elements:
     shortId: "MMX-26"
     uuid: "4bb1d2d4-b666-5b32-9c8d-5195bb81546b"
     viewShortId: "BRW-10"
+  "memo_surgical_robot_book::threatModelView":
+    shortId: "MMX-42"
+    uuid: "08aaccfe-cc90-59a6-b42e-e88b4935da4a"
+    viewShortId: "GEN-5"
   "memo_surgical_robot_book::threatsView":
     shortId: "MMX-27"
     uuid: "091cee4a-664a-5b79-8711-ca67461aa55f"
     viewShortId: "BRW-5"
+  "memo_surgical_robot_book::traceability":
+    shortId: "RGL-3"
+    uuid: "0d7c82e2-34d8-5900-a879-4dae346a9086"
+  "memo_surgical_robot_book::useCaseDiagramView":
+    shortId: "MMX-43"
+    uuid: "101807a1-b9b5-506b-ba62-9c4ed535d454"
+    viewShortId: "GEN-10"
   "memo_surgical_robot_book::useCasesView":
     shortId: "MMX-28"
     uuid: "681bccb1-bd39-5780-a0a8-7ded526eb51f"
@@ -516,6 +579,10 @@ elements:
     shortId: "MMX-31"
     uuid: "9b56b71d-9665-5397-91d5-c98648c974f7"
     viewShortId: "BRW-16"
+  "memo_surgical_robot_book::verificationTraceView":
+    shortId: "MMX-44"
+    uuid: "fb0ab530-3514-51c4-8d1e-7a21adbd9dd3"
+    viewShortId: "GEN-11"
   "memo_surgical_robot_book::verificationViewpoint":
     shortId: "MMX-32"
     uuid: "df81670f-5955-522a-8e9d-9e5d248659d5"

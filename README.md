@@ -17,7 +17,7 @@ complete models.
 
 | Folder | What it is | Status |
 |---|---|---|
-| [`surgical-robotic-system/`](surgical-robotic-system) | A surgical robot: console, patient cart with arms and instruments, vision tower, control software and integration. Logical architecture, the hardware and software that realize it, the safety patterns of memo's `surgical-robot` example applied in place, plus intended use, the clinical workflow, three hazard chains with their controls, requirements and verification cases (illustrative, no real device) | `memo validate`: 0 errors; 4 warnings that the planned tests have no recorded results yet; 115/115 elements complete |
+| [`surgical-robotic-system/`](surgical-robotic-system) | A surgical robot: console, patient cart with arms and instruments, vision tower, control software and integration. Logical architecture, the hardware and software that realize it, the safety patterns of memo's `surgical-robot` example applied in place, plus intended use, the operating-room context, the clinical workflow, a teleoperation function chain, three hazard chains with their controls, a small threat model, requirements and verification cases, and the viewpoints and views that make up its book (illustrative, no real device) | `memo validate`: 0 errors; 5 warnings that the planned tests have no recorded results yet; 166/166 elements complete |
 | [`robot-cell-family/`](robot-cell-family) | A product family: a robot cell as a system of systems (navigation, manipulation, perception), its interface control documents, a functional chain, clinical use cases, and the robotic arm modelled down to realization. Carries its `robot-platform` dependency in `memo_packages/` | Moved unchanged from memo; `memo validate`: 0 parse errors, 125/125 elements complete |
 | [`viewer/`](viewer) | A read-only viewer that works with any MEMO model. Open `viewer/index.html` in a browser | Everything shown comes from the exported models |
 | [`companion/`](companion) | A cognitively simple, read-only viewer prototype for the surgical model. Open `companion/index.html` in a browser | Structure generated from the model; risks, checks and workflow are sample data |
@@ -46,9 +46,22 @@ any MEMO model. It knows nothing about robots: it reads models exported by
   (or a generated diagram of the system and its subsystems), an at-a-glance
   panel (purpose, users, key parts, intended use, classification), a
   System → Subsystems → Components stepper and the book's chapters.
-- **The book**, laid out like an MkDocs site and ordered like a system
-  architecture description: a nested menu where each viewpoint is a chapter
-  that folds open to its pages — 1 System context (boundary diagram,
+- **The book**, laid out like an MkDocs site: a nested menu where each
+  viewpoint is a chapter that folds open to its pages.
+  **The model defines the book.** Every `MemoViewpoint` the project gives an
+  `explorerOrder` is a chapter, in that order: its label is the title, its
+  `purpose` the subtitle and its `doc` the introduction. Every view that
+  conforms to it (`viewpointDefinition`) is a section, in the order written,
+  covering what its `selectionQuery` selects. The view's `presentationKind`
+  says how it is drawn: `blockDiagram` over users and use contexts draws the
+  context diagram, `internalDiagram`/`interconnection` an interface table,
+  `traceMatrix` verification coverage, `riskTable` hazard chains, and
+  `activityDiagram` numbered steps; anything else is written out as prose.
+  See [`surgical-robotic-system/model/catalog/book.sysml`](surgical-robotic-system/model/catalog/book.sysml):
+  ten viewpoints and their views form an architecture description. The
+  appendix lists any element no view selects.
+  A model that orders no viewpoints of its own gets the built-in book,
+  ordered like a system architecture description — 1 System context (boundary diagram,
   intended use, users, use environment, external entities), 2 Clinical use
   cases (use cases, workflows step by step, use errors), 3 Requirements,
   4 Functional view, 5 Logical architecture (subsystems, interfaces,

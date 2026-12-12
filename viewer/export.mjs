@@ -121,10 +121,21 @@ async function exportModel(dir) {
         validation: { errors: v.errors?.length ?? 0, warnings: v.warnings?.length ?? 0 },
         elements: kept.map(element),
         relationships: rels,
-        viewpoints: viewpoints.map(p => ({ id: p.id, name: p.name ?? p.id, description: p.description ?? '' })),
+        // A viewpoint the project orders (explorerOrder) is a chapter of the
+        // viewer's book; the views that conform to it are its sections.
+        viewpoints: viewpoints.map(p => {
+            const el = elements[p.elementId] ?? {}, at = el.attributes ?? {};
+            const order = p.explorerOrder ?? at.explorerOrder;
+            return {
+                id: p.id, name: p.label ?? p.name ?? p.id, description: p.description ?? at.shortDescription ?? '',
+                purpose: at.purpose ?? '', doc: el.doc ?? '', group: p.group ?? at.group ?? '',
+                order: order == null || order === '' ? null : Number(order),
+            };
+        }),
         views: diagrams.map(d => ({
-            id: d.elementId ?? d.id, name: d.name, description: d.description ?? '',
+            id: d.elementId ?? d.id, ref: d.id, name: d.name, description: d.description ?? '',
             viewpoint: d.viewpointId ?? '', kind: d.viewKind ?? d.diagramType ?? '',
+            presentation: String(d.properties?.presentationKind ?? '').replace(/^.*::/, '').replace(/[()\s]/g, ''),
             elements: [...new Set((d.elementIds ?? []).map(canon))].filter(id => keptIds.has(id)),
         })),
     };

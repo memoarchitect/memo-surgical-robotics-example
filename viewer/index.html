@@ -430,7 +430,7 @@ function load(slug){
  D=MODELS[slug]||Object.values(MODELS)[0]||null;thread=[];open={};
  if(!D)return;
  store.set('mv-model',D.slug);
- E=D.elements.filter(e=>e.construct!=='view'&&e.kind!=='ModelMethodBinding'&&e.layer!=='methodology');
+ E=D.elements.filter(e=>e.construct!=='view'&&e.construct!=='viewpoint'&&!/^(ModelMethodBinding|MemoViewpointCategory|MemoViewpoint)$/.test(e.kind)&&e.layer!=='methodology');
  E.forEach((e,i)=>{e.ix=i;e.name=nice(e.name)});
  byId=new Map(E.map(e=>[e.id,e]));kids=new Map();out=new Map();inc=new Map();
  for(const e of E)if(e.owner&&byId.has(e.owner))(kids.get(e.owner)||kids.set(e.owner,[]).get(e.owner)).push(e);
@@ -847,9 +847,44 @@ const CHAPTERS=[
    return {lead:cls?`Classification: ${cls}`:'',sections:[
     (cls||std.length)&&S('Classification and standards',[],'',()=>`${cls?`<p class="bodytext">${esc(cls)}</p>`:''}${std.length?`<div class="chips" style="margin-top:12px">${std.map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div>`:''}`)]}}}];
 
-let BOOK=[],WHERE=new Map();
+let BOOK=[],WHERE=new Map(),BOOKSRC='built-in';
+// the book as the model defines it: each viewpoint the project orders is a chapter,
+// each view that conforms to it is a section, and the view's presentation kind says how it is drawn
+const STEPOF=/FunctionalFlow|OperativeScenario|OperationalWorkflow|StateMachine/;
+function viewSection(v){
+ const set=new Set(v.elements),all=v.elements.map(id=>byId.get(id)).filter(Boolean);if(!all.length)return null;
+ const inside=e=>{let p=byId.get(e.owner);while(p){if(set.has(p.id)||STEPOF.test(p.kind))return true;p=byId.get(p.owner)}return false};
+ const rootsV=all.filter(e=>!inside(e)),pk=v.presentation||'',lead=v.description||'',title=human(v.name);
+ if(pk==='blockDiagram'&&all.some(e=>/^(User|UseContext|OperationalEntity)$/.test(e.kind))&&top()){const t=top(),us=all.filter(e=>e.kind==='User'),ot=all.filter(e=>e.kind!=='User');
+  return S(title,[],lead,()=>`${contextDiagram(t,us,ot)}${t.text?`<p>${esc(dot(t.text))}</p>`:''}${(kids.get(t.id)||[]).length?`<p>Inside the boundary: ${links(kids.get(t.id))}.</p>`:''}${all.length?`<p>Outside it: ${links(all)}.</p>`:''}`,[t])}
+ if(v.kind==='interconnection'||pk==='internalDiagram'){const ids=new Set(all.map(e=>e.id));let it=interfaces().filter(r=>ids.has(r.source)||ids.has(r.target));if(!it.length)return null;
+  return S(title,[],lead||`${plural(it.length,'interface')}, read from sender to receiver.`,()=>`<table class="tbl"><thead><tr><th>Interface</th><th>From</th><th>To</th></tr></thead><tbody>${it.map(r=>`<tr><td>${esc(human(r.name||'')||human(r.kind))}</td><td>${link(byId.get(r.source))}</td><td>${link(byId.get(r.target))}</td></tr>`).join('')}</tbody></table>`)}
+ if(pk==='traceMatrix'){const by={};for(const r of all)(by[r.kind]=by[r.kind]||[]).push(r);const miss=all.filter(r=>!checkedReq(r));
+  return S(title,[],lead,()=>`${Object.entries(by).map(([k,a])=>{const n=a.filter(checkedReq).length;return `<div class="bar"><b>${esc(kindTitle(k))}</b><div class="track"><i style="width:${n/a.length*100}%;background:var(--grn)"></i></div><span>${n}/${a.length}</span></div>`}).join('')}
+   ${miss.length?`<h2 id="miss">Not yet checked</h2><table class="tbl"><thead><tr><th>ID</th><th>Item</th></tr></thead><tbody>${miss.map(e=>`<tr><td><span class="ref">${esc(e.ref)}</span></td><td>${link(e)}</td></tr>`).join('')}</tbody></table>`:'<p>Every item here has a check.</p>'}`)}
+ if(rootsV.length===1&&!STEPOF.test(rootsV[0].kind)&&rootsV[0].kind!=='Hazard'){const r=rootsV[0],ks=(kids.get(r.id)||[]).filter(k=>set.has(k.id));if(ks.length)return Object.assign(S(title,[r,...ks],lead||r.text||''),{one:true})}
+ // a hazard page tells each hazard's chain, so its causes, situations and harms belong to it
+ if(rootsV.length&&rootsV.every(e=>e.kind==='Hazard')){const seen=new Set(rootsV.map(e=>e.id)),chain=[];let front=rootsV;
+  for(let d=0;d<4;d++){const nx=[];for(const f of front)for(const x of [...rels(f,'out',/tracesRisk|causes|leadsTo|resultsIn/),...rels(f,'in',/tracesRisk|causes/)])if(!seen.has(x.id)&&/Cause|Situation|Harm|SequenceOfEvents/.test(x.kind)){seen.add(x.id);chain.push(x);nx.push(x)}front=nx}
+  return S(title,rootsV,lead,null,chain)}
+ return S(title,rootsV,lead);
+}
+function modelBook(){
+ const vws=D.views||[],vps=(D.viewpoints||[]).filter(p=>p.order!=null&&vws.some(v=>v.viewpoint===p.id)).sort((a,b)=>a.order-b.order);
+ if(!vps.length)return false;
+ const used=new Set();
+ for(const p of vps){
+  const secs=vws.filter(v=>v.viewpoint===p.id).map(viewSection).filter(Boolean);if(!secs.length)continue;
+  let id=(p.name||p.id).toLowerCase().replace(/[^a-z]/g,'')||'chapter';while(used.has(id))id+='x';used.add(id);
+  const n=BOOK.length+1,ch={id,n,title:p.name,q:p.purpose||p.description||'',icon:'book',lead:p.doc||'',sections:secs,ref:p.id};
+  if(!ch.lead)ch.lead=`This chapter covers ${listWords(secs.map(s=>s.title.toLowerCase()))}.`;
+  secs.forEach((s,i)=>{const walk=e=>{if(!WHERE.has(e.id))WHERE.set(e.id,[ch,i]);(kids.get(e.id)||[]).forEach(walk)};s.els.forEach(walk);s.refs.forEach(e=>{if(!WHERE.has(e.id))WHERE.set(e.id,[ch,i])})});
+  BOOK.push(ch);
+ }
+ return BOOK.length>0;
+}
 function buildBook(){
- BOOK=[];WHERE=new Map();const claimed=new Set();
+ BOOK=[];WHERE=new Map();BOOKSRC='model';if(modelBook())return;BOOK=[];WHERE=new Map();BOOKSRC='built-in';const claimed=new Set();
  for(const c of CHAPTERS){
   const pool=E.filter(e=>c.has(e)&&!claimed.has(e.id)),used=new Set();
   const take=a=>{a.forEach(e=>used.add(e.id));return a};
@@ -870,7 +905,7 @@ const chOf=id=>BOOK.find(c=>c.id===id);
 const chGo=(c,i)=>`ch-${c.id}${i!=null?'-'+(i+1):''}`;
 
 function contentsPage(){
- return `<div class="book"><div class="eyebrow">${esc(D.name)}</div><h1>Contents</h1><p class="lede">Each chapter looks at the device from one viewpoint. Everything in it comes from the model.</p>
+ return `<div class="book"><div class="eyebrow">${esc(D.name)}</div><h1>Contents</h1><p class="lede">Each chapter looks at the device from one viewpoint. ${BOOKSRC==='model'?'The chapters and sections are the viewpoints and views the model defines.':'Everything in it comes from the model.'}</p>
  <ol class="toc"><li><button data-go="overview"><span class="tn">0</span><b>Overview</b><span class="note">${esc(top()?.name||D.name)} at a glance</span></button></li>
  ${BOOK.map(c=>`<li><button data-go="${chGo(c)}"><span class="tn">${c.n}</span><b>${esc(c.title)}</b><span class="note">${esc(c.q)}</span></button><ol>${c.sections.map((s,i)=>`<li><a href="#${chGo(c,i)}"><span>${c.n}.${i+1}</span>${esc(s.title)}<i></i>${s.els.length?`<em>${s.els.length}</em>`:''}</a></li>`).join('')}</ol></li>`).join('')}
  <li><button data-go="appendix"><span class="tn">A</span><b>Appendix</b><span class="note">Parts list, all layers and the model's own views</span></button></li></ol></div>`;
@@ -880,6 +915,7 @@ function appendixPage(){
  return `<div class="book"><div class="crumbs"><button data-go="contents">Contents</button>›<span>Appendix</span></div><div class="eyebrow">Appendix</div><h1>Reference</h1>
  <section class="bsec"><h2><span class="secno">A.1</span>Parts list</h2><div class="cards">${roots().map(e=>`<button class="card" data-go="${href(e)}">${ic(icon(e))}<div><b>${esc(e.name)}</b><span>${esc(cut(e.text,90)||human(e.kind))}</span></div></button>`).join('')}</div></section>
  <section class="bsec"><h2><span class="secno">A.2</span>Every layer</h2><div class="cards mini">${presentLayers().map(([k,n])=>`<button class="card" data-go="layer-${esc(k)}">${ic(layerInfo(k).i)}<div><div class="n">${n}</div><b>${esc(layerInfo(k).t)}</b></div></button>`).join('')}</div></section>
+ ${(()=>{if(BOOKSRC!=='model')return '';const left=E.filter(e=>!WHERE.has(e.id)&&!['core','unknown'].includes(e.layer));return left.length?`<section class="bsec"><h2><span class="secno">A.0</span>Not in any chapter</h2><p class="note">${plural(left.length,'element')} that no view of the model selects. Add a view, or widen a view's selection, to bring ${left.length===1?'it':'them'} into the book.</p><div class="chips" style="margin-top:12px">${left.slice(0,60).map(chip).join('')}${left.length>60?`<span class="note">and ${left.length-60} more</span>`:''}</div></section>`:''})()}
  ${D.views.length?`<section class="bsec"><h2><span class="secno">A.3</span>The model's own views</h2><div class="list">${D.views.map((v,i)=>`<button class="li" data-go="view-${i}">${ic('grid')}<div class="t"><b>${esc(human(v.name))}</b><span>${esc(v.description||'')}</span></div>${ic('chev')}</button>`).join('')}</div></section>`:''}</div>`;
 }
 
@@ -908,11 +944,14 @@ function relProse(e,skip=/^$/){
  const g=new Map(),other=new Map();
  const add=(m,k,x)=>{if(!x||x===e)return;(m.get(k)||m.set(k,[]).get(k)).push(x)};
  for(const r of out.get(e.id)||[]){if(/succession|composes/.test(r.kind)||skip.test(r.kind))continue;const x=byId.get(r.target);if(CONNECT.test(r.kind)||r.kind==='flow')add(g,'connects to',x);else if(SENT[r.kind])add(g,SENT[r.kind][0],x);else add(other,human(r.kind),x)}
- for(const r of inc.get(e.id)||[]){if(/succession|composes/.test(r.kind)||skip.test(r.kind))continue;const x=byId.get(r.source);if(CONNECT.test(r.kind)||r.kind==='flow')add(g,'connects to',x);else if(SENT[r.kind])add(g,SENT[r.kind][1],x);else add(other,human(r.kind)+' (from)',x)}
+ for(const r of inc.get(e.id)||[]){if(/succession|composes/.test(r.kind)||skip.test(r.kind))continue;let x=byId.get(r.source);
+  // a step of a flow that performs this element: say which flow it runs in
+  if(r.kind==='subsets'&&x&&STEPOF.test(byId.get(x.owner)?.kind||'')){add(g,'runs as a step in',byId.get(x.owner));continue}
+  if(CONNECT.test(r.kind)||r.kind==='flow')add(g,'connects to',x);else if(SENT[r.kind])add(g,SENT[r.kind][1],x);else add(other,human(r.kind)+' (from)',x)}
  const s=[...g].map(([v,a])=>`It ${v} ${links(a)}.`);
  return {text:s.join(' '),other};
 }
-const SKIPATTR=/^(responsibility|shortDescription|systemBoundaryDescription|description|status|lifecycleState|sourceFolder|taskGoal|preCondition|postCondition)$/;
+const SKIPATTR=/^(behaviorKind|actionType|responsibility|shortDescription|systemBoundaryDescription|description|status|lifecycleState|sourceFolder|taskGoal|preCondition|postCondition)$/;
 const NOTATION=/^(notation|obligation|earsPattern|conditionClause|systemResponse|triggerClause|featureClause|stateClause|usageType)$/;
 function factsTable(e,re){const txt=(e.text||'').toLowerCase();const a=Object.entries(e.attrs||{}).filter(([k,v])=>!SKIPATTR.test(k)&&!NOTATION.test(k)&&(!re||re.test(k))&&String(v).length<220&&!(String(v).length>12&&txt.includes(String(v).toLowerCase().replace(/\.$/,''))));
  return a.length?`<table class="facts-t"><tbody>${a.slice(0,10).map(([k,v])=>`<tr><th>${esc(human(k))}</th><td>${esc(/^[a-z]+[A-Z]|^[a-z]+$/.test(v)&&!/\s/.test(v)?human(v):v)}</td></tr>`).join('')}</tbody></table>`:''}
@@ -953,12 +992,12 @@ function sectionBody(c,s){
  if(s.els.every(e=>e.kind==='FunctionalFlow'))return s.els.map(f=>`${stepsDoc(f)}${(()=>{const p=relProse(f).text;return p?`<p>${p}</p>`:''})()}`).join('');
  if(e0.kind==='IntendedUse')return s.els.map(x=>`<h2 id="x-${x.ix}">${esc(x.name)}${x.ref?`<span class="ref">${esc(x.ref)}</span>`:''}</h2><p>${esc(dot(x.text||x.attrs.shortDescription||''))}</p>${factsTable(x,/indication|contraindication|patientPopulation|clinicalBenefit|operationalContext|regulatoryClassification|successCriteria/)}`).join('');
  // a page about one thing and its parts: the thing is the introduction, its parts are the headings
- if(s.title===e0.name){const items=s.els.slice(1).filter(x=>x.owner===e0.id);return `${edoc(e0,{noHead:true,noKids:!items.length})}${items.map(x=>edoc(x)).join('')}`}
+ if(s.title===e0.name||s.one){const items=s.els.slice(1).filter(x=>x.owner===e0.id);return `${edoc(e0,{noHead:true,noKids:!items.length})}${items.map(x=>edoc(x)).join('')}`}
  return s.els.map(x=>edoc(x)).join('');
 }
 function sectionSummary(s){
  if(!s.els.length)return '';const ks=uniq(s.els.map(e=>e.kind));
- if(s.title===s.els[0].name)return '';
+ if(s.title===s.els[0].name||s.one)return '';
  return ks.length===1?`This page describes ${s.els.length===1?'one':s.els.length} ${(s.els.length===1?human(ks[0]):kindTitle(ks[0])).toLowerCase()}${s.els.length<=6?`: ${names(s.els)}`:''}.`:`This page describes ${s.els.length} items.`;
 }
 

@@ -83,9 +83,10 @@ any MEMO model. It knows nothing about robots: it reads models exported by
   interconnection, action flow, state transition, sequence; not browser, grid
   or geometry views) is drawn on its page as a figure, with the view's
   description as the caption and its `doc` underneath. When the view saves a
-  layout (`@MemoLayout*` in its body), the figure is that layout: the same
-  boxes, nesting, ports and connector routes Architect shows, read with
-  memo-tools' `loadViewLayouts`. When it saves none, the export arranges the
+  layout (`@MemoLayout*` in its body), the figure is drawn from that layout,
+  read with memo-tools' `loadViewLayouts`: its boxes, nesting, ports,
+  sequence lifelines and saved connector routes; a connector the layout does
+  not route is drawn box to box. When it saves none, the export arranges the
   boxes in layers along the connectors and the caption says the arrangement
   is the viewer's, not the model's. Boxes open the element they show; "Full
   size" switches from fit-to-page to 1:1. In the model-defined book a figure

@@ -86,14 +86,18 @@ function authored(d, layout, model, h) {
     const nodes = [], ports = [];
     for (const [id, n] of Object.entries(L)) {
         const p = at(id);
+        // Architect's own shapes: a sequence lifeline (`__lifeline_<subject>`),
+        // a sequence section (`__section_<n>`) and a use-case boundary.
         const synthetic = id.startsWith('__');
+        const lifeline = id.startsWith('__lifeline_') ? subjectOf(id.slice('__lifeline_'.length), model.elements) : null;
+        const role = !synthetic ? (hasKids.has(id) ? 'frame' : 'box') : lifeline !== null ? 'lifeline' : id.startsWith('__section_') ? 'section' : 'boundary';
         nodes.push({
-            id, el: synthetic ? null : h.link(id),
-            label: synthetic ? (d.properties?.subjectElement ? h.label(d.properties.subjectElement) : '') : h.label(id),
-            kind: synthetic ? '' : h.kindOf(id),
+            id, el: lifeline ? h.link(lifeline) : synthetic ? null : h.link(id),
+            label: lifeline ? h.label(lifeline) : role === 'lifeline' ? id.slice(11).split('::').pop() : synthetic ? (d.properties?.subjectElement ? h.label(d.properties.subjectElement) : '') : h.label(id),
+            kind: lifeline ? h.kindOf(lifeline) : synthetic ? '' : h.kindOf(id),
             x: r1(p.x), y: r1(p.y), w: r1(n.width ?? 180), h: r1(n.height ?? 60),
-            frame: hasKids.has(id) || synthetic, boundary: synthetic,
-            depth: depthOf(id, L),
+            frame: role !== 'box', boundary: role === 'boundary', role,
+            depth: role === 'section' ? -2 : role === 'lifeline' ? -1 : depthOf(id, L),
         });
         // A saved port is a 32-pixel box straddling its owner's wall.
         for (const [pid, pp] of Object.entries(n.ports ?? {})) {
@@ -125,6 +129,8 @@ function authored(d, layout, model, h) {
     return fit({ authored: true, nodes, ports, edges, notes });
 }
 
+// A lifeline names its subject by id, or by short name when the id is not one.
+const subjectOf = (key, E) => (E[key] ? key : Object.values(E).find(e => e.shortName === key)?.id ?? '');
 const depthOf = (id, L) => { let d = 0, c = L[id]; while (c?.parent && L[c.parent] && d < 20) { d++; c = L[c.parent]; } return d; };
 const isAncestor = (a, b, L) => { let c = L[b]?.parent; for (let i = 0; c && i < 20; i++) { if (c === a) return true; c = L[c]?.parent; } return false; };
 const boxOf = (nodes, id) => nodes.find(n => n.id === id);
@@ -145,13 +151,23 @@ function placed(d, model, h) {
         }
     }
     if (!ids.size) return null;
+    // A usage the view shows beside its own definition, with nothing of its
+    // own inside, is that definition: draw it once, as the definition.
+    const asDef = new Map();
+    const defNamed = new Map([...ids].filter(id => h.E[id]?.isDefinition).map(id => [h.E[id].shortName, id]));
+    for (const id of ids) {
+        const def = defNamed.get(h.E[id]?.attributes?.usageType);
+        if (!def || def === id || h.E[id]?.isDefinition) continue;
+        if (![...ids].some(o => o !== id && h.ownerOf(o) === id)) asDef.set(id, def);
+    }
+    for (const id of asDef.keys()) ids.delete(id);
     const parentOf = new Map();
     for (const id of ids) {
         let p = h.ownerOf(id);
         while (p && !ids.has(p)) p = h.ownerOf(p);
         parentOf.set(id, p ?? null);
     }
-    const nodeOf = id => { let c = id; while (c && !ids.has(c)) c = h.ownerOf(c); return c; };
+    const nodeOf = id => { let c = id; while (c && !ids.has(c)) c = asDef.get(c) ?? h.ownerOf(c); return c; };
     const under = (a, b) => { let c = parentOf.get(b); while (c) { if (c === a) return true; c = parentOf.get(c); } return false; };
 
     // Connectors first: they decide the layers and which ports to draw.

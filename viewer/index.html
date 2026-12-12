@@ -120,7 +120,27 @@ dialog::backdrop{background:#0b111b88}
 #sres button{width:100%;display:flex;gap:12px;align-items:center;text-align:left;padding:10px 12px;border-radius:10px;min-height:52px}
 #sres button:hover,#sres button.sel{background:var(--soft)}
 #sres small{color:var(--mute);display:block;font-size:13px}
+[hidden]{display:none!important}
 .scrim{display:none}
+a.chip{text-decoration:none;color:inherit}
+.filter{display:flex;align-items:center;gap:10px;margin-top:20px;border:1px solid var(--line);border-radius:12px;padding:0 14px;max-width:520px}
+.filter input{flex:1;border:0;background:none;min-height:46px;outline:none;font-size:16px}
+.filter .i{color:var(--mute)}
+.more{margin-top:10px}
+.ref{font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:500;color:var(--mute);background:var(--soft);padding:1px 7px;border-radius:6px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.li{padding:12px 14px}
+.li .t span{margin-top:2px}
+.li .t .ref{display:inline;margin-top:0}
+.cards.mini{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.cards.mini .card{min-height:0;padding:12px 14px;align-items:center}
+.cards.mini .card .n{font-size:22px;margin:0}
+.cards.mini .card b{font-size:14px;font-weight:500;color:var(--mute)}
+details.extra>summary{cursor:pointer;color:var(--blue);font-weight:600;min-height:44px;display:inline-flex;align-items:center;list-style:none}
+details.extra>summary::-webkit-details-marker{display:none}
+details.extra[open]>summary{margin-bottom:12px}
+.tabbar{display:none}
+.drawerpick{display:none}
+.item span:not(.ct){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:1100px){.grid2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){
  .shell{grid-template-columns:minmax(0,1fr)}
@@ -128,11 +148,23 @@ dialog::backdrop{background:#0b111b88}
  body.nav aside{transform:none}
  body.nav .scrim{display:block;position:fixed;inset:0;background:#0b111b66;z-index:30}
  #menu{display:grid}
- nav.top button span{display:none}
- nav.top button{padding:0 12px}
- .brand small,.pick label{display:none}
+ header{gap:6px}
+ nav.top,.pick{display:none}
+ .brand{margin-right:auto}
+ .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--card);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+ .tabbar button{display:grid;justify-items:center;gap:2px;min-height:54px;font-size:12px;font-weight:500;color:var(--mute);border-radius:12px}
+ .tabbar button[aria-current=true]{color:var(--blue)}
+ .shell{padding-bottom:90px}
+ .drawerpick{display:block;padding:4px 4px 12px}
+ .drawerpick select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px;font-size:16px}
+ main{padding:20px 18px;border-radius:16px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .card{padding:12px;gap:8px;flex-direction:column}
+ .card .n{font-size:24px}
+ .card span{font-size:13px}
+ .sec{margin-top:26px}
 }
-@media(max-width:620px){.brand div{display:none}.pick select{max-width:130px}.rel{grid-template-columns:minmax(0,1fr)}.rel>span{padding-top:0}.bar{grid-template-columns:minmax(0,1fr) auto}.bar .track{grid-column:1/-1;grid-row:2}}
+@media(max-width:620px){.brand small{display:none}.li>svg.i:first-child{display:none}.rel{grid-template-columns:minmax(0,1fr)}.rel>span{padding-top:0}.bar{grid-template-columns:minmax(0,1fr) auto}.bar .track{grid-column:1/-1;grid-row:2}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -149,6 +181,7 @@ dialog::backdrop{background:#0b111b88}
  <label class="hbtn" title="Open an exported model file" aria-label="Open an exported model file"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h6l2 2h8v10H4z"/><path d="M12 12v5M9.5 14.5 12 12l2.5 2.5"/></svg><input type="file" id="file" accept=".js,.json" hidden></label>
 </header>
 <div class="scrim" id="scrim"></div>
+<nav class="tabbar" id="tabbar" aria-label="Sections"></nav>
 <div class="shell">
  <aside id="side" aria-label="Model navigation"></aside>
  <main id="main" tabindex="-1"><p>Loading…</p></main>
@@ -180,7 +213,7 @@ gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.6 4.6l2.1 2.
 lock:'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
 alert:'<path d="M12 4 2.5 20h19z"/><path d="M12 10v4.5M12 17.5h.01"/>',
 eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
-chev:'<path d="m9 6 6 6-6 6"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'
+search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',chev:'<path d="m9 6 6 6-6 6"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'
 };
 const ic=(n,c='i')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||P.box}</svg>`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -265,17 +298,18 @@ const hazards=()=>ofKind('Hazard');
 function topnav(r){
  const items=[['overview','Overview','home'],['explore','Explore','layers'],['views','Viewpoints','grid'],['ask','Ask','chat']];
  const cur=r==='overview'?'overview':r==='ask'?'ask':/^(views|view-|risks|checks|layer-)/.test(r)?'views':'explore';
- document.getElementById('topnav').innerHTML=items.map(([h,t,i])=>`<button data-go="${h}" aria-current="${cur===h}">${ic(i)}<span>${t}</span></button>`).join('');
+ const nb=items.map(([h,t,i])=>`<button data-go="${h}" aria-current="${cur===h}">${ic(i)}<span>${t}</span></button>`).join('');
+ document.getElementById('topnav').innerHTML=nb;document.getElementById('tabbar').innerHTML=nb;
  const sel=document.getElementById('model');
- sel.innerHTML=Object.values(MODELS).map(m=>`<option value="${esc(m.slug)}"${D&&m.slug===D.slug?' selected':''}>${esc(m.name)}</option>`).join('');
-}
+ sel.innerHTML=modelOptions();}
+const modelOptions=()=>Object.values(MODELS).map(m=>`<option value="${esc(m.slug)}"${D&&m.slug===D.slug?' selected':''}>${esc(m.name)}</option>`).join('');
 function side(r){
  if(!D){document.getElementById('side').innerHTML='<p class="note">No model loaded.</p>';return}
  const cur=r.startsWith('e-')?E[+r.slice(2)]:null;
  const twb=e=>kids.has(e.id)?`<button class="tw" data-tog="${e.ix}" aria-expanded="${!!open[e.id]}" aria-label="Expand ${esc(e.name)}">${ic('chev')}</button>`:'<span class="tw ph"></span>';
  const node=(e,d)=>`<li><div class="row">${twb(e)}<button class="item" data-go="${href(e)}" aria-current="${cur===e}">${ic(icon(e))}<span>${esc(e.name)}</span></button></div>${open[e.id]&&d<6?`<ul class="tree">${(kids.get(e.id)||[]).map(c=>node(c,d+1)).join('')}</ul>`:''}</li>`;
  const lk=(h,t,i,n)=>`<li><div class="row"><span class="tw ph"></span><button class="item" data-go="${h}" aria-current="${r===h}">${ic(i)}<span>${esc(t)}</span>${n!=null?`<span class="ct">${n}</span>`:''}</button></div></li>`;
- document.getElementById('side').innerHTML=`<div class="sys">${ic('layers')}${esc(D.name)}</div><ul class="tree">
+ document.getElementById('side').innerHTML=`${Object.keys(MODELS).length>1?`<div class="drawerpick"><label class="note" for="model2">Model</label><select id="model2">${modelOptions()}</select></div>`:''}<div class="sys">${ic('layers')}${esc(D.name)}</div><ul class="tree">
   ${lk('overview','Overview','home')}
   ${hazards().length?lk('risks','Risk chains','shield',hazards().length):''}
   ${reqs().length?lk('checks','Verification coverage','check'):''}
@@ -290,12 +324,12 @@ function empty(){return `<div class="empty"><div class="eyebrow">MEMO Viewer</di
  <label class="cta">Open an exported model<input type="file" id="file2" accept=".js,.json" hidden></label></div>`}
 
 function overview(){
- const t=top(),lay=presentLayers(),hz=hazards(),rq=reqs(),ok=rq.filter(checkedReq).length;
+ const t=top(),all=presentLayers(),MAIN=['operational','functional','logical','implementation','requirements','safety_risk','verification_validation'],lay=all.filter(([k])=>MAIN.includes(k)),rest=all.filter(([k])=>!MAIN.includes(k)),hz=hazards(),rq=reqs(),ok=rq.filter(checkedReq).length;
  const parts=roots().filter(e=>kids.has(e.id));
  return `<div class="eyebrow">Model overview</div><h1>${esc(D.name)}</h1><p class="lede">${esc(t?.text||`A MEMO model with ${plural(E.length,'element')}.`)}</p>
  <div class="sec"><h2>At a glance</h2><div class="cards">
-  ${lay.map(([k,n])=>`<button class="card" data-go="layer-${esc(k)}">${ic(layerInfo(k).i)}<div><div class="n">${n}</div><b>${esc(layerInfo(k).t)}</b><span>${esc(layerInfo(k).s)}</span></div></button>`).join('')}
- </div></div>
+  ${(lay.length?lay:all).map(([k,n])=>`<button class="card" data-go="layer-${esc(k)}">${ic(layerInfo(k).i)}<div><div class="n">${n}</div><b>${esc(layerInfo(k).t)}</b><span>${esc(layerInfo(k).s)}</span></div></button>`).join('')}
+ </div>${lay.length&&rest.length?`<details class="extra more"><summary>${plural(rest.length,'more layer')}</summary><div class="cards mini">${rest.map(([k,n])=>`<button class="card" data-go="layer-${esc(k)}">${ic(layerInfo(k).i)}<div><div class="n">${n}</div><b>${esc(layerInfo(k).t)}</b></div></button>`).join('')}</div></details>`:''}</div>
  ${parts.length?`<div class="sec"><h2>What it is made of</h2><div class="cards">${parts.slice(0,9).map(e=>`<button class="card" data-go="${href(e)}">${ic(icon(e))}<div><b>${esc(e.name)}</b><span>${esc(cut(e.text)||human(e.kind))}</span><span style="margin-top:6px">${plural(kids.get(e.id).length,'part')}</span></div></button>`).join('')}</div></div>`:''}
  ${hz.length||rq.length?`<div class="sec"><h2>Safety and evidence</h2><div class="cards">
   ${hz.length?`<button class="card" data-go="risks">${ic('shield')}<div><div class="n">${hz.length}</div><b>${hz.length===1?'Hazard':'Hazards'}</b><span>${ofKind('RiskControlMeasure').length} risk control measures</span></div></button>`:''}
@@ -339,13 +373,16 @@ function element(e){
  <details class="eng"><summary>Engineering details</summary><dl><dt>Element</dt><dd>${esc(e.id)}</dd><dt>Kind</dt><dd>${esc(e.kind)} (${esc(e.construct)}${e.def?' definition':''})</dd><dt>Source file</dt><dd>${esc(e.file)}</dd>${attrs.map(([k,v])=>`<dt>${esc(human(k))}</dt><dd>${esc(v)}</dd>`).join('')}</dl></details>`;
 }
 
+const row=(e,hide)=>`<button class="li" data-go="${href(e)}" data-q="${esc((e.name+' '+e.ref+' '+(e.text||'')).toLowerCase())}"${hide?' hidden data-extra':''}>${ic(icon(e))}<div class="t"><b>${esc(e.name)}${e.ref?`<span class="ref">${esc(e.ref)}</span>`:''}</b>${e.text?`<span>${esc(cut(e.text,150))}</span>`:''}</div>${ic('chev')}</button>`;
 function layer(k){
  const els=E.filter(e=>e.layer===k),L=layerInfo(k),by={};
  for(const e of els)(by[e.kind]=by[e.kind]||[]).push(e);
  const groups=Object.entries(by).sort((a,b)=>b[1].length-a[1].length);
  return `<div class="eyebrow">Layer</div><h1>${esc(L.t)}</h1><p class="lede">${esc(L.s)}. ${plural(els.length,'element')} of ${plural(groups.length,'kind')}.</p>
- <div class="chips sec" style="margin-top:20px">${groups.map(([kd,a])=>`<a class="chip" href="#layer-${esc(k)}" data-jump="k-${esc(kd)}">${esc(human(kd))} <span class="note">${a.length}</span></a>`).join('')}</div>
- ${groups.map(([kd,a])=>`<div class="sec" id="k-${esc(kd)}"><h2>${esc(human(kd))}</h2><div class="list">${a.map(e=>`<button class="li" data-go="${href(e)}">${ic(icon(e))}<div class="t"><b>${esc(e.name)}${e.ref?` <span class="note">${esc(e.ref)}</span>`:''}</b>${e.text?`<span>${esc(cut(e.text,160))}</span>`:''}</div>${ic('chev')}</button>`).join('')}</div></div>`).join('')}`;
+ ${els.length>12?`<label class="filter">${ic('search')}<input id="lfilter" placeholder="Filter ${esc(L.t.toLowerCase())}" autocomplete="off" aria-label="Filter this layer"></label>`:''}
+ ${groups.length>1?`<div class="chips" style="margin-top:14px">${groups.map(([kd,a])=>`<a class="chip" href="#layer-${esc(k)}" data-jump="k-${esc(kd)}">${esc(human(kd))} <span class="note">${a.length}</span></a>`).join('')}</div>`:''}
+ <div id="lgroups">${groups.map(([kd,a])=>`<div class="sec lg" id="k-${esc(kd)}"><h2>${esc(human(kd))} <span class="note">${a.length}</span></h2><div class="list">${a.map((e,i)=>row(e,i>=10)).join('')}</div>${a.length>10?`<button class="ghost more" data-showall>Show all ${a.length}</button>`:''}</div>`).join('')}</div>
+ <p class="note" id="lnone" hidden style="margin-top:20px">Nothing in this layer matches.</p>`;
 }
 
 function viewsPage(){
@@ -385,7 +422,7 @@ function checks(){
  const cases=E.filter(e=>/VerificationCase|ValidationCase|TestCase/.test(e.kind));
  return `<div class="eyebrow">Viewpoint · Verification</div><h1>${ok.length} of ${rq.length} requirements have a check</h1><p class="lede">A requirement counts as checked when a verification case traces to it. ${plural(cases.length,'verification or validation case')} in the model.</p>
  <div class="sec">${Object.entries(by).map(([k,a])=>{const n=a.filter(checkedReq).length;return `<div class="bar"><b>${esc(human(k))}</b><div class="track"><i style="width:${n/a.length*100}%;background:var(--grn)"></i></div><span>${n}/${a.length}</span></div>`}).join('')}</div>
- ${rq.length-ok.length?`<div class="sec"><h2>Not yet checked</h2><div class="list">${rq.filter(r=>!checkedReq(r)).slice(0,60).map(e=>`<button class="li" data-go="${href(e)}">${ic('clip')}<div class="t"><b>${esc(e.name)} <span class="note">${esc(e.ref)}</span></b>${e.text?`<span>${esc(cut(e.text,140))}</span>`:''}</div>${ic('chev')}</button>`).join('')}</div></div>`:''}`;
+ ${rq.length-ok.length?`<div class="sec"><h2>Not yet checked</h2><div class="list">${rq.filter(r=>!checkedReq(r)).map((e,i)=>row(e,i>=10)).join('')}</div>${rq.length-ok.length>10?`<button class="ghost more" data-showall>Show all ${rq.length-ok.length}</button>`:''}</div>`:''}`;
 }
 
 /* ---------- ask: keyword matching over the model, no AI ---------- */
@@ -435,19 +472,23 @@ function render(){
  document.getElementById('main').innerHTML=html;
  document.body.classList.remove('nav');window.scrollTo(0,0);
  const af=document.getElementById('askf');if(af)af.addEventListener('submit',ev=>{ev.preventDefault();const q=document.getElementById('askq').value.trim();if(q)doAsk(q)});
+ const lf=document.getElementById('lfilter');if(lf)lf.addEventListener('input',()=>{const q=lf.value.toLowerCase().trim();let any=0;
+  document.querySelectorAll('#lgroups .lg').forEach(g=>{let n=0;g.querySelectorAll('.li').forEach(li=>{const m=q?li.dataset.q.includes(q):!li.hasAttribute('data-extra');li.hidden=!m;n+=m});g.hidden=!n;any+=n;const b=g.querySelector('[data-showall]');if(b)b.hidden=!!q});
+  document.getElementById('lnone').hidden=!!any});
  const f2=document.getElementById('file2');if(f2)f2.addEventListener('change',openFile);
 }
 function doAsk(q){thread.push([q,answer(q)]);render();document.getElementById('thread')?.lastElementChild?.scrollIntoView({block:'nearest'});document.getElementById('askq')?.focus()}
 const go=h=>{if(location.hash==='#'+h)render();else location.hash=h};
 
 document.addEventListener('click',ev=>{
+ const sa=ev.target.closest('[data-showall]');if(sa){sa.parentElement.querySelectorAll('[data-extra]').forEach(x=>{x.hidden=false;x.removeAttribute('data-extra')});sa.remove();return}
  const j=ev.target.closest('[data-jump]');if(j){ev.preventDefault();document.getElementById(j.dataset.jump)?.scrollIntoView({block:'start'});return}
  const t=ev.target.closest('[data-go],[data-tog],[data-ask]');if(!t)return;
  if(t.dataset.tog){const e=E[+t.dataset.tog];open[e.id]=!open[e.id];side(route());return}
  if(t.dataset.ask){doAsk(t.dataset.ask);return}
  if(dlg.open)dlg.close();go(t.dataset.go);
 });
-document.getElementById('model').addEventListener('change',ev=>{load(ev.target.value);go('overview')});
+document.addEventListener('change',ev=>{if(ev.target.id==='model'||ev.target.id==='model2'){load(ev.target.value);go('overview')}});
 document.getElementById('menu').onclick=()=>document.body.classList.add('nav');
 document.getElementById('scrim').onclick=()=>document.body.classList.remove('nav');
 

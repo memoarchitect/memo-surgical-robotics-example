@@ -88,8 +88,10 @@ any MEMO model. It knows nothing about robots: it reads models exported by
   sequence lifelines and saved connector routes; a connector the layout does
   not route is drawn box to box. When it saves none, the export arranges the
   boxes in layers along the connectors and the caption says the arrangement
-  is the viewer's, not the model's. Boxes open the element they show; "Full
-  size" switches from fit-to-page to 1:1. In the model-defined book a figure
+  is the viewer's, not the model's. Boxes open the element they show.
+  **Maximize** (or a click on the drawing) opens it over the whole window,
+  like the model's canvas: drag to pan, scroll or +/− to zoom, Fit and 1:1,
+  Esc to close. In the model-defined book a figure
   sits on its view's own page; in the built-in book it goes to the chapter its
   viewpoint names, on the page that describes most of what it shows. A
   context view without a saved layout keeps the viewer's boundary diagram.

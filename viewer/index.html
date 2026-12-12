@@ -159,7 +159,17 @@ dialog::backdrop{background:#0b111b88}
 .dg .dgbar b{color:var(--ink);font-weight:600}.dg .dgbar button{margin-left:auto;padding:4px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px}
 .dg .dgscroll{overflow:auto;max-height:78vh;background:var(--bg)}
 .dg svg{display:block;width:100%;height:auto;font-family:Inter,system-ui,sans-serif}
-.dg.full svg{width:auto;max-width:none}
+.dg .dgscroll{cursor:zoom-in}.dg .dgscroll a{cursor:pointer}
+body.maxed{overflow:hidden}
+.dgmax{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:var(--bg)}
+.dgmbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px max(12px,2vw);background:var(--card);border-bottom:1px solid var(--line);font-size:14px}
+.dgmbar b{font-size:15px}.dgmtools{margin-left:auto;display:flex;align-items:center;gap:6px}
+.dgmtools button{min-width:34px;padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:14px}
+.dgmtools button:hover{border-color:var(--blue)}.dgmtools output{min-width:48px;text-align:center;font-variant-numeric:tabular-nums;color:var(--mute)}
+.dgmstage{position:relative;flex:1;overflow:hidden;cursor:grab;touch-action:none;background-color:var(--bg);background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px}
+.dgmstage.drag{cursor:grabbing}.dgmpan{position:absolute;left:0;top:0;transform-origin:0 0}
+.dgmpan svg{display:block;font-family:Inter,system-ui,sans-serif}.dgmpan a:hover rect.box{stroke:var(--blue);stroke-width:2.2}
+.dgmhint{position:absolute;right:14px;bottom:10px;padding:4px 10px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-size:12.5px;pointer-events:none}
 .dg figcaption{padding:10px 14px;font-size:14.5px;border-top:1px solid var(--line)}
 .dg figcaption .note{display:block;margin-top:4px;font-size:13px}
 .dg a:hover rect.box{stroke:var(--blue);stroke-width:2.2}
@@ -882,7 +892,7 @@ function diagramSvg(g){
  return `<svg viewBox="0 0 ${g.width} ${g.height}" width="${g.width}" height="${g.height}" style="max-width:${g.width}px" role="img"><defs><marker id="dgah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--mute)"/></marker></defs>${g.nodes.filter(n=>n.frame).map(box).join('')}${g.edges.map(edge).join('')}${g.nodes.filter(n=>!n.frame).map(box).join('')}${g.ports.map(port).join('')}${g.edges.map(elabel).join('')}${(g.notes||[]).map(note).join('')}</svg>`;
 }
 function viewFigure(v,no){const g=v.diagram;if(!g)return '';
- return `<figure class="dg" aria-label="${esc(human(v.name))}"><div class="dgbar"><b>${esc(human(v.name))}</b><span>${esc(human(v.kind))} view</span><button data-dgzoom>Full size</button></div><div class="dgscroll">${diagramSvg(g)}</div>
+ return `<figure class="dg" aria-label="${esc(human(v.name))}"><div class="dgbar"><b>${esc(human(v.name))}</b><span>${esc(human(v.kind))} view</span><button data-dgmax aria-label="Maximize ${esc(human(v.name))}" title="Maximize (pan and zoom)">⤢ Maximize</button></div><div class="dgscroll">${diagramSvg(g)}</div>
  <figcaption>${no?`<b>Figure ${esc(no)}.</b> `:''}${esc(v.description?dot(v.description):human(v.name))}<span class="note">${g.authored?'Drawn from the layout saved in the view.':'Arranged by the viewer: the model saves no layout for this view.'} Select a box to read about it.</span></figcaption></figure>
  ${v.doc?`<p class="dgdoc">${esc(dot(v.doc))}</p>`:''}`}
 
@@ -1151,7 +1161,44 @@ document.addEventListener('click',ev=>{
  if(t.dataset.ask){doAsk(t.dataset.ask);return}
  if(dlg.open)dlg.close();go(t.dataset.go);
 });
-document.addEventListener('click',ev=>{const b=ev.target.closest('[data-dgzoom]');if(!b)return;const f=b.closest('.dg');f.classList.toggle('full');b.textContent=f.classList.contains('full')?'Fit to page':'Full size'});
+// A maximized diagram: the whole window, dragged to pan and scrolled to zoom, like the model's canvas
+let MAXD=null;
+function closeMax(){if(!MAXD)return;MAXD.ov.remove();document.body.classList.remove('maxed');const back=MAXD.from;MAXD=null;back?.focus()}
+function openMax(fig,from){
+ closeMax();const src=fig.querySelector('.dgscroll svg');if(!src)return;
+ const svg=src.cloneNode(true),W=+svg.getAttribute('width'),H=+svg.getAttribute('height');
+ svg.removeAttribute('style');svg.querySelector('marker')?.setAttribute('id','dgahmax');svg.querySelectorAll('[marker-end]').forEach(x=>x.setAttribute('marker-end','url(#dgahmax)'));
+ const bar=fig.querySelector('.dgbar'),title=bar.querySelector('b').textContent,kind=bar.querySelector('span')?.textContent||'';
+ const ov=document.createElement('div');ov.className='dgmax';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label',title);
+ ov.innerHTML=`<div class="dgmbar"><b>${esc(title)}</b><span class="note">${esc(kind)}</span><div class="dgmtools"><button data-mz="out" aria-label="Zoom out" title="Zoom out (−)">−</button><output aria-live="polite">100%</output><button data-mz="in" aria-label="Zoom in" title="Zoom in (+)">+</button><button data-mz="fit" title="Fit to window (0)">Fit</button><button data-mz="one" title="Actual size (1)">1:1</button><button data-mz="close" aria-label="Close" title="Close (Esc)">✕ Close</button></div></div><div class="dgmstage"><div class="dgmpan"></div><p class="dgmhint">Drag to pan · scroll to zoom · Esc to close</p></div>`;
+ const stage=ov.querySelector('.dgmstage'),pan=ov.querySelector('.dgmpan'),out=ov.querySelector('output');pan.appendChild(svg);
+ document.body.appendChild(ov);document.body.classList.add('maxed');
+ const st={s:1,x:0,y:0};
+ const apply=()=>{pan.style.transform=`translate(${st.x}px,${st.y}px) scale(${st.s})`;out.textContent=Math.round(st.s*100)+'%'};
+ const center=s=>{const r=stage.getBoundingClientRect();st.s=s;st.x=(r.width-W*s)/2;st.y=Math.max(16,(r.height-H*s)/2);apply()};
+ const fit=()=>{const r=stage.getBoundingClientRect();center(Math.min(2,Math.max(0.05,Math.min((r.width-48)/W,(r.height-48)/H))))};
+ const zoomAt=(f,cx,cy)=>{const ns=Math.min(4,Math.max(0.05,st.s*f));st.x=cx-(cx-st.x)*ns/st.s;st.y=cy-(cy-st.y)*ns/st.s;st.s=ns;apply()};
+ const mid=()=>{const r=stage.getBoundingClientRect();return [r.width/2,r.height/2]};
+ MAXD={ov,from,fit,center,zoomAt,mid};fit();
+ stage.addEventListener('wheel',ev=>{ev.preventDefault();const r=stage.getBoundingClientRect();zoomAt(Math.exp(-ev.deltaY*0.0015),ev.clientX-r.left,ev.clientY-r.top)},{passive:false});
+ let drag=null,moved=0;
+ stage.addEventListener('pointerdown',ev=>{if(ev.button!==0)return;drag={x:ev.clientX,y:ev.clientY,ox:st.x,oy:st.y,id:ev.pointerId};moved=0});
+ stage.addEventListener('pointermove',ev=>{if(!drag||ev.pointerId!==drag.id)return;const dx=ev.clientX-drag.x,dy=ev.clientY-drag.y;moved=Math.max(moved,Math.hypot(dx,dy));if(moved>4){if(!stage.classList.contains('drag')){stage.classList.add('drag');stage.setPointerCapture(ev.pointerId)}st.x=drag.ox+dx;st.y=drag.oy+dy;apply()}});
+ const end=()=>{drag=null;stage.classList.remove('drag')};stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+ // a drag is not a click; a click on a box opens its element
+ stage.addEventListener('click',ev=>{if(moved>4){ev.preventDefault();ev.stopPropagation();return}if(ev.target.closest('a'))closeMax()},true);
+ ov.querySelector('[data-mz="close"]').focus();
+}
+document.addEventListener('click',ev=>{
+ const m=ev.target.closest('[data-mz]');if(m&&MAXD){const a=m.dataset.mz,[cx,cy]=MAXD.mid();if(a==='close')closeMax();else if(a==='fit')MAXD.fit();else if(a==='one')MAXD.center(1);else MAXD.zoomAt(a==='in'?1.25:0.8,cx,cy);return}
+ const b=ev.target.closest('[data-dgmax]');if(b){openMax(b.closest('.dg'),b);return}
+ const sc=ev.target.closest('.dg .dgscroll');if(sc&&!ev.target.closest('a'))openMax(sc.closest('.dg'),sc.closest('.dg').querySelector('[data-dgmax]'));
+});
+document.addEventListener('keydown',ev=>{if(!MAXD)return;const [cx,cy]=MAXD.mid();
+ if(ev.key==='Escape'){ev.preventDefault();closeMax()}else if(ev.key==='+'||ev.key==='='){MAXD.zoomAt(1.25,cx,cy)}else if(ev.key==='-'){MAXD.zoomAt(0.8,cx,cy)}else if(ev.key==='0'){MAXD.fit()}else if(ev.key==='1'){MAXD.center(1)}
+ else if(ev.key==='Tab'){const f=[...MAXD.ov.querySelectorAll('button,a')];const i=f.indexOf(document.activeElement);if(ev.shiftKey&&i<=0){ev.preventDefault();f[f.length-1].focus()}else if(!ev.shiftKey&&i===f.length-1){ev.preventDefault();f[0].focus()}}},true);
+window.addEventListener('hashchange',()=>{if(MAXD)closeMax()});
+window.addEventListener('resize',()=>{if(MAXD)MAXD.fit()});
 document.addEventListener('change',ev=>{if(ev.target.id==='jump'&&ev.target.value){go(ev.target.value);return}if(ev.target.id==='model'||ev.target.id==='model2'){load(ev.target.value);go('overview')}});
 document.getElementById('menu').onclick=()=>document.body.classList.add('nav');
 document.getElementById('scrim').onclick=()=>document.body.classList.remove('nav');
@@ -1176,7 +1223,7 @@ document.getElementById('openSearch').onclick=openS;
 document.getElementById('sclose').onclick=()=>dlg.close();
 sq.addEventListener('input',()=>{sel=0;drawS()});
 sq.addEventListener('keydown',ev=>{const b=sres.querySelectorAll('button');if(ev.key==='ArrowDown'){sel=Math.min(sel+1,b.length-1);drawS();ev.preventDefault()}if(ev.key==='ArrowUp'){sel=Math.max(sel-1,0);drawS();ev.preventDefault()}if(ev.key==='Enter'&&b[sel])b[sel].click()});
-document.addEventListener('keydown',ev=>{if(ev.key==='/'&&!/INPUT|SELECT/.test(ev.target.tagName)){ev.preventDefault();openS()}});
+document.addEventListener('keydown',ev=>{if(ev.key==='/'&&!MAXD&&!/INPUT|SELECT/.test(ev.target.tagName)){ev.preventDefault();openS()}});
 
 window.addEventListener('hashchange',render);
 load(store.get('mv-model'));

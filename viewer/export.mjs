@@ -16,7 +16,8 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildProjectSnapshot } from '@memoarchitect/tools';
+import { buildProjectSnapshot, loadViewLayouts, portKeyCodec, savedNodeIdResolver } from '@memoarchitect/tools';
+import { viewDiagram } from './diagram.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -109,6 +110,9 @@ async function exportModel(dir) {
         rels.push({ kind, source: s, target: t, name: r.named ? r.shortName : '' });
     }
 
+    const model = snapshot.model;
+    const layouts = loadViewLayouts(snapshot.projectRoot, diagrams, id => savedNodeIdResolver(model)(id), portKeyCodec(model));
+
     const binding = all.find(e => e.kind === 'ModelMethodBinding');
     const name = binding?.attributes?.modelName?.replace(/^"|"$/g, '') || snapshot.config?.name || basename(root);
     const slug = (snapshot.config?.name || basename(root)).replace(/[^A-Za-z0-9]+/g, '-').toLowerCase();
@@ -132,11 +136,16 @@ async function exportModel(dir) {
                 order: order == null || order === '' ? null : Number(order),
             };
         }),
+        // A canvas view also carries its drawing: the layout saved in the view
+        // when the model has one (read the way meMO Architect reads it), else
+        // a placement made here, which the viewer says is not the model's.
         views: diagrams.map(d => ({
             id: d.elementId ?? d.id, ref: d.id, name: d.name, description: d.description ?? '',
+            doc: plainValue(elements[d.elementId]?.doc ?? ''),
             viewpoint: d.viewpointId ?? '', kind: d.viewKind ?? d.diagramType ?? '',
             presentation: String(d.properties?.presentationKind ?? '').replace(/^.*::/, '').replace(/[()\s]/g, ''),
             elements: [...new Set((d.elementIds ?? []).map(canon))].filter(id => keptIds.has(id)),
+            diagram: viewDiagram(d, layouts[d.id], snapshot.model, id => (keptIds.has(canon(id)) ? canon(id) : null)),
         })),
     };
     data.picture = picture(root, data.elements);

@@ -79,6 +79,19 @@ any MEMO model. It knows nothing about robots: it reads models exported by
   has an "On this page" list and Previous/Next links. A chapter or page
   appears only when the model has content for it, and whatever a chapter
   does not feature is still written out in it, grouped by kind.
+- **Diagrams**: every view that meMO Architect draws on a canvas (general,
+  interconnection, action flow, state transition, sequence; not browser, grid
+  or geometry views) is drawn on its page as a figure, with the view's
+  description as the caption and its `doc` underneath. When the view saves a
+  layout (`@MemoLayout*` in its body), the figure is that layout: the same
+  boxes, nesting, ports and connector routes Architect shows, read with
+  memo-tools' `loadViewLayouts`. When it saves none, the export arranges the
+  boxes in layers along the connectors and the caption says the arrangement
+  is the viewer's, not the model's. Boxes open the element they show; "Full
+  size" switches from fit-to-page to 1:1. In the model-defined book a figure
+  sits on its view's own page; in the built-in book it goes to the chapter its
+  viewpoint names, on the page that describes most of what it shows. A
+  context view without a saved layout keeps the viewer's boundary diagram.
 - **Elements**: each element's page links to the place in the book that describes it.
 - **Ask** and search (press `/`): keyword matching over the model, no AI.
 
@@ -101,6 +114,9 @@ The second command adds the model to the viewer's model list. The page can
 also open an exported file with the folder button, without changing
 `viewer/models/`. The export format is `memo-viewer/1`: elements, their
 relationships, viewpoints and views, with ports folded into their owners.
+A canvas view also carries `diagram` (`viewer/diagram.mjs`): absolute boxes,
+ports and routed connectors, and `authored`, which says whether the layout
+came from the model.
 
 ## Companion viewer
 

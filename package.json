@@ -1,0 +1,11 @@
+{
+  "name": "memo-surgical-robotics-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "companion:data": "node scripts/build-companion-data.mjs"
+  },
+  "devDependencies": {
+    "@memoarchitect/tools": "0.26.2"
+  }
+}

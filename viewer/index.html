@@ -121,6 +121,48 @@ dialog::backdrop{background:#0b111b88}
 #sres button:hover,#sres button.sel{background:var(--soft)}
 #sres small{color:var(--mute);display:block;font-size:13px}
 [hidden]{display:none!important}
+/* docs pages */
+.docwrap{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:40px;align-items:start}
+.doc{max-width:820px;min-width:0;overflow-wrap:anywhere}
+.doc table{table-layout:fixed}
+.doc h1{font-size:clamp(30px,3.4vw,40px);margin:4px 0 10px}
+.doc>p,.doc>ul,.doc>ol,.doc>table,.doc>.adm{margin-top:14px}
+.doc p{font-size:16.5px;line-height:1.72;max-width:72ch}
+.doc .lede{font-size:18px;color:var(--mute);margin-top:6px}
+.doc h2{font-size:23px;margin:40px 0 4px;padding-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;scroll-margin-top:90px}
+.doc ul,.doc ol{padding-left:24px;line-height:1.7;font-size:16.5px}
+.doc li{margin:4px 0}
+.xl{color:var(--blue);text-decoration:none;border-bottom:1px solid light-dark(#1666e033,#4d8ff555)}
+.xl:hover{border-bottom-color:var(--blue)}
+.doc .crumbs{margin-bottom:10px}
+.facts-t,.tbl{border-collapse:collapse;width:100%;max-width:760px;font-size:15px;margin-top:14px}
+.facts-t th,.facts-t td,.tbl th,.tbl td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--line)}
+.facts-t th{width:34%;color:var(--mute);font-weight:500}
+.tbl thead th{font-size:13px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--line)}
+.tbl tbody tr:hover{background:var(--soft)}
+.also{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px!important;color:var(--mute)}
+.also i{font-style:normal;font-weight:600;margin-right:4px}
+.adm{border-left:4px solid var(--blue);background:var(--blueSoft);border-radius:8px;padding:10px 14px;max-width:760px}
+.adm p{margin:0;font-size:15px}.adm .admt{font-weight:700;margin-bottom:2px}
+.adm.warn{border-color:var(--amb);background:var(--ambSoft)}.adm.warn .admt{color:var(--amb)}
+.adm.danger{border-color:var(--red);background:var(--redSoft)}.adm.danger .admt{color:var(--red)}
+.adm.note .admt{color:var(--blue)}
+.steps{counter-reset:st;list-style:none;padding-left:0!important}
+.steps li{counter-increment:st;position:relative;padding:8px 0 8px 44px;border-bottom:1px dashed var(--line);scroll-margin-top:90px}
+.steps li::before{content:counter(st);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.pagelist{display:grid;gap:8px;margin-top:12px}
+.pagelist a{display:flex;gap:14px;align-items:baseline;padding:12px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink)}
+.pagelist a:hover{border-color:var(--blue)}
+.pagelist a div{flex:1}.pagelist b{display:block}.pagelist a div span{color:var(--mute);font-size:14.5px}
+.otp{position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto;font-size:14px;border-left:1px solid var(--line);padding-left:14px}
+.otp:empty{border:0}
+.otpt{font-weight:700;margin:0 0 8px;font-size:13px;color:var(--mute)}
+.otp ul{list-style:none;margin:0;padding:0}
+.otp a{display:block;padding:4px 0;color:var(--mute);text-decoration:none;line-height:1.35}
+.otp a:hover,.otp a.on{color:var(--blue)}.otp a.on{font-weight:600}
+aside .secs .item[aria-current=true]{background:none;color:var(--blue);font-weight:600;box-shadow:inset 2px 0 0 var(--blue);border-radius:0 8px 8px 0}
+@media(max-width:1250px){.docwrap{grid-template-columns:minmax(0,1fr)}.otp{display:none}}
+
 /* the book */
 .book{max-width:920px;margin:0 auto}
 .chhead{display:flex;gap:22px;align-items:flex-start;margin:6px 0 4px}
@@ -350,7 +392,7 @@ const layerInfo=l=>LAYER[l]||{t:human(l),s:'',i:'box'};
 // [outgoing phrase, incoming phrase]
 const REL={
  mitigates:['Reduces','Reduced by'],verifiedBy:['Checked by','Checks'],validates:['Validates','Validated by'],
- satisfiedBy:['Met by','Meets'],derivesFrom:['Comes from','Leads to'],realizedBy:['Built as','Builds'],realizes:['Builds','Built as'],
+ satisfiedBy:['Met by','Meets'],derivesFrom:['Leads to','Comes from'],realizedBy:['Built as','Builds'],realizes:['Builds','Built as'],
  allocatedTo:['Assigned to','Responsible for'],tracesRisk:['Leads to','Comes from'],causes:['Can cause','Caused by'],
  performs:['Performs','Performed by'],producesEvidence:['Produces evidence','Evidence from'],conformsTo:['Conforms to','Followed by'],
  independentOf:['Independent of','Independent of'],succession:['Followed by','Follows'],flow:['Sends to','Receives from'],
@@ -434,7 +476,7 @@ const vpGo=id=>({architecture:'level-1',safety:hazards().length?'risks':'layer-s
 
 function side(r){
  if(!D){document.getElementById('side').innerHTML='<p class="note">No model loaded.</p>';return}
- const cur=r.startsWith('e-')?E[+r.slice(2)]:null,m=r.match(/^ch-([a-z]+)(?:-(\d+))?$/);
+ const cur=r.startsWith('e-')?E[+r.slice(2)]:null,m=r.match(/^ch-([a-z]+)(?:-(\d+))?(?:-x\d+)?$/);
  const twb=(id,has,label)=>has?`<button class="tw" data-tog="${esc(id)}" aria-expanded="${!!open[id]}" aria-label="Expand ${esc(label)}">${ic('chev')}</button>`:'<span class="tw ph"></span>';
  const node=(e,d)=>`<li><div class="row">${twb(e.id,kids.has(e.id),e.name)}<button class="item" data-go="${href(e)}" aria-current="${cur===e}">${ic(icon(e))}<span>${esc(e.name)}</span></button></div>${open[e.id]&&d<6?`<ul class="tree">${(kids.get(e.id)||[]).map(c=>node(c,d+1)).join('')}</ul>`:''}</li>`;
  const lk=(h,t,lead,on)=>`<li><div class="row"><span class="tw ph"></span><button class="item" data-go="${h}" aria-current="${on}">${lead}<span>${esc(t)}</span></button></div></li>`;
@@ -569,7 +611,7 @@ function element(e){
   ${groups.size?`<section class="panel"><h3>${ic('net')}How it relates</h3>${[...groups].map(([ph,set])=>`<div class="rel"><span>${esc(ph)}</span><div class="chips">${[...set].map(chip).join('')}</div></div>`).join('')}</section>`:''}
   ${!ch.length&&!groups.size?`<p class="note" style="margin-top:6px">Nothing is inside this element and nothing in the model relates to it yet.</p>`:''}
  </div><div class="col">
-  ${WHERE.has(e.id)?(([c,i])=>`<section class="panel"><h3>${ic('book')}Read about it in</h3><button class="chip" data-go="${chGo(c,i)}">${ic(c.icon)}${c.n}.${i+1} ${esc(c.sections[i].title)}</button><p class="note" style="margin-top:8px">Chapter ${c.n}: ${esc(c.title)}</p></section>`)(WHERE.get(e.id)):''}
+  ${WHERE.has(e.id)?(([c,i])=>`<section class="panel"><h3>${ic('book')}Read about it in</h3><button class="chip" data-go="${chGo(c,i)}-x${e.ix}">${ic(c.icon)}${c.n}.${i+1} ${esc(c.sections[i].title)}</button><p class="note" style="margin-top:8px">Chapter ${c.n}: ${esc(c.title)}</p></section>`)(WHERE.get(e.id)):''}
   ${parent?`<section class="panel"><h3>${ic('layers')}Part of</h3><div class="chips">${chip(parent)}</div>${(kids.get(parent.id)||[]).length>1?`<p class="note" style="margin-top:10px">Alongside: ${(kids.get(parent.id)).filter(x=>x!==e).slice(0,8).map(x=>esc(x.name)).join(', ')}</p>`:''}</section>`:''}
   <section class="panel"><h3>${ic(layerInfo(e.layer).i)}${esc(layerInfo(e.layer).t)}</h3><p class="note">${esc(layerInfo(e.layer).s)}. ${plural(E.filter(x=>x.layer===e.layer).length,'element')} in this layer.</p><div style="margin-top:10px"><button class="ghost" data-go="layer-${esc(e.layer)}">See the layer ${ic('arrow')}</button></div></section>
   ${D.views.filter(v=>v.elements.includes(e.id)).length?`<section class="panel"><h3>${ic('grid')}Shown in</h3><div class="chips">${D.views.map((v,i)=>v.elements.includes(e.id)?`<button class="chip" data-go="view-${i}">${ic('grid')}${esc(human(v.name))}</button>`:'').join('')}</div></section>`:''}
@@ -703,8 +745,8 @@ const CHAPTERS=[
    const it=interfaces().filter(r=>byId.get(r.source).layer==='logical');const ind=D.relationships.filter(r=>r.kind==='independentOf'&&byId.has(r.source)&&byId.has(r.target));
    const others=take(pool.filter(e=>!e.owner&&isSys(e)&&e!==t));others.forEach(o=>take(kids.get(o.id)||[]));
    return {lead:t?`${t.name} is made of ${plural(l1.length,'subsystem')}: ${names(l1)}.${it.length?` ${plural(it.length,'interface')} connect them.`:''}`:'',sections:[...secs,
-    it.length&&S('Interfaces',[],`${plural(it.length,'interface')}, read from sender to receiver.`,()=>`<div class="list">${it.map(r=>`<div class="li ifc"><div class="t"><b>${esc(human(r.name||'')||human(r.kind))}</b><div class="chips">${chip(byId.get(r.source))}${ic('arrow')}${chip(byId.get(r.target))}</div></div></div>`).join('')}</div>`),
-    ind.length&&S('Independence',[],'Parts declared independent of each other, so one failure cannot take out both.',()=>ind.map(r=>`<div class="entry"><div class="chips">${chip(byId.get(r.source))}<span class="note">is independent of</span>${chip(byId.get(r.target))}</div>${r.name?`<p class="note">${esc(human(r.name))}</p>`:''}</div>`).join('')),
+    it.length&&S('Interfaces',[],`${plural(it.length,'interface')}, read from sender to receiver.`,()=>`<table class="tbl"><thead><tr><th>Interface</th><th>From</th><th>To</th></tr></thead><tbody>${it.map(r=>`<tr><td>${esc(human(r.name||'')||human(r.kind))}</td><td>${link(byId.get(r.source))}</td><td>${link(byId.get(r.target))}</td></tr>`).join('')}</tbody></table>`),
+    ind.length&&S('Independence',[],'Parts declared independent of each other, so one failure cannot take out both.',()=>`<ul>${ind.map(r=>`<li>${link(byId.get(r.source))} is independent of ${link(byId.get(r.target))}.</li>`).join('')}</ul>`),
     ...others.map(o=>S(o.name,[o],o.text||'',()=>entry(o)))]}}},
  {id:'built',title:'What is built',q:'The hardware and software that realize the design',icon:'cpu',layers:['implementation','realization'],
   build(pool,take){const rootsI=take(pool.filter(e=>!e.owner&&kids.has(e.id)&&e.layer==='implementation'));
@@ -741,7 +783,7 @@ const CHAPTERS=[
     rq.length&&S('Coverage',[],'A requirement counts as checked when a verification case traces to it.',()=>Object.entries(by).map(([k,a])=>{const n=a.filter(checkedReq).length;return `<div class="bar"><b>${esc(kindTitle(k))}</b><div class="track"><i style="width:${n/a.length*100}%;background:var(--grn)"></i></div><span>${n}/${a.length}</span></div>`}).join('')),
     vc.length&&S('Verification cases',vc,'',()=>entries(vc,{facts:/methodKind|acceptanceCriteria|result/})),
     va.length&&S('Validation cases',va,'',()=>entries(va,{facts:/methodKind|acceptanceCriteria|result/})),
-    miss.length&&S('Not yet checked',[],`${plural(miss.length,'requirement')} with no check traced.`,()=>`<div class="list">${miss.map((e,i)=>row(e,i>=10)).join('')}</div>${miss.length>10?`<button class="ghost more" data-showall>Show all ${miss.length}</button>`:''}`)]}}},
+    miss.length&&S('Not yet checked',[],`${plural(miss.length,'requirement')} with no check traced.`,()=>`<table class="tbl"><thead><tr><th>ID</th><th>Requirement</th></tr></thead><tbody>${miss.map(e=>`<tr><td><span class="ref">${esc(e.ref)}</span></td><td>${link(e)}${e.text&&e.text!==e.name?`<br><span class="note">${esc(cut(e.text,160))}</span>`:''}</td></tr>`).join('')}</tbody></table>`)]}}},
  {id:'regulatory',title:'Regulatory & records',q:'How it is classified, the standards cited, and its records',icon:'file',layers:['artifacts'],
   build(pool,take){const cls=firstAttr(/regulatoryClassification/i),std=uniq(E.flatMap(e=>Object.entries(e.attrs||{}).filter(([k])=>/standardReference|regulationReference/i.test(k)).map(([,v])=>v)));
    return {lead:cls?`Classification: ${cls}`:'',sections:[
@@ -768,17 +810,6 @@ function buildBook(){
 const chOf=id=>BOOK.find(c=>c.id===id);
 const chGo=(c,i)=>`ch-${c.id}${i!=null?'-'+(i+1):''}`;
 
-function chapterPage(c,focus){
- if(!c)return contentsPage();
- const prev=BOOK[c.n-2],next=BOOK[c.n];
- return `<div class="book"><div class="pagebar"><div class="crumbs"><button data-go="overview" aria-label="Overview">${ic('home')}</button>›<button data-go="contents">Contents</button>›<span>Chapter ${c.n}</span></div></div>
- <div class="chhead"><div class="chnum">${c.n}</div><div><div class="eyebrow">Chapter ${c.n}</div><h1>${esc(c.title)}</h1><p class="lede">${esc(c.q)}.</p></div></div>
- <p class="bodytext intro">${esc(c.lead)}</p>
- <nav class="inch" aria-label="In this chapter"><b>In this chapter</b><ol>${c.sections.map((s,i)=>`<li><a href="#${chGo(c,i)}">${c.n}.${i+1} ${esc(s.title)}</a>${s.els.length?`<span class="note">${s.els.length}</span>`:''}</li>`).join('')}</ol></nav>
- ${c.sections.map((s,i)=>`<section class="bsec" id="s-${c.n}-${i+1}"><h2><span class="secno">${c.n}.${i+1}</span>${esc(s.title)}</h2>${s.lead?`<p class="bodytext">${esc(s.lead)}</p>`:''}<div class="bbody">${s.draw()}</div></section>`).join('')}
- <nav class="pn">${prev?`<button data-go="${chGo(prev)}"><span class="note">← Chapter ${prev.n}</span><b>${esc(prev.title)}</b></button>`:`<button data-go="overview"><span class="note">← Overview</span><b>${esc(D.name)}</b></button>`}${next?`<button class="nx" data-go="${chGo(next)}"><span class="note">Chapter ${next.n} →</span><b>${esc(next.title)}</b></button>`:`<button class="nx" data-go="contents"><span class="note">The end →</span><b>Contents</b></button>`}</nav></div>`;
-}
-
 function contentsPage(){
  return `<div class="book"><div class="eyebrow">${esc(D.name)}</div><h1>Contents</h1><p class="lede">Each chapter looks at the device from one viewpoint. Everything in it comes from the model.</p>
  <ol class="toc"><li><button data-go="overview"><span class="tn">0</span><b>Overview</b><span class="note">${esc(top()?.name||D.name)} at a glance</span></button></li>
@@ -793,6 +824,107 @@ function appendixPage(){
  ${D.views.length?`<section class="bsec"><h2><span class="secno">A.3</span>The model's own views</h2><div class="list">${D.views.map((v,i)=>`<button class="li" data-go="view-${i}">${ic('grid')}<div class="t"><b>${esc(human(v.name))}</b><span>${esc(v.description||'')}</span></div>${ic('chev')}</button>`).join('')}</div></section>`:''}</div>`;
 }
 
+/* ---------- docs: one page per section, written out from the model ---------- */
+// how each relationship reads in a sentence about the element: [when it points out, when it points in]
+const SENT={mitigates:['reduces','is reduced by'],reducedBy:['is reduced by','reduces'],verifiedBy:['is checked by','checks'],validates:['validates','is validated by'],
+ satisfiedBy:['is met by','meets'],derivesFrom:['leads to','comes from'],derivesCyberRequirement:['leads to','comes from'],realizedBy:['is built as','builds'],realizes:['builds','is built as'],
+ allocatedTo:['is assigned to','is responsible for'],tracesRisk:['can lead to','can come from'],causes:['can cause','can be caused by'],performs:['performs','is performed by'],
+ heldBy:['is held by','holds'],participatesIn:['takes part in','involves'],hasSubject:['is about','is the subject of'],realizesUseCase:['carries out','is carried out by'],
+ realizedByScenario:['is carried out by','carries out'],scopedTo:['applies to','is covered by'],independentOf:['is independent of','is independent of'],estimatedFor:['estimates the risk of','has its risk estimated in'],
+ assessedAgainst:['is assessed against','is used to assess'],hasFailureMode:['can fail by','is a way to fail for'],detectedBy:['is detected by','detects'],producesEvidence:['produces evidence for','has evidence from'],
+ requires:['requires','is required by'],dependency:['depends on','is needed by'],subsets:['refines','is refined by'],deployedOn:['runs on','runs'],deploysTo:['deploys to','receives'],hostedBy:['is hosted by','hosts'],
+ buildsInto:['builds into','is built from'],threatenedBy:['is threatened by','threatens'],exploits:['exploits','is exploited by'],testedByUsability:['has its usability tested by','tests the usability of'],
+ commitsUseError:['can make the use error','can be made by'],evaluatedIn:['is evaluated in','evaluates'],inputToGate:['feeds','is fed by'],includesStep:['includes','is a step of'],
+ enablesUseCase:['enables','is enabled by'],requiresCapability:['requires','is required by'],appliesInContext:['applies in','is the context for'],interactsInContext:['interacts in','is the context for'],
+ crossesTrustBoundary:['crosses','is crossed by'],governs:['governs','is governed by'],weighedAgainst:['is weighed against','is weighed against'],producesEvent:['produces','is produced by'],
+ assumes:['assumes','is assumed by'],variant:['is a variant of','has the variant'],containsEvent:['contains','is part of'],impactsSafety:['affects the safety of','has its safety affected by'],conformsTo:['conforms to','is followed by']};
+const link=e=>`<a class="xl" href="#${href(e)}">${esc(e.name)}</a>`;
+const links=a=>listWords(uniq(a).map(link));
+const cap=s=>s.replace(/^./,c=>c.toUpperCase());
+const dot=s=>/[.!?]$/.test(s)?s:s+'.';
+const adm=(kind,title,body)=>`<div class="adm ${kind}"><p class="admt">${esc(title)}</p><p>${body}</p></div>`;
+
+// the sentences that say how an element relates to the rest of the model
+function relProse(e,skip=/^$/){
+ const g=new Map(),other=new Map();
+ const add=(m,k,x)=>{if(!x||x===e)return;(m.get(k)||m.set(k,[]).get(k)).push(x)};
+ for(const r of out.get(e.id)||[]){if(/succession|composes/.test(r.kind)||skip.test(r.kind))continue;const x=byId.get(r.target);if(CONNECT.test(r.kind)||r.kind==='flow')add(g,'connects to',x);else if(SENT[r.kind])add(g,SENT[r.kind][0],x);else add(other,human(r.kind),x)}
+ for(const r of inc.get(e.id)||[]){if(/succession|composes/.test(r.kind)||skip.test(r.kind))continue;const x=byId.get(r.source);if(CONNECT.test(r.kind)||r.kind==='flow')add(g,'connects to',x);else if(SENT[r.kind])add(g,SENT[r.kind][1],x);else add(other,human(r.kind)+' (from)',x)}
+ const s=[...g].map(([v,a])=>`It ${v} ${links(a)}.`);
+ return {text:s.join(' '),other};
+}
+const SKIPATTR=/^(responsibility|shortDescription|systemBoundaryDescription|description|status|lifecycleState|sourceFolder|taskGoal|preCondition|postCondition)$/;
+const NOTATION=/^(notation|obligation|earsPattern|conditionClause|systemResponse|triggerClause|featureClause|stateClause|usageType)$/;
+function factsTable(e,re){const txt=(e.text||'').toLowerCase();const a=Object.entries(e.attrs||{}).filter(([k,v])=>!SKIPATTR.test(k)&&!NOTATION.test(k)&&(!re||re.test(k))&&String(v).length<220&&!(String(v).length>12&&txt.includes(String(v).toLowerCase().replace(/\.$/,''))));
+ return a.length?`<table class="facts-t"><tbody>${a.slice(0,10).map(([k,v])=>`<tr><th>${esc(human(k))}</th><td>${esc(/^[a-z]+[A-Z]|^[a-z]+$/.test(v)&&!/\s/.test(v)?human(v):v)}</td></tr>`).join('')}</tbody></table>`:''}
+
+// one element written out: heading, what it is, what it is made of, how it relates, its facts
+function edoc(e,o={}){
+ const ch=o.noKids?[]:kids.get(e.id)||[];const rp=relProse(e,o.skip);
+ const sev=Object.entries(e.attrs||{}).find(([k])=>/^severity$/i.test(k));
+ const lead=e.text&&e.text!==e.name?dot(e.text):`${e.name} is ${/^[aeiou]/i.test(human(e.kind))?'an':'a'} ${human(e.kind).toLowerCase()}.`;
+ const warn=[];
+ if(e.kind==='RiskControlMeasure'&&!rels(e,'out',/verifiedBy/).length)warn.push(adm('warn','No check traced','No verification case traces to this control yet.'));
+ if(/requirement/i.test(e.kind+e.construct)&&e.layer==='requirements'&&e.kind!=='Need'&&!checkedReq(e))warn.push(adm('note','Not yet checked','No verification case traces to this requirement yet.'));
+ return `${o.noHead?'':`<h2 id="x-${e.ix}">${esc(e.name)}${e.ref?`<span class="ref">${esc(e.ref)}</span>`:''}${sev?`<span class="tag ${SEV(sev[1])}">${esc(human(sev[1]))}</span>`:''}</h2>`}
+ <p>${esc(lead)}${ch.length?` It is made of ${links(ch.slice(0,12))}${ch.length>12?` and ${ch.length-12} more`:''}.`:''} ${rp.text}</p>
+ ${warn.join('')}${o.noFacts?'':factsTable(e,o.facts)}
+ ${rp.other.size?`<p class="also">${[...rp.other].map(([k,a])=>`<span><i>${esc(k)}</i> ${links(a)}</span>`).join('')}</p>`:''}`;
+}
+
+function hazardDoc(h){
+ const chain=e=>{const seen=new Set(),res=[];let front=[e];for(let d=0;d<4;d++){const nx=[];for(const f of front)for(const x of rels(f,'out',/tracesRisk|causes|leadsTo|resultsIn/)){if(!seen.has(x.id)&&x!==e){seen.add(x.id);res.push(x);nx.push(x)}}front=nx}return res};
+ const c=rels(h,'in',/tracesRisk|causes/),l=chain(h),m=rels(h,'in',/mitigates|reduces/),sev=Object.entries(h.attrs).find(([k])=>/severity/i.test(k))?.[1];
+ const ctl=m.map(x=>{const v=rels(x,'out',/verifiedBy/);return `<li>${link(x)}${v.length?`, checked by ${links(v)}`:', <span class="tag md">no check traced yet</span>'}${x.text?`: ${esc(x.text.replace(/\.$/,''))}`:''}.</li>`}).join('');
+ return `<h2 id="x-${h.ix}">${esc(h.name)}${h.ref?`<span class="ref">${esc(h.ref)}</span>`:''}${sev?`<span class="tag ${SEV(sev)}">${esc(human(sev))}</span>`:''}</h2>
+ <p>${h.text?esc(dot(h.text))+' ':''}${sev?`It is rated <b>${esc(human(sev).toLowerCase())}</b>. `:''}${c.length?`It can be caused by ${links(c)}. `:''}${l.length?`It can lead to ${listWords(l.map(link))}.`:''}</p>
+ ${m.length?`<p>${m.length===1?'One risk control reduces it':`${cap(plural(m.length,'risk control'))} reduce it`}:</p><ul>${ctl}</ul>`:adm('danger','No control traced','No risk control reduces this hazard in the model yet.')}`;
+}
+function stepsDoc(s){const st=steps(s);return `<h2 id="x-${s.ix}">${esc(s.name)}${s.attrs.scenarioKind?`<span class="tag ${s.attrs.scenarioKind==='nominal'?'lo':'md'}">${esc(human(s.attrs.scenarioKind))}</span>`:''}</h2>
+ ${s.text?`<p>${esc(dot(s.text))}</p>`:''}${s.attrs.preCondition?`<p><b>Starts when</b> ${esc(s.attrs.preCondition.replace(/^./,c=>c.toLowerCase()))}</p>`:''}
+ ${st.length?`<ol class="steps">${st.map(a=>`<li id="x-${a.ix}"><a class="xl" href="#${href(a)}"><b>${esc(a.name)}</b></a>${a.attrs.taskGoal||a.text?`. ${esc(dot(a.attrs.taskGoal||a.text))}`:''}${(()=>{const p=rels(a,'out',/performs/);return p.length?` <span class="note">Performs ${links(p)}.</span>`:''})()}</li>`).join('')}</ol>`:'<p class="note">No steps are modelled.</p>'}
+ ${s.attrs.postCondition?`<p><b>Ends with</b> ${esc(s.attrs.postCondition.replace(/^./,c=>c.toLowerCase()))}</p>`:''}`}
+
+// what a section's page says, from what the section holds
+function sectionBody(c,s){
+ const e0=s.els[0];
+ if(!s.els.length)return s.draw();
+ if(s.els.every(e=>e.kind==='Hazard'))return s.els.map(hazardDoc).join('');
+ if(e0.kind==='OperationalWorkflow')return `${edoc(e0,{noHead:true,noKids:true,noFacts:true})}${(kids.get(e0.id)||[]).map(stepsDoc).join('')}`;
+ if(s.els.every(e=>e.kind==='FunctionalFlow'))return s.els.map(f=>`${stepsDoc(f)}${(()=>{const p=relProse(f).text;return p?`<p>${p}</p>`:''})()}`).join('');
+ if(e0.kind==='IntendedUse')return s.els.map(x=>`<h2 id="x-${x.ix}">${esc(x.name)}${x.ref?`<span class="ref">${esc(x.ref)}</span>`:''}</h2><p>${esc(dot(x.text||x.attrs.shortDescription||''))}</p>${factsTable(x,/indication|contraindication|patientPopulation|clinicalBenefit|operationalContext|regulatoryClassification|successCriteria/)}`).join('');
+ // a page about one thing and its parts: the thing is the introduction, its parts are the headings
+ if(s.title===e0.name){const items=s.els.slice(1).filter(x=>x.owner===e0.id);return `${edoc(e0,{noHead:true,noKids:!items.length})}${items.map(x=>edoc(x)).join('')}`}
+ return s.els.map(x=>edoc(x)).join('');
+}
+function sectionSummary(s){
+ if(!s.els.length)return '';const ks=uniq(s.els.map(e=>e.kind));
+ if(s.title===s.els[0].name)return '';
+ return ks.length===1?`This page describes ${s.els.length===1?'one':s.els.length} ${(s.els.length===1?human(ks[0]):kindTitle(ks[0])).toLowerCase()}${s.els.length<=6?`: ${names(s.els)}`:''}.`:`This page describes ${s.els.length} items.`;
+}
+
+// every page in reading order, for previous and next
+function pages(){const p=[{go:'overview',t:'Overview'}];for(const c of BOOK){p.push({go:chGo(c),t:c.title,c});c.sections.forEach((s,i)=>p.push({go:chGo(c,i),t:s.title,c}))}p.push({go:'appendix',t:'Appendix'});return p}
+function prevNext(go){const p=pages(),i=p.findIndex(x=>x.go===go),a=p[i-1],b=p[i+1];
+ return `<nav class="pn">${a?`<button data-go="${a.go}"><span class="note">← Previous</span><b>${esc(a.t)}</b></button>`:'<span></span>'}${b?`<button class="nx" data-go="${b.go}"><span class="note">Next →</span><b>${esc(b.t)}</b></button>`:''}</nav>`}
+const docWrap=(go,crumb,html)=>`<div class="docwrap"><article class="doc">${crumb}${html}${prevNext(go)}</article><aside class="otp" aria-label="On this page"></aside></div>`;
+const docCrumb=c=>`<div class="crumbs"><button data-go="overview" aria-label="Overview">${ic('home')}</button>›${c?`<button data-go="${chGo(c)}">${c.n}. ${esc(c.title)}</button>`:''}</div>`;
+
+function chapterIndex(c){
+ return docWrap(chGo(c),docCrumb(null),`<div class="eyebrow">Chapter ${c.n}</div><h1>${esc(c.title)}</h1><p class="lede">${esc(dot(c.q))}</p><p>${esc(c.lead)}</p>
+ <h2 id="pages">In this chapter</h2><div class="pagelist">${c.sections.map((s,i)=>`<a href="#${chGo(c,i)}"><span class="secno">${c.n}.${i+1}</span><div><b>${esc(s.title)}</b><span>${esc(cut(s.lead||sectionSummary(s)||'',150))}</span></div>${s.els.length?`<span class="note">${s.els.length}</span>`:''}</a>`).join('')}</div>`);
+}
+function sectionPage(c,i){const s=c.sections[i];if(!s)return chapterIndex(c);
+ return docWrap(chGo(c,i),docCrumb(c),`<div class="eyebrow">${c.n}.${i+1}</div><h1>${esc(s.title)}</h1>${s.lead?`<p class="lede">${esc(dot(s.lead))}</p>`:''}${(()=>{const t=sectionSummary(s);return t?`<p>${esc(t)}</p>`:''})()}${sectionBody(c,s)}`)}
+
+// "On this page": the page's headings, highlighted as you read
+function onThisPage(){const box=document.querySelector('.otp');if(!box)return;const hs=[...document.querySelectorAll('.doc h2[id]')];
+ if(hs.length<2){box.innerHTML='';return}
+ box.innerHTML=`<p class="otpt">On this page</p><ul>${hs.map(h=>`<li><a href="#" data-to="${h.id}">${esc(h.childNodes[0].textContent)}</a></li>`).join('')}</ul>`;
+ spy();}
+function spy(){const box=document.querySelector('.otp');if(!box)return;const hs=[...document.querySelectorAll('.doc h2[id]')];let cur=hs[0];for(const h of hs)if(h.getBoundingClientRect().top<140)cur=h;
+ box.querySelectorAll('a').forEach(a=>a.classList.toggle('on',cur&&a.dataset.to===cur.id))}
+window.addEventListener('scroll',()=>requestAnimationFrame(spy),{passive:true});
 /* ---------- ask: keyword matching over the model, no AI ---------- */
 function find(q){const s=q.toLowerCase();let best=null,bl=0;
  for(const e of E){const n=e.name.toLowerCase();if(n.length>2&&s.includes(n)&&n.length>bl){best=e;bl=n.length}}
@@ -834,7 +966,7 @@ function render(){
  else if(r==='explore')html=explore();
  else if(r==='contents')html=contentsPage();
  else if(r==='appendix')html=appendixPage();
- else if(/^ch-[a-z]+(-\d+)?$/.test(r)){const m=r.match(/^ch-([a-z]+)(?:-(\d+))?$/);const c=chOf(m[1]);for(const k in open)if(k.startsWith('ch-'))delete open[k];if(c)open['ch-'+c.id]=true;html=chapterPage(c);if(c&&m[2])focus=`s-${c.n}-${m[2]}`}
+ else if(/^ch-[a-z]+(-\d+)?(-x\d+)?$/.test(r)){const m=r.match(/^ch-([a-z]+)(?:-(\d+))?(?:-x(\d+))?$/);const c=chOf(m[1]);for(const k in open)if(k.startsWith('ch-'))delete open[k];if(c)open['ch-'+c.id]=true;html=!c?contentsPage():m[2]?sectionPage(c,+m[2]-1):chapterIndex(c);if(m[3])focus='x-'+m[3]}
  else if(/^level-[0-2]$/.test(r))html=levelPage(+r.slice(6));
  else if(r==='interfaces')html=interfacesPage();
  else if(r==='vp-clinical')html=clinical();
@@ -850,7 +982,7 @@ function render(){
  else html=overview();
  topnav(r);side(r);
  document.getElementById('main').innerHTML=html;
- document.body.classList.remove('nav');const fe=focus&&document.getElementById(focus);if(fe)fe.scrollIntoView({block:'start'});else window.scrollTo(0,0);
+ document.body.classList.remove('nav');onThisPage();const fe=focus&&document.getElementById(focus);if(fe)fe.scrollIntoView({block:'start'});else window.scrollTo(0,0);
  const af=document.getElementById('askf');if(af)af.addEventListener('submit',ev=>{ev.preventDefault();const q=document.getElementById('askq').value.trim();if(q)doAsk(q)});
  const lf=document.getElementById('lfilter');if(lf)lf.addEventListener('input',()=>{const q=lf.value.toLowerCase().trim();let any=0;
   document.querySelectorAll('#lgroups .lg').forEach(g=>{let n=0;g.querySelectorAll('.li').forEach(li=>{const m=q?li.dataset.q.includes(q):!li.hasAttribute('data-extra');li.hidden=!m;n+=m});g.hidden=!n;any+=n;const b=g.querySelector('[data-showall]');if(b)b.hidden=!!q});
@@ -861,6 +993,7 @@ function doAsk(q){thread.push([q,answer(q)]);render();document.getElementById('t
 const go=h=>{if(location.hash==='#'+h)render();else location.hash=h};
 
 document.addEventListener('click',ev=>{
+ const to=ev.target.closest('[data-to]');if(to){ev.preventDefault();document.getElementById(to.dataset.to)?.scrollIntoView({block:'start'});return}
  const sa=ev.target.closest('[data-showall]');if(sa){sa.parentElement.querySelectorAll('[data-extra]').forEach(x=>{x.hidden=false;x.removeAttribute('data-extra')});sa.remove();return}
  const j=ev.target.closest('[data-jump]');if(j){ev.preventDefault();document.getElementById(j.dataset.jump)?.scrollIntoView({block:'start'});return}
  const t=ev.target.closest('[data-go],[data-tog],[data-ask]');if(!t)return;

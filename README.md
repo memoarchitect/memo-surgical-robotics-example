@@ -46,16 +46,19 @@ any MEMO model. It knows nothing about robots: it reads models exported by
   (or a generated diagram of the system and its subsystems), an at-a-glance
   panel (purpose, users, key parts, intended use, classification), a
   System → Subsystems → Components stepper and the book's chapters.
-- **The book**: every viewpoint is a numbered chapter with numbered
-  sections. Clinical use, what it does, how it is structured, what is built,
-  what it must do, what could go wrong, how it is protected, how we know it
-  works, and regulatory records. Chapters, sections, counts and the sentences
-  that introduce them are generated from the model; a chapter or section
-  appears only when the model has content for it, and whatever a chapter does
-  not feature is still listed in it, grouped by kind. Each chapter has an "In
-  this chapter" list and previous/next links; the contents page lists them
-  all; an appendix holds the parts list, every layer and the model's views.
-- **Elements**: each element's page says which section of the book covers it.
+- **The book**, laid out like an MkDocs site: a nested menu where each
+  viewpoint is a chapter that folds open to its pages (clinical use, what it
+  does, how it is structured, what is built, what it must do, what could go
+  wrong, how it is protected, how we know it works, regulatory records).
+  Each page is written out from the model: prose built from each element's
+  text, parts and relationships ("It is met by …. It is checked by ….
+  It comes from …."), hazard chains told from cause to harm with their
+  controls and checks, workflows as numbered steps, tables for interfaces
+  and coverage, and notes where a check or control is missing. Every page
+  has an "On this page" list and Previous/Next links. A chapter or page
+  appears only when the model has content for it, and whatever a chapter
+  does not feature is still written out in it, grouped by kind.
+- **Elements**: each element's page links to the place in the book that describes it.
 - **Ask** and search (press `/`): keyword matching over the model, no AI.
 
 To give a model a picture, put `picture.svg` (or .png, .jpg, .webp) in its

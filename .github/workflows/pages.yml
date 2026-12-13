@@ -1,0 +1,49 @@
+# Build the site in scripts/build-site.sh and publish it on GitHub Pages.
+# Needs Pages turned on with "GitHub Actions" as its source (Settings → Pages).
+# The repository variable MEMO_ARCHITECT_VERSION pins the Architect release; unset, the latest is used.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - run: npm install --global "@memoarchitect/architect@${{ vars.MEMO_ARCHITECT_VERSION || 'latest' }}"
+      # The sysml-toolkit compiler is released on GitHub, not npm.
+      - run: |
+          mkdir -p "$RUNNER_TEMP/sysml-wasm"
+          curl -fsSL "https://github.com/Open-MBEE/sysml-toolkit/releases/download/v$SYSML_TOOLKIT_VERSION/sysml-wasm-$SYSML_TOOLKIT_VERSION.tgz" | tar -xz -C "$RUNNER_TEMP/sysml-wasm"
+          echo "MEMO_SYSML_TOOLKIT_WASM=$RUNNER_TEMP/sysml-wasm/package" >> "$GITHUB_ENV"
+        env:
+          SYSML_TOOLKIT_VERSION: 0.13.1
+      - run: scripts/build-site.sh _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test": "node --test tests/*.test.mjs",
     "companion:data": "node scripts/build-companion-data.mjs",
     "viewer:export": "memo-architect view --output viewer surgical-robotic-system robot-cell-family"
   },

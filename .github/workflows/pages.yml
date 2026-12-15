@@ -31,7 +31,7 @@ jobs:
         env:
           ARCHITECT_VERSION: ${{ github.event.client_payload.version || vars.MEMO_ARCHITECT_VERSION || 'latest' }}
         run: |
-          for i in $(seq 18); do
+          for i in $(seq 36); do
             npm view "@memoarchitect/architect@$ARCHITECT_VERSION" version >/dev/null 2>&1 && break
             sleep 10
           done
@@ -66,8 +66,9 @@ jobs:
                 if (e.isDirectory()) walk(p);
                 else if (e.name.endsWith(".html")) {
                   const html = fs.readFileSync(p, "utf8");
-                  if (!html.includes("statcounter.com") && html.includes("</body>")) {
-                    fs.writeFileSync(p, html.replace("</body>", () => snippet + "\n</body>"), "utf8");
+                  const idx = html.lastIndexOf("</body>");
+                  if (!html.includes("statcounter.com") && idx !== -1) {
+                    fs.writeFileSync(p, html.slice(0, idx) + snippet + "\n" + html.slice(idx), "utf8");
                   }
                 }
               }

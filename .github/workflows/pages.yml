@@ -6,6 +6,8 @@ name: Pages
 on:
   push:
     branches: [main]
+  repository_dispatch:
+    types: [memo-release]
   workflow_dispatch:
 
 permissions:
@@ -25,7 +27,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 26
-      - run: npm install --global "@memoarchitect/architect@${{ vars.MEMO_ARCHITECT_VERSION || 'latest' }}"
+      - name: Install @memoarchitect/architect
+        env:
+          ARCHITECT_VERSION: ${{ github.event.client_payload.version || vars.MEMO_ARCHITECT_VERSION || 'latest' }}
+        run: |
+          for i in $(seq 18); do
+            npm view "@memoarchitect/architect@$ARCHITECT_VERSION" version >/dev/null 2>&1 && break
+            sleep 10
+          done
+          npm install --global "@memoarchitect/architect@$ARCHITECT_VERSION"
       # The sysml-toolkit compiler is released on GitHub, not npm.
       - run: |
           mkdir -p "$RUNNER_TEMP/sysml-wasm"

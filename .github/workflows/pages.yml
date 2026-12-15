@@ -44,6 +44,36 @@ jobs:
         env:
           SYSML_TOOLKIT_VERSION: 0.13.1
       - run: scripts/build-site.sh _site
+      - name: Inject Statcounter into deployed GitHub Pages HTML
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const snippet = [
+              "<!-- Statcounter (invisible): page-view counts for memoarchitect.com -->",
+              "<script type=\"text/javascript\">",
+              "var sc_project=13358161;",
+              "var sc_invisible=1;",
+              "var sc_security=\"22784a47\";",
+              "</script>",
+              "<script type=\"text/javascript\" src=\"https://www.statcounter.com/counter/counter.js\" async></script>",
+              "<noscript><img src=\"https://c.statcounter.com/13358161/0/22784a47/1/\" alt=\"\" width=\"1\" height=\"1\" style=\"position:absolute;left:-9999px\" referrerpolicy=\"no-referrer-when-downgrade\"></noscript>",
+              "<!-- End of Statcounter -->"
+            ].join("\n");
+            function walk(dir) {
+              for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+                const p = path.join(dir, e.name);
+                if (e.isDirectory()) walk(p);
+                else if (e.name.endsWith(".html")) {
+                  const html = fs.readFileSync(p, "utf8");
+                  if (!html.includes("statcounter.com") && html.includes("</body>")) {
+                    fs.writeFileSync(p, html.replace("</body>", () => snippet + "\n</body>"), "utf8");
+                  }
+                }
+              }
+            }
+            walk("_site");
+          '
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

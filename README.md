@@ -42,8 +42,22 @@ cd surgical-robotic-system
 memo validate .
 ```
 
-Open a model in [meMO Architect](https://github.com/memoarchitect/memo-architect)
+Open a model in [MEMO Architect](https://github.com/memoarchitect/memo-architect)
 with `memo-architect dev` from its folder.
+
+## Run the repository tests
+
+From the repository root, run `npm install` and then `npm test`. The examples pin
+MEMO Tools and Architect to 0.27.0. For Books, use a build that includes the
+Books reader and keep each model's `dashboards/` folder beside `model/`.
+
+Local tests use `MEMO_TEST_COMPILER`, then `MEMO_TOOLCHAIN_COMPILER`, then the
+recommended compiler. To match CI, point `MEMO_SYSML_TOOLKIT_WASM` at the
+extracted SysML Toolkit 0.13.1 WASM package and run
+
+```bash
+MEMO_TEST_COMPILER=sysml-toolkit MEMO_TOOLCHAIN_COMPILER=sysml-toolkit npm test
+```
 
 ## Model viewer
 
@@ -100,7 +114,7 @@ this repository's models, by `memo-architect view --output viewer`.
   has an "On this page" list and Previous/Next links. A chapter or page
   appears only when the model has content for it, and whatever a chapter
   does not feature is still written out in it, grouped by kind.
-- **Diagrams**: every view that meMO Architect draws on a canvas (general,
+- **Diagrams**: every view that MEMO Architect draws on a canvas (general,
   interconnection, action flow, state transition, sequence; not browser, grid
   or geometry views) is drawn on its page as a figure, with the view's
   description as the caption and its `doc` underneath. When the view saves a

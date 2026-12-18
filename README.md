@@ -18,9 +18,18 @@ complete models.
 | Folder | What it is | Status |
 |---|---|---|
 | [`surgical-robotic-system/`](surgical-robotic-system) | A surgical robot: console, patient cart with arms and instruments, vision tower, control software and integration. Logical architecture, the hardware and software that realize it, the safety patterns of memo's `surgical-robot` example applied in place, plus intended use, the operating-room context, the clinical workflow, a teleoperation function chain, three hazard chains with their controls, a small threat model, requirements and verification cases, and the viewpoints and views that make up its book (illustrative, no real device) | `memo validate`: 0 errors; 5 warnings that the planned tests have no recorded results yet; every element complete |
-| [`robot-cell-family/`](robot-cell-family) | A product family: a robot cell as a system of systems (navigation, manipulation, perception), its interface control documents, a functional chain, clinical use cases, and the robotic arm modelled down to realization. Carries its `robot-platform` dependency in `memo_packages/` | Moved unchanged from memo; `memo validate`: 0 parse errors, 125/125 elements complete |
+| [`robot-cell-family/`](robot-cell-family) | A product family: a robot cell as a system of systems (navigation, manipulation, perception), its interface control documents, a functional chain, clinical use cases, and the robotic arm modelled down to realization. Carries its `robot-platform` dependency in `memo_packages/` | Run `npm test` with the matching tools to check the four workspace roots and use-case scope |
 | [`viewer/`](viewer) | A read-only viewer that works with any MEMO model. Open `viewer/index.html` in a browser | Everything shown comes from the exported models |
 | [`companion/`](companion) | A cognitively simple, read-only viewer prototype for the surgical model. Open `companion/index.html` in a browser | Structure generated from the model; risks, checks and workflow are sample data |
+
+## Read in Architect
+
+Open one model folder at a time in a Books-enabled build of Architect. Use the matching tools and ontology from the architectural hierarchy branch for the robot cell. The older package pins predate the separate SOUP release record and workspace support for view definitions.
+
+- In **surgical-robotic-system**, choose **Books → Surgical Robot Architecture** for context, use cases, allocation and implementation. Use **All books → Surgical Robot Assurance** for requirements, risks, cybersecurity and verification.
+- In **robot-cell-family**, choose **Books → Robot Cell → Robot Cell Architecture** to see the three constituents. Return to **All systems** and select the manipulator, navigation or perception system to read its own book. Each shelf links to its own structural view.
+
+The shared book files under each project's `dashboards/` select the views to include. The separate static viewer described below builds its own navigation from the model.
 
 ## Check a model
 
@@ -122,7 +131,7 @@ folder, and `picture.json` to place callouts on it. See
 
 Both models in this repository are already exported. To export again, or to
 add another model (this needs an Architect with the `view` command: a release
-after 0.26.2, or the local checkouts linked with `scripts/link-local.sh`):
+after 0.26.2, or a locally built Architect on your PATH):
 
 ```bash
 npm run viewer:export

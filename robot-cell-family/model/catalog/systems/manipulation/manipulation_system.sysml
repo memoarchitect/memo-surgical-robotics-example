@@ -578,12 +578,13 @@ package robot_cell_family_systems_manipulation_manipulation_system {
     connection handlePartsSafelyToRejectUnsignedTrajectories : DerivesFrom connect handlePartsSafely to rejectUnsignedTrajectories;
     satisfy rejectUnsignedTrajectories by armSoftware.trajectoryPlanner;
 
-    view manipulationStructure : MemoDiagramView {
+    view manipulationStructure : MemoInternalBlockView {
         @MemoIdentity { :>> label = "Manipulation structure"; :>> shortDescription = "The arm controller turns a trajectory into joint commands and drives the gripper."; }
-        expose ManipulatorSystem;
-        attribute depth = 2;
-        attribute :>> viewKind = DiagramViewKind::general;
-        attribute :>> diagramType = "bdd";
+        expose ManipulatorSystem::**;
+        attribute :>> autoPopulate = false;
+        part :>> selectionQuery {
+            attribute :>> includeRelationshipKinds = ("Composes", "LogicalConnector", "Interface", "bind");
+        }
         ref :>> viewpointDefinition = logicalArchitectureViewpoint;
     }
 }

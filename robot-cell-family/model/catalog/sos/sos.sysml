@@ -21,9 +21,18 @@ package robot_cell_family_sos {
             connect perception.pPointCloudOut to navigation.pPointCloudIn;
         interface graspEventFeed : ManipulationToNavigationIcd
             connect manipulation.pGraspEventOut to navigation.pGraspEventIn;
-        connection cellOperatorToManipulation : InteractsInContext connect robot_cell_family_shared::cellOperator to manipulation;
-        connection perceptionToManipulation : InteractsInContext connect perception to manipulation;
-        connection workpieceToManipulation : InteractsInContext connect workpiece to manipulation;
+        connection cellOperatorToManipulation : InteractsInContext connect robot_cell_family_shared::cellOperator to manipulation {
+            attribute :>> contextSide = ContextSideKind::'actor';
+            attribute :>> interactionLabel = "Operates the manipulator";
+        }
+        connection perceptionToManipulation : InteractsInContext connect perception to manipulation {
+            attribute :>> contextSide = ContextSideKind::'externalSystem';
+            attribute :>> interactionLabel = "Provides workpiece observations";
+        }
+        connection workpieceToManipulation : InteractsInContext connect workpiece to manipulation {
+            attribute :>> contextSide = ContextSideKind::'externalSystem';
+            attribute :>> interactionLabel = "Receives the grasp";
+        }
         connection handlePartsSafelyToManipulation : ScopedTo connect handlePartsSafely to manipulation;
         connection stopOnCollisionToManipulation : ScopedTo connect stopOnCollision to manipulation;
         connection keepControlTaskDeadlinesToManipulation : ScopedTo connect keepControlTaskDeadlines to manipulation;
@@ -49,12 +58,27 @@ package robot_cell_family_sos {
         @MemoIdentity { :>> label = "Workpiece"; }
     }
 
-    view cellStructure : MemoDiagramView {
+    view manipulationContext : MemoContextView {
+        @MemoIdentity { :>> label = "Manipulator context"; }
+        expose RoboticCell::manipulation;
+        expose RoboticCell::perception;
+        expose robot_cell_family_shared::cellOperator;
+        expose workpiece;
+        ref :>> subjectElement = robotCell.manipulation;
+        attribute :>> autoPopulate = false;
+        part :>> selectionQuery {
+            attribute :>> includeRelationshipKinds = ("InteractsInContext");
+        }
+        ref :>> viewpointDefinition = contextViewpoint;
+    }
+
+    view cellStructure : MemoInternalBlockView {
         @MemoIdentity { :>> label = "Robot cell constituents"; :>> shortDescription = "Perception sends point clouds to navigation. The manipulator reports each grasp so navigation can mark it on the map."; }
-        expose RoboticCell;
-        attribute depth = 1;
-        attribute :>> viewKind = DiagramViewKind::general;
-        attribute :>> diagramType = "bdd";
+        expose RoboticCell::**;
+        attribute :>> autoPopulate = false;
+        part :>> selectionQuery {
+            attribute :>> includeRelationshipKinds = ("Composes", "Interface");
+        }
         ref :>> viewpointDefinition = logicalArchitectureViewpoint;
     }
 }

@@ -439,11 +439,16 @@ elements:
   "memo_surgical_robot_book::functionAllocationView":
     shortId: "MMX-35"
     uuid: "1683af0e-abf8-5b45-9a82-09f383c8bc1a"
-    viewShortId: "GEN-3"
+    viewShortId: "GRID-1"
+    retiredViewShortIds: "GEN-3"
   "memo_surgical_robot_book::functionalFlowsView":
     shortId: "MMX-11"
     uuid: "0f1f4100-ac44-52ae-b409-7916ccbbcf51"
     viewShortId: "ACT-1"
+  "memo_surgical_robot_book::functionalTreeView":
+    shortId: "MMX-45"
+    uuid: "6e2c3368-1c3c-5109-8075-046de880dc5f"
+    viewShortId: "GEN-12"
   "memo_surgical_robot_book::functionalViewpoint":
     shortId: "MMX-12"
     uuid: "a0ae3199-8414-53a3-8ed1-c73b963e28a3"
@@ -458,7 +463,8 @@ elements:
   "memo_surgical_robot_book::hardwareStructureView":
     shortId: "MMX-36"
     uuid: "d62bdec6-084c-52b2-8dfe-8de315ec05f9"
-    viewShortId: "GEN-6"
+    viewShortId: "INT-4"
+    retiredViewShortIds: "GEN-6"
   "memo_surgical_robot_book::hardwareViewpoint":
     shortId: "MMX-15"
     uuid: "eb89f46b-aa6f-5590-8be3-9696443dbc23"
@@ -508,7 +514,8 @@ elements:
   "memo_surgical_robot_book::requirementTraceView":
     shortId: "MMX-40"
     uuid: "67fcc839-5358-5c34-b081-39af8a4763b6"
-    viewShortId: "GEN-7"
+    viewShortId: "GRID-2"
+    retiredViewShortIds: "GEN-7"
   "memo_surgical_robot_book::requirementsViewpoint":
     shortId: "MMX-20"
     uuid: "a9a2e0f4-eaf4-551d-a017-a831f7492e94"
@@ -582,7 +589,8 @@ elements:
   "memo_surgical_robot_book::verificationTraceView":
     shortId: "MMX-44"
     uuid: "fb0ab530-3514-51c4-8d1e-7a21adbd9dd3"
-    viewShortId: "GEN-11"
+    viewShortId: "GRID-3"
+    retiredViewShortIds: "GEN-11"
   "memo_surgical_robot_book::verificationViewpoint":
     shortId: "MMX-32"
     uuid: "df81670f-5955-522a-8e9d-9e5d248659d5"

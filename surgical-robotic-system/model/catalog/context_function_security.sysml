@@ -12,7 +12,22 @@ package memo_surgical_robot_context_function_security {
         attribute :>> connectedUse = true;
     }
 
+    connection surgeonToSurgicalRoboticSystem : InteractsInContext connect surgeon to surgicalRoboticSystem {
+        attribute :>> contextSide = ContextSideKind::'actor';
+        attribute :>> interactionLabel = "Controls instrument motion";
+    }
+    connection orTeamToSurgicalRoboticSystem : InteractsInContext connect orTeam to surgicalRoboticSystem {
+        attribute :>> contextSide = ContextSideKind::'actor';
+        attribute :>> interactionLabel = "Docks the cart and exchanges instruments";
+    }
+    connection operatingRoomContextToSurgicalRoboticSystem : InteractsInContext connect operatingRoomContext to surgicalRoboticSystem {
+        attribute :>> contextSide = ContextSideKind::'environment';
+        attribute :>> interactionLabel = "Provides the operating setting";
+    }
+
     // ─── Functions ───────────────────────────────────────────────────────
+    #FunctionalRoot dependency from SurgicalRobotSystem to teleoperateInstruments;
+
     action teleoperateInstruments : SystemFunction {
         @MemoIdentity { :>> providedId = "SRS-F-001"; :>> label = "Teleoperate the instruments"; }
         attribute :>> outputDescription = "Instrument tips that follow the surgeon's scaled, tremor-filtered hand motion";

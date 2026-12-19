@@ -34,4 +34,13 @@ package robot_cell_family_systems_perception_perception_system {
         subject :>> supportingSystem : PerceptionSystem;
         actor operator = cellTechnician;
     }
+
+    view perceptionStructure : MemoDiagramView {
+        @MemoIdentity { :>> label = "Perception structure"; :>> shortDescription = "The sensor hub filters and timestamps the incoming range data. A safety relay supervises the hub."; }
+        expose PerceptionSystem;
+        attribute depth = 2;
+        attribute :>> viewKind = DiagramViewKind::general;
+        attribute :>> diagramType = "bdd";
+        ref :>> viewpointDefinition = logicalArchitectureViewpoint;
+    }
 }

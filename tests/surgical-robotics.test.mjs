@@ -8,6 +8,7 @@ import {
     RECOMMENDED_COMPILER,
     collectApiConstraints,
     computeWorkspaceMembership,
+    deriveModelViews,
     loadProjectModel,
     validateModel,
 } from '@memoarchitect/tools';
@@ -38,7 +39,22 @@ describe('robot-cell-family', () => {
 
             const membership = computeWorkspaceMembership(project.model, project.registries);
             assert.equal(membership.missingSystem, false);
-            assert.deepEqual(membership.unresolvedTypes, []);
+            const kinds = project.registries.kindRegistry;
+            const { diagrams } = deriveModelViews(project.model, kinds);
+            const diagramIds = diagrams.map(d => d.id).sort();
+            assert.deepEqual(diagramIds, [
+                'cellStructure', 'manipulationStructure', 'navigationStructure', 'perceptionStructure',
+            ]);
+            // Tools 0.27.0 looks up workspace types in the element registry only.
+            // Verify each reported usage against the separate view registry and
+            // the actual diagrams. Unknown and ambiguous types must still fail.
+            for (const { elementId, type, candidates } of membership.unresolvedTypes) {
+                const element = project.model.elements.get(elementId);
+                assert.deepEqual(candidates, [], elementId);
+                assert.equal(kinds.hasViewDefinition(type), true, type);
+                assert.equal(element?.kind, type, elementId);
+                assert.ok(diagramIds.includes(element.shortName), elementId);
+            }
             const roots = membership.workspaces
                 .map(w => project.model.elements.get(w.root)?.shortName)
                 .sort();

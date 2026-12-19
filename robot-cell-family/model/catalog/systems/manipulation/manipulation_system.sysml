@@ -87,7 +87,7 @@ package robot_cell_family_systems_manipulation_manipulation_system {
         allocation : RealizedBy allocate jointDrives.wrist to armSoftware.servoLoop;
         allocation : RealizedBy allocate safetyController to armSoftware.safetyMonitor;
         allocation : RealizedBy allocate endEffector.gripperDrive to armSoftware.gripperService;
-        allocation : RealizedBy allocate armController to armSoftware.rtos;
+        allocation : RealizedBy allocate armController to armSoftware::rtos;
         satisfy stopOnCollision by safetyController;
     }
 
@@ -353,9 +353,6 @@ package robot_cell_family_systems_manipulation_manipulation_system {
         part rtos : SOUPSoftwareModule {
             @MemoIdentity { :>> label = "RTOS"; }
             attribute :>> supplier = "Fictional Kernel Works";
-            attribute :>> version = "4.2.1";
-            attribute :>> knownAnomalies = "Published anomaly list for 4.2.1 reviewed; no listed anomaly can lead to a hazardous situation in the arm's use.";
-            attribute :>> soupClassification = SOUPClassificationKind::classB;
             attribute :>> moduleKind = ModuleKind::'package';
             attribute :>> responsibility = "Schedule the controller's tasks and keep their deadlines.";
             attribute :>> safetyClass = SafetyClassKind::B;
@@ -378,6 +375,13 @@ package robot_cell_family_systems_manipulation_manipulation_system {
             attribute :>> nonVolatile = false;
         }
     }
+    part rtos_4_2_1 : SOUPVersion {
+        @MemoIdentity { :>> label = "Controller RTOS 4.2.1"; }
+        attribute :>> revision = "4.2.1";
+        attribute :>> knownAnomalies = "Published anomaly list for 4.2.1 reviewed; no listed anomaly can lead to a hazardous situation in the arm's use.";
+    }
+    #ReleaseOf dependency from rtos_4_2_1 to armSoftware::rtos;
+
     part controllerRtos : RuntimeEnvironment {
         @MemoIdentity { :>> label = "Controller RTOS"; }
         attribute :>> environmentKind = "RTOS";
@@ -573,4 +577,13 @@ package robot_cell_family_systems_manipulation_manipulation_system {
     }
     connection handlePartsSafelyToRejectUnsignedTrajectories : DerivesFrom connect handlePartsSafely to rejectUnsignedTrajectories;
     satisfy rejectUnsignedTrajectories by armSoftware.trajectoryPlanner;
+
+    view manipulationStructure : MemoDiagramView {
+        @MemoIdentity { :>> label = "Manipulation structure"; :>> shortDescription = "The arm controller turns a trajectory into joint commands and drives the gripper."; }
+        expose ManipulatorSystem;
+        attribute depth = 2;
+        attribute :>> viewKind = DiagramViewKind::general;
+        attribute :>> diagramType = "bdd";
+        ref :>> viewpointDefinition = logicalArchitectureViewpoint;
+    }
 }

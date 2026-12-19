@@ -43,4 +43,13 @@ package robot_cell_family_systems_navigation_navigation_system {
         subject :>> supportingSystem : NavigationSystem;
         actor operator = cellOperator;
     }
+
+    view navigationStructure : MemoDiagramView {
+        @MemoIdentity { :>> label = "Navigation structure"; :>> shortDescription = "The map engine combines point clouds with grasp events. Its safety relay supervises the engine."; }
+        expose NavigationSystem;
+        attribute depth = 2;
+        attribute :>> viewKind = DiagramViewKind::general;
+        attribute :>> diagramType = "bdd";
+        ref :>> viewpointDefinition = logicalArchitectureViewpoint;
+    }
 }

@@ -31,6 +31,16 @@ GitHub Pages publishes both models after each change to `main`:
 
 The site uses the latest MEMO Architect release on npm.
 
+## MEMO on the web
+
+| URL | What it shows |
+|---|---|
+| [memoarchitect.com](https://memoarchitect.com/) | The MEMO website: the products, the install commands and the release notes |
+| [memoarchitect.com/memo](https://memoarchitect.com/memo/) | The ontology and tools documentation |
+| [memoarchitect.com/memo-architect](https://memoarchitect.com/memo-architect/) | The MEMO Architect documentation |
+| [memoarchitect.com/memo-gpca-example](https://memoarchitect.com/memo-gpca-example/) | The live GPCA infusion pump model in a read-only Architect |
+| [memoarchitect.com/memo-surgical-robotics-example](https://memoarchitect.com/memo-surgical-robotics-example/) | The live surgical robot and robot cell models in a read-only Architect |
+
 ## Models
 
 | Folder | What it is |

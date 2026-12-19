@@ -23,9 +23,11 @@ GitHub Pages publishes both models after each change to `main`:
 | URL | What it shows |
 |---|---|
 | [memoarchitect.com/memo-surgical-robotics-example](https://memoarchitect.com/memo-surgical-robotics-example/) | The dashboard of both models |
-| [memoarchitect.com/memo-surgical-robotics-example/architect](https://memoarchitect.com/memo-surgical-robotics-example/architect/) | A read-only MEMO Architect with the models |
-| [memoarchitect.com/memo-surgical-robotics-example/viewer](https://memoarchitect.com/memo-surgical-robotics-example/viewer/) | The book viewer |
-| [memoarchitect.com/memo-surgical-robotics-example/repl](https://memoarchitect.com/memo-surgical-robotics-example/repl/) | A SysML query console that runs in the browser |
+| [Surgical robot in Architect](https://memoarchitect.com/memo-surgical-robotics-example/models/surgical-robotic-system/architect/) | A read-only MEMO Architect with the surgical robot model |
+| [Robot cell in Architect](https://memoarchitect.com/memo-surgical-robotics-example/models/robot-cell-family/architect/) | A read-only MEMO Architect with the robot cell model |
+| [Book viewer](https://memoarchitect.com/memo-surgical-robotics-example/viewer/) | The book viewer for both models |
+| [Surgical robot query console](https://memoarchitect.com/memo-surgical-robotics-example/models/surgical-robotic-system/repl/) | A SysML query console for the surgical robot model. It runs in the browser |
+| [Robot cell query console](https://memoarchitect.com/memo-surgical-robotics-example/models/robot-cell-family/repl/) | A SysML query console for the robot cell model. It runs in the browser |
 
 The site uses the latest MEMO Architect release on npm.
 

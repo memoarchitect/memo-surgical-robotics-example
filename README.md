@@ -1,63 +1,92 @@
 # MEMO robotics examples
 
-Full, end-to-end robotics models built with
-[MEMO](https://github.com/memoarchitect/memo), plus a prototype of a
+This repository holds complete robotics models made with
+[MEMO](https://github.com/memoarchitect/memo). It also holds a prototype of a
 read-only companion viewer.
 
-The focused examples that each explain one MEMO concept stay in the
-[memo repository](https://github.com/memoarchitect/memo/tree/main/examples).
-For robotics those are `surgical-robot` (redundant and monitor channels, an
-interlock, a mechanical-force flow, a haptic operator interface) and
-`ros-mobile-robot` (the ROS middleware extension). This repository holds the
-complete models.
+The memo repository keeps the
+[focused examples](https://github.com/memoarchitect/memo/tree/main/examples).
+Each of them explains one MEMO concept. For robotics, these examples are:
 
-> Every system here is fictional. None describes a real device.
+- `surgical-robot`: redundant and monitor channels, an interlock, a
+  mechanical-force flow and a haptic operator interface.
+- `ros-mobile-robot`: the ROS middleware extension.
+
+This repository holds the complete models.
+
+> All systems in this repository are fictional. No system describes a real device.
+
+## See it live
+
+GitHub Pages publishes both models after each change to `main`:
+
+| URL | What it shows |
+|---|---|
+| [memoarchitect.com/memo-surgical-robotics-example](https://memoarchitect.com/memo-surgical-robotics-example/) | The dashboard of both models |
+| [memoarchitect.com/memo-surgical-robotics-example/architect](https://memoarchitect.com/memo-surgical-robotics-example/architect/) | A read-only MEMO Architect with the models |
+| [memoarchitect.com/memo-surgical-robotics-example/viewer](https://memoarchitect.com/memo-surgical-robotics-example/viewer/) | The book viewer |
+| [memoarchitect.com/memo-surgical-robotics-example/repl](https://memoarchitect.com/memo-surgical-robotics-example/repl/) | A SysML query console that runs in the browser |
+
+The site uses the latest MEMO Architect release on npm.
 
 ## Models
 
-| Folder | What it is | Status |
-|---|---|---|
-| [`surgical-robotic-system/`](surgical-robotic-system) | A surgical robot: console, patient cart with arms and instruments, vision tower, control software and integration. Logical architecture, the hardware and software that realize it, the safety patterns of memo's `surgical-robot` example applied in place, plus intended use, the operating-room context, the clinical workflow, a teleoperation function chain, three hazard chains with their controls, a small threat model, requirements and verification cases, and the viewpoints and views that make up its book (illustrative, no real device) | `memo validate`: 0 errors; 5 warnings that the planned tests have no recorded results yet; every element complete |
-| [`robot-cell-family/`](robot-cell-family) | A product family: a robot cell as a system of systems (navigation, manipulation, perception), its interface control documents, a functional chain, clinical use cases, and the robotic arm modelled down to realization. Carries its `robot-platform` dependency in `memo_packages/` | Run `npm test` with the matching tools to check the four workspace roots and use-case scope |
-| [`viewer/`](viewer) | A read-only viewer that works with any MEMO model. Open `viewer/index.html` in a browser | Everything shown comes from the exported models |
-| [`companion/`](companion) | A cognitively simple, read-only viewer prototype for the surgical model. Open `companion/index.html` in a browser | Structure generated from the model; risks, checks and workflow are sample data |
+| Folder | What it is |
+|---|---|
+| [`surgical-robotic-system/`](surgical-robotic-system) | A surgical robot: a console, a patient cart with arms and instruments, a vision tower, control software and integration. The model has the logical architecture and the hardware and software that realize it. It applies the safety patterns of the memo `surgical-robot` example. It also has the intended use, the operating-room context, the clinical workflow and a teleoperation function chain. Three hazard chains with their controls, a small threat model, requirements, verification cases and the book views complete it |
+| [`robot-cell-family/`](robot-cell-family) | A product family. A robot cell is a system of systems: navigation, manipulation and perception. The model has the interface control documents, a functional chain, clinical use cases and the robotic arm down to realization. Its `robot-platform` dependency is in `memo_packages/` |
+| [`viewer/`](viewer) | A read-only viewer for any MEMO model. Open `viewer/index.html` in a browser. All content comes from the exported models |
+| [`companion/`](companion) | A simple read-only viewer prototype for the surgical model. Open `companion/index.html` in a browser. The model supplies the structure. The risks, checks and workflow are sample data |
 
 ## Read in Architect
 
-Open one model folder at a time in a Books-enabled build of Architect. Use the matching tools and ontology from the architectural hierarchy branch for the robot cell. The older package pins predate the separate SOUP release record and workspace support for view definitions.
+Open one model folder at a time in MEMO Architect 0.30.0 or later.
 
-- In **surgical-robotic-system**, choose **Books → Surgical Robot Architecture** for context, use cases, allocation and implementation. Use **All books → Surgical Robot Assurance** for requirements, risks, cybersecurity and verification.
-- In **robot-cell-family**, choose **Books → Robot Cell → Robot Cell Architecture** to see the three constituents. Return to **All systems** and select the manipulator, navigation or perception system to read its own book. Each shelf links to its own structural view.
+- In **surgical-robotic-system**, choose **Books → Surgical Robot
+  Architecture**. This book shows the context, use cases, allocation and
+  implementation. Then choose **All books → Surgical Robot Assurance** for
+  requirements, risks, cybersecurity and verification.
+- In **robot-cell-family**, choose **Books → Robot Cell → Robot Cell
+  Architecture** to see the three constituent systems. Go back to **All
+  systems**. Then select the manipulator, navigation or perception system to
+  read its own book. Each shelf links to its own structural view.
 
-The shared book files under each project's `dashboards/` select the views to include. The separate static viewer described below builds its own navigation from the model.
+The book files in the `dashboards/` folder of each project select the views
+for each book. The static viewer below makes its own navigation from the model.
 
 ## Check a model
 
-With the `memo` CLI from
-[`@memoarchitect/tools`](https://www.npmjs.com/package/@memoarchitect/tools),
-from the model's folder:
+1. Install the `memo` command from
+   [`@memoarchitect/tools`](https://www.npmjs.com/package/@memoarchitect/tools).
+2. Run these commands:
 
-```bash
-cd surgical-robotic-system
-memo validate .
-```
+   ```bash
+   cd surgical-robotic-system
+   memo validate .
+   ```
 
-Open a model in [MEMO Architect](https://github.com/memoarchitect/memo-architect)
-with `memo-architect dev` from its folder.
+3. To open a model in
+   [MEMO Architect](https://github.com/memoarchitect/memo-architect), run
+   `memo-architect dev` in the model folder.
 
 ## Run the repository tests
 
-From the repository root, run `npm install` and then `npm test`. The examples pin
-MEMO Tools and Architect to 0.27.0. For Books, use a build that includes the
-Books reader and keep each model's `dashboards/` folder beside `model/`.
+The repository pins MEMO Tools 0.30.1 and MEMO Architect 0.30.0.
 
-Local tests use `MEMO_TEST_COMPILER`, then `MEMO_TOOLCHAIN_COMPILER`, then the
-recommended compiler. To match CI, point `MEMO_SYSML_TOOLKIT_WASM` at the
-extracted SysML Toolkit 0.13.1 WASM package and run
+1. In the repository root, run `npm install`.
+2. Run `npm test`.
 
-```bash
-MEMO_TEST_COMPILER=sysml-toolkit MEMO_TOOLCHAIN_COMPILER=sysml-toolkit npm test
-```
+The tests use the compiler in `MEMO_TEST_COMPILER`. If that variable is
+empty, they use `MEMO_TOOLCHAIN_COMPILER`, then the recommended compiler. To
+get the same result as CI:
+
+1. Extract the SysML Toolkit 0.13.1 WASM package.
+2. Set `MEMO_SYSML_TOOLKIT_WASM` to the extracted package.
+3. Run this command:
+
+   ```bash
+   MEMO_TEST_COMPILER=sysml-toolkit MEMO_TOOLCHAIN_COMPILER=sysml-toolkit npm test
+   ```
 
 ## Model viewer
 
@@ -144,8 +173,7 @@ folder, and `picture.json` to place callouts on it. See
 `surgical-robotic-system/picture.json`.
 
 Both models in this repository are already exported. To export again, or to
-add another model (this needs an Architect with the `view` command: a release
-after 0.26.2, or a locally built Architect on your PATH):
+add another model (this needs MEMO Architect 0.27.0 or later):
 
 ```bash
 npm run viewer:export
@@ -193,11 +221,10 @@ workflow are sample data until the surgical model has those layers.
 
 ## Next steps
 
-- Record verification results as evidence for the surgical model's tests.
-- Retire `companion/` in favour of `viewer/`, which now shows everything the
-  prototype did, from the model.
-- Fold in the robot-arm models from the sandbox once they are available.
+- Record the verification results of the surgical model tests as evidence.
+- Remove `companion/`. The `viewer/` now shows all of its content, from the model.
+- Add the robot-arm models when they are available.
 
 ## Licence
 
-MIT, see `LICENSE`.
+MIT. See `LICENSE`.

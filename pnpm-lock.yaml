@@ -9,11 +9,11 @@ importers:
   .:
     devDependencies:
       '@memoarchitect/architect':
-        specifier: 0.27.0
-        version: 0.27.0
+        specifier: 0.30.0
+        version: 0.30.0
       '@memoarchitect/tools':
-        specifier: 0.27.0
-        version: 0.27.0
+        specifier: 0.30.1
+        version: 0.30.1
 
 packages:
 
@@ -49,17 +49,17 @@ packages:
   '@isaacs/nonrecursive-glob-match@1.1.0':
     resolution: {integrity: sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==}
 
-  '@memoarchitect/architect@0.27.0':
-    resolution: {integrity: sha512-OiwzaGYeo9VWJSDBkPlXEDI4O2Twi6Ku2XpY8Fo2jXWpjWc2B3vuAr3l0eA9Hv52oFtsHR6zmqc5eu3fMmq0gg==}
+  '@memoarchitect/architect@0.30.0':
+    resolution: {integrity: sha512-7aR/bFioqY1Z0vXHZGkyZMSD+b8/LrukKAmPvsC3V3W1hgoAkhyLjeUEeVQAU3m3IZkS+rtI+o/FEB0hiLzI9g==}
     engines: {node: '>=26.0.0'}
     hasBin: true
 
-  '@memoarchitect/ontology@0.27.0':
-    resolution: {integrity: sha512-wXFGOc/hr59PbvcW7kdZEi75F7zs5dwJ1ECXCdbABiArlHQkepBt0n8D90xy8RJ412HPbdjl2EUJNJ4QxuwvGA==}
+  '@memoarchitect/ontology@0.30.1':
+    resolution: {integrity: sha512-W4FB+7X6URjxDn5AyDxuJoQYOGu+xBqRoRYI1KYjcZmBVJExEDQ7QAuqAJ/3zTbWSMKJbMXqW6fiTNHoj77Y1w==}
     engines: {node: '>=26.0.0'}
 
-  '@memoarchitect/tools@0.27.0':
-    resolution: {integrity: sha512-y/5uyGK0GhQYlIuMK2aymZVPfkv1KZ9gchBYYntdh72I8K1/CVePiLyJsfKl51Sztyc8LmDk/ewGpuX9b5CuhQ==}
+  '@memoarchitect/tools@0.30.1':
+    resolution: {integrity: sha512-qSX1jHO0eymYBc2ftpLWSqGn0HHbIY7y0XnT7/g/0jyR7yigEW16u4bz9HnbnI+iSpqs78nQJ6ALKqs3W03aBA==}
     engines: {node: '>=26.0.0'}
     hasBin: true
 
@@ -456,10 +456,10 @@ snapshots:
   '@isaacs/nonrecursive-glob-match@1.1.0':
     optional: true
 
-  '@memoarchitect/architect@0.27.0':
+  '@memoarchitect/architect@0.30.0':
     dependencies:
-      '@memoarchitect/ontology': 0.27.0
-      '@memoarchitect/tools': 0.27.0
+      '@memoarchitect/ontology': 0.30.1
+      '@memoarchitect/tools': 0.30.1
       chalk: 5.6.2
       chokidar: 4.0.3
       class-variance-authority: 0.7.1
@@ -480,11 +480,11 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@memoarchitect/ontology@0.27.0': {}
+  '@memoarchitect/ontology@0.30.1': {}
 
-  '@memoarchitect/tools@0.27.0':
+  '@memoarchitect/tools@0.30.1':
     dependencies:
-      '@memoarchitect/ontology': 0.27.0
+      '@memoarchitect/ontology': 0.30.1
       '@openmbee/opensysml': 0.13.0
       chalk: 5.6.2
       commander: 12.1.0

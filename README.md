@@ -52,8 +52,12 @@ The site uses the latest MEMO Architect release on npm.
 
 ## Read in Architect
 
-Open one model folder at a time in MEMO Architect 0.30.0 or later.
+Open one model folder at a time in MEMO Architect 0.30.3 or later.
 
+- In **surgical-robotic-system**, open **Explore → Behavior**. Choose
+  **Functional tree** to see the five functions under **Teleoperate the
+  instruments**. Switch to **Functional flows** to follow their execution
+  order. Both diagrams are in the functional chapter of the architecture book.
 - In **surgical-robotic-system**, choose **Books → Surgical Robot
   Architecture**. This book shows the context, use cases, allocation and
   implementation. Then choose **All books → Surgical Robot Assurance** for
@@ -64,7 +68,7 @@ Open one model folder at a time in MEMO Architect 0.30.0 or later.
   read its own book. Each shelf links to its own structural view.
 
 The book files in the `dashboards/` folder of each project select the views
-for each book. The static viewer below makes its own navigation from the model.
+for each book. The viewer includes the saved books and a table of contents organized by viewpoint.
 
 ## Check a model
 
@@ -83,7 +87,7 @@ for each book. The static viewer below makes its own navigation from the model.
 
 ## Run the repository tests
 
-The repository pins MEMO Tools 0.30.1 and MEMO Architect 0.30.2.
+The repository pins MEMO Tools 0.30.2 and MEMO Architect 0.30.3.
 
 1. In the repository root, run `npm install`.
 2. Run `npm test`.

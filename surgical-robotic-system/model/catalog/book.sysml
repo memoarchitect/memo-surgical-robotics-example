@@ -1,4 +1,5 @@
 package memo_surgical_robot_book {
+    private import memo_viewpoints_definitions_layout::*;
     private import memo::*;
     private import memo_surgical_robot::*;
     private import memo_viewpoints_stakeholders_concerns::*;
@@ -364,6 +365,14 @@ package memo_surgical_robot_book {
             attribute :>> includeRelationshipKinds = ("TracesRisk", "Mitigates");
         }
         ref :>> viewpointDefinition = riskViewpoint;
+        @MemoLayout { :>> autoLayout = true; :>> coordinateSpace = "context-child-v1"; }
+        @MemoLayoutNode { :>> element = "memo_surgical_robot_clinical_safety::exchangeInterlock"; :>> parentElement = ""; :>> x = 20; :>> y = 270; :>> width = 265.5; :>> height = 52; }
+        @MemoLayoutNode { :>> element = "memo_surgical_robot_clinical_safety::headPresenceInterlock"; :>> parentElement = ""; :>> x = 318; :>> y = 472; :>> width = 220.5; :>> height = 52; }
+        @MemoLayoutNode { :>> element = "memo_surgical_robot_clinical_safety::independentPositionMonitor"; :>> parentElement = ""; :>> x = 20; :>> y = 472; :>> width = 258; :>> height = 52; }
+        @MemoLayoutNode { :>> element = "memo_surgical_robot_clinical_safety::lossOfView"; :>> parentElement = ""; :>> x = 264; :>> y = 44; :>> width = 340.5; :>> height = 52; }
+        @MemoLayoutNode { :>> element = "memo_surgical_robot_clinical_safety::motionDuringExchange"; :>> parentElement = ""; :>> x = 339; :>> y = 270; :>> width = 318; :>> height = 52; }
+        @MemoLayoutNode { :>> element = "memo_surgical_robot_clinical_safety::unintendedMotion"; :>> parentElement = ""; :>> x = 63; :>> y = 694; :>> width = 258; :>> height = 52; }
+        @MemoLayoutNode { :>> element = "memo_surgical_robot_clinical_safety::videoWatchdog"; :>> parentElement = ""; :>> x = 20; :>> y = 44; :>> width = 190.5; :>> height = 52; }
     }
     view hazardsView : MemoView {
         @MemoIdentity { :>> providedId = "SRS-VW-RISK-01"; :>> label = "Hazards"; :>> shortDescription = "From cause, to hazard, to harm, to the controls and their checks."; }

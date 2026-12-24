@@ -20,7 +20,7 @@ package memo_surgical_robot_clinical_safety {
     // ─── Clinical workflow ───────────────────────────────────────────────
     use case performRoboticProcedure : OperationalUseCase {
         @MemoIdentity { :>> providedId = "SRS-UC-001"; :>> label = "Perform a robot-assisted procedure"; }
-        attribute :>> goalStatement = "Complete the planned procedure through small incisions with the surgeon in control throughout.";
+        attribute :>> useCaseStatement = "Complete the planned procedure through small incisions with the surgeon in control throughout.";
         attribute :>> successOutcome = "The procedure is complete, instruments are out and the cart is undocked.";
         attribute :>> useCaseKind = UseCaseKind::care;
         subject :>> supportingSystem : SurgicalRobotSystem;

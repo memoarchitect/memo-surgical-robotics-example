@@ -71,9 +71,8 @@ package memo_surgical_robot_book {
         attribute :>> group = "architectureDescription";
         attribute :>> explorerOrder = 1;
     }
-    view systemBoundaryView : MemoDiagramView {
+    view systemBoundaryView : MemoGeneralView {
         @MemoIdentity { :>> providedId = "SRS-VW-CTX-01"; :>> label = "System boundary"; :>> shortDescription = "Who and what is outside the boundary, and what is inside it."; }
-        attribute :>> viewKind = DiagramViewKind::general;
         attribute :>> presentationKind = (PresentationKind::blockDiagram);
         attribute :>> autoPopulate = true;
         part :>> selectionQuery {
@@ -118,10 +117,9 @@ package memo_surgical_robot_book {
         attribute :>> group = "architectureDescription";
         attribute :>> explorerOrder = 2;
     }
-    view useCaseDiagramView : MemoDiagramView {
+    view useCaseDiagramView : MemoUseCaseView {
         @MemoIdentity { :>> providedId = "SRS-VW-UC-03"; :>> label = "Use case diagram"; :>> shortDescription = "Who takes part in each use case, and the system it is performed with."; }
         doc /* The surgeon and the OR team both take part in a procedure; the surgical robotic system is its subject. */
-        attribute :>> viewKind = DiagramViewKind::general;
         attribute :>> presentationKind = (PresentationKind::blockDiagram);
         attribute :>> autoPopulate = true;
         part :>> selectionQuery {
@@ -139,13 +137,12 @@ package memo_surgical_robot_book {
         }
         ref :>> viewpointDefinition = clinicalUseCasesViewpoint;
     }
-    view workflowView : MemoDiagramView {
+    view workflowView : MemoOperationalFlowView {
         @MemoIdentity { :>> providedId = "SRS-VW-UC-02"; :>> label = "Surgical procedure"; :>> shortDescription = "The procedure, scenario by scenario, step by step."; }
-        attribute :>> viewKind = DiagramViewKind::actionflow;
-        attribute :>> presentationKind = (PresentationKind::activityDiagram);
         attribute :>> autoPopulate = true;
         part :>> selectionQuery {
-            attribute :>> includeElementKinds = ("OperationalWorkflow");
+            attribute :>> includeElementKinds = ("OperationalWorkflow", "OperativeScenario", "OperativeAction");
+            attribute :>> includeRelationshipKinds = ("Succession");
         }
         ref :>> viewpointDefinition = clinicalUseCasesViewpoint;
     }
@@ -177,10 +174,9 @@ package memo_surgical_robot_book {
         }
         ref :>> viewpointDefinition = requirementsViewpoint;
     }
-    view requirementTraceView : MemoDiagramView {
+    view requirementTraceView : MemoRequirementsView {
         @MemoIdentity { :>> providedId = "SRS-VW-REQ-03"; :>> label = "Requirement traceability"; :>> shortDescription = "Where each requirement comes from, and the part that meets it."; }
         doc /* Read left to right: a need or a hazard leads to a requirement, and a logical component satisfies it. A requirement with nothing on its left has no reason; one with nothing on its right is not met. */
-        attribute :>> viewKind = DiagramViewKind::general;
         attribute :>> presentationKind = (PresentationKind::blockDiagram);
         attribute :>> autoPopulate = true;
         part :>> selectionQuery {
@@ -208,13 +204,12 @@ package memo_surgical_robot_book {
         }
         ref :>> viewpointDefinition = functionalViewpoint;
     }
-    view functionalFlowsView : MemoDiagramView {
+    view functionalFlowsView : MemoFunctionalFlowView {
         @MemoIdentity { :>> providedId = "SRS-VW-FUN-02"; :>> label = "Functional flows"; :>> shortDescription = "The order the functions run in."; }
-        attribute :>> viewKind = DiagramViewKind::actionflow;
-        attribute :>> presentationKind = (PresentationKind::activityDiagram);
         attribute :>> autoPopulate = true;
         part :>> selectionQuery {
-            attribute :>> includeElementKinds = ("FunctionalFlow");
+            attribute :>> includeElementKinds = ("FunctionalFlow", "SystemFunction");
+            attribute :>> includeRelationshipKinds = ("Succession");
         }
         ref :>> viewpointDefinition = functionalViewpoint;
     }
@@ -228,9 +223,8 @@ package memo_surgical_robot_book {
         attribute :>> group = "architectureDescription";
         attribute :>> explorerOrder = 5;
     }
-    view decompositionView : MemoDiagramView {
+    view decompositionView : MemoBlockDefinitionView {
         @MemoIdentity { :>> providedId = "SRS-VW-LOG-01"; :>> label = "Subsystems and components"; :>> shortDescription = "Each subsystem and the components it is made of."; }
-        attribute :>> viewKind = DiagramViewKind::general;
         attribute :>> presentationKind = (PresentationKind::blockDiagram);
         attribute :>> autoPopulate = true;
         part :>> selectionQuery {
@@ -238,10 +232,8 @@ package memo_surgical_robot_book {
         }
         ref :>> viewpointDefinition = logicalViewpoint;
     }
-    view interconnectionView : MemoDiagramView {
+    view interconnectionView : MemoInternalBlockView {
         @MemoIdentity { :>> providedId = "SRS-VW-LOG-02"; :>> label = "Interfaces"; :>> shortDescription = "What connects to what, read from sender to receiver."; }
-        attribute :>> viewKind = DiagramViewKind::interconnection;
-        attribute :>> presentationKind = (PresentationKind::internalDiagram);
         attribute :>> autoPopulate = true;
         part :>> selectionQuery {
             attribute :>> includeElementKinds = ("LogicalComponent");
@@ -258,10 +250,9 @@ package memo_surgical_robot_book {
         attribute :>> group = "architectureDescription";
         attribute :>> explorerOrder = 6;
     }
-    view functionAllocationView : MemoDiagramView {
+    view functionAllocationView : MemoGeneralView {
         @MemoIdentity { :>> providedId = "SRS-VW-ALC-01"; :>> label = "Function allocation"; :>> shortDescription = "Each function, and the software or hardware it is allocated to."; }
         doc /* The hardware reads the surgeon's hands; motion control scales and filters the motion and drives the joints; the safety monitor checks the joint positions and holds the arms on a mismatch, so the check never runs in the software it checks. */
-        attribute :>> viewKind = DiagramViewKind::general;
         attribute :>> presentationKind = (PresentationKind::blockDiagram);
         attribute :>> autoPopulate = true;
         part :>> selectionQuery {
@@ -270,10 +261,9 @@ package memo_surgical_robot_book {
         }
         ref :>> viewpointDefinition = allocationViewpoint;
     }
-    view realizationView : MemoDiagramView {
+    view realizationView : MemoGeneralView {
         @MemoIdentity { :>> providedId = "SRS-VW-ALC-02"; :>> label = "Realization"; :>> shortDescription = "Each logical component, and the hardware or software that realizes it."; }
         doc /* Read left to right, from the logical design to what is built. The two motion channels are realized by separate software components, motion control and the safety monitor; Controls & Safety is realized by the position encoders and the fail-safe brakes. */
-        attribute :>> viewKind = DiagramViewKind::general;
         attribute :>> presentationKind = (PresentationKind::blockDiagram);
         attribute :>> autoPopulate = true;
         part :>> selectionQuery {
@@ -292,10 +282,9 @@ package memo_surgical_robot_book {
         attribute :>> group = "architectureDescription";
         attribute :>> explorerOrder = 7;
     }
-    view softwareStructureView : MemoDiagramView {
+    view softwareStructureView : MemoBlockDefinitionView {
         @MemoIdentity { :>> providedId = "SRS-VW-SW-02"; :>> label = "Software structure"; :>> shortDescription = "The software system and the components it is made of."; }
         doc /* One software system of five components. Motion control and the safety monitor are separate components, as the independence of the two motion channels requires. */
-        attribute :>> viewKind = DiagramViewKind::general;
         attribute :>> presentationKind = (PresentationKind::blockDiagram);
         attribute :>> autoPopulate = true;
         part :>> selectionQuery {
@@ -323,10 +312,9 @@ package memo_surgical_robot_book {
         attribute :>> group = "architectureDescription";
         attribute :>> explorerOrder = 8;
     }
-    view hardwareStructureView : MemoDiagramView {
+    view hardwareStructureView : MemoGeneralView {
         @MemoIdentity { :>> providedId = "SRS-VW-HW-02"; :>> label = "Hardware structure"; :>> shortDescription = "The physical assembly, its parts, and the physical flows between them."; }
         doc /* The physical assembly and its parts. The one physical flow is the mechanical force from the joint drive actuator to the instrument shaft. */
-        attribute :>> viewKind = DiagramViewKind::general;
         attribute :>> presentationKind = (PresentationKind::blockDiagram);
         attribute :>> autoPopulate = true;
         part :>> selectionQuery {
@@ -354,10 +342,9 @@ package memo_surgical_robot_book {
         attribute :>> group = "architectureDescription";
         attribute :>> explorerOrder = 9;
     }
-    view hazardChainView : MemoDiagramView {
+    view hazardChainView : MemoRiskView {
         @MemoIdentity { :>> providedId = "SRS-VW-RISK-03"; :>> label = "Hazard chains"; :>> shortDescription = "From cause, to hazard, to hazardous situation, to harm, with the controls that reduce each hazard."; }
         doc /* Each chain reads left to right, from what goes wrong to who is hurt; the controls point at the hazard they reduce. */
-        attribute :>> viewKind = DiagramViewKind::general;
         attribute :>> presentationKind = (PresentationKind::blockDiagram);
         attribute :>> autoPopulate = true;
         part :>> selectionQuery {
@@ -392,11 +379,9 @@ package memo_surgical_robot_book {
         }
         ref :>> viewpointDefinition = riskViewpoint;
     }
-    view independentMonitoringView : MemoDiagramView {
+    view independentMonitoringView : MemoInternalBlockView {
         @MemoIdentity { :>> providedId = "SRS-VW-RISK-04"; :>> label = "Independent monitoring"; :>> shortDescription = "The motion control channel, the monitor channel independent of it, and what each connects to."; }
         doc /* The safety pattern the design rests on. The monitor channel has its own encoder set and a diverse processor; it watches the motion control channel's heartbeat and the arm positions, and stops the arms through Controls & Safety on its own. The two channels share no sensing, power or processing (common-cause analysis SRS-CCA-01). */
-        attribute :>> viewKind = DiagramViewKind::interconnection;
-        attribute :>> presentationKind = (PresentationKind::internalDiagram);
         attribute :>> autoPopulate = true;
         part :>> selectionQuery {
             attribute :>> includeElementIds = ("SRS-LC-011", "SRS-LC-012", "SRS-LC-004", "SRS-LC-006");
@@ -414,10 +399,9 @@ package memo_surgical_robot_book {
         attribute :>> group = "architectureDescription";
         attribute :>> explorerOrder = 10;
     }
-    view threatModelView : MemoDiagramView {
+    view threatModelView : MemoThreatModelView {
         @MemoIdentity { :>> providedId = "SRS-VW-CYB-04"; :>> label = "Threat model"; :>> shortDescription = "The asset, the trust boundary it crosses, the threat to it, and the requirement and protection that answer it."; }
         doc /* The motion command stream is the asset; the hospital network boundary is where trust ends. */
-        attribute :>> viewKind = DiagramViewKind::general;
         attribute :>> presentationKind = (PresentationKind::blockDiagram);
         attribute :>> autoPopulate = true;
         part :>> selectionQuery {
@@ -481,10 +465,9 @@ package memo_surgical_robot_book {
         }
         ref :>> viewpointDefinition = verificationViewpoint;
     }
-    view verificationTraceView : MemoDiagramView {
+    view verificationTraceView : MemoRequirementsView {
         @MemoIdentity { :>> providedId = "SRS-VW-VV-03"; :>> label = "Verification traceability"; :>> shortDescription = "Each requirement and control, and the test that checks it."; }
         doc /* Read left to right. Anything with no arrow to a test is not yet checked. */
-        attribute :>> viewKind = DiagramViewKind::general;
         attribute :>> presentationKind = (PresentationKind::blockDiagram);
         attribute :>> autoPopulate = true;
         part :>> selectionQuery {

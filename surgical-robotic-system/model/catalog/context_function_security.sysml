@@ -113,6 +113,7 @@ package memo_surgical_robot_context_function_security {
     connection : ThreatenedBy connect motionCommandAsset to commandInjectionThreat;
     connection : CrossesTrustBoundary connect hospitalNetworkBoundary to motionCommandAsset;
     connection : DerivesCyberRequirement connect commandInjectionThreat to rejectUnsignedCommands;
+    connection : Mitigates connect isolatedMotionNetwork to commandInjectionThreat;
 
     // Each function is allocated to the software or hardware that performs it.
     allocate teleoperateInstruments.readHandMotion to surgicalHardware;

@@ -29,10 +29,10 @@ package memo_surgical_robot_clinical_safety {
     }
     part surgicalProcedure : OperationalWorkflow {
         @MemoIdentity { :>> providedId = "SRS-WF-001"; :>> label = "Surgical procedure"; }
+        attribute :>> preCondition = "The patient is prepared and positioned and the system has passed its self test.";
+        attribute :>> postCondition = "The procedure is complete and the cart is undocked.";
         action nominalProcedure : OperativeScenario {
             @MemoIdentity { :>> label = "Nominal procedure"; }
-            attribute :>> preCondition = "The patient is prepared and positioned and the system has passed its self test.";
-            attribute :>> postCondition = "The procedure is complete and the cart is undocked.";
             attribute :>> scenarioKind = ScenarioKind::nominal;
             action dockTheCart : OperativeAction {
                 @MemoIdentity { :>> label = "Dock the cart"; }
@@ -221,7 +221,7 @@ package memo_surgical_robot_clinical_safety {
     connection : TracesRisk connect jointDriveRunaway to unintendedMotion;
     connection : TracesRisk connect handMovedWithHeadOut to unintendedMotion;
     connection : TracesRisk connect unintendedMotion to instrumentMovesInsidePatient;
-    connection : TracesRisk connect instrumentMovesInsidePatient to tissueInjury;
+    connection : LeadsToHarm connect instrumentMovesInsidePatient to tissueInjury;
     connection : DerivesFrom connect unintendedMotion to stopOnPositionMismatch;
     connection : DerivesFrom connect unintendedMotion to moveOnlyWithHeadIn;
     part independentPositionMonitor : RiskControlMeasure {
@@ -269,7 +269,7 @@ package memo_surgical_robot_clinical_safety {
     }
     connection : TracesRisk connect videoPipelineFreeze to lossOfView;
     connection : TracesRisk connect lossOfView to movingWithoutSight;
-    connection : TracesRisk connect movingWithoutSight to tissueInjury;
+    connection : LeadsToHarm connect movingWithoutSight to tissueInjury;
     connection : DerivesFrom connect lossOfView to holdOnVideoLoss;
     part videoWatchdog : RiskControlMeasure {
         @MemoIdentity { :>> providedId = "SRS-RC-003"; :>> label = "Video watchdog hold"; }
@@ -313,7 +313,7 @@ package memo_surgical_robot_clinical_safety {
     }
     connection : TracesRisk connect exchangeNotSensed to motionDuringExchange;
     connection : TracesRisk connect motionDuringExchange to handAtMovingArm;
-    connection : TracesRisk connect handAtMovingArm to pinchInjury;
+    connection : LeadsToHarm connect handAtMovingArm to pinchInjury;
     connection : DerivesFrom connect motionDuringExchange to lockArmDuringExchange;
     part exchangeInterlock : RiskControlMeasure {
         @MemoIdentity { :>> providedId = "SRS-RC-004"; :>> label = "Instrument exchange interlock"; }

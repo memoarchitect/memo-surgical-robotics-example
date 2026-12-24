@@ -349,7 +349,7 @@ package memo_surgical_robot_book {
         attribute :>> autoPopulate = true;
         part :>> selectionQuery {
             attribute :>> includeElementKinds = ("HazardCause", "Hazard", "HazardousSituation", "Harm", "RiskControlMeasure");
-            attribute :>> includeRelationshipKinds = ("TracesRisk", "Mitigates");
+            attribute :>> includeRelationshipKinds = ("TracesRisk", "LeadsToHarm", "Mitigates");
         }
         ref :>> viewpointDefinition = riskViewpoint;
         @MemoLayout { :>> autoLayout = true; :>> coordinateSpace = "context-child-v1"; }

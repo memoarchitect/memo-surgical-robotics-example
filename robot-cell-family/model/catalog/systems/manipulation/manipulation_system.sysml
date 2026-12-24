@@ -105,7 +105,7 @@ package robot_cell_family_systems_manipulation_manipulation_system {
     }
     use case pickAndPlaceAWorkpiece : OperationalUseCase {
         @MemoIdentity { :>> label = "Pick and place a workpiece"; }
-        attribute :>> goalStatement = "Move a workpiece from its pick position to its place position without damage.";
+        attribute :>> useCaseStatement = "Move a workpiece from its pick position to its place position without damage.";
         attribute :>> successOutcome = "The workpiece rests at its place position and the grasp is reported.";
         attribute :>> useCaseKind = UseCaseKind::care;
         subject :>> supportingSystem : ManipulatorSystem;
@@ -113,10 +113,10 @@ package robot_cell_family_systems_manipulation_manipulation_system {
     }
     part pickAndPlaceCycle : OperationalWorkflow {
         @MemoIdentity { :>> label = "Pick and place cycle"; }
+        attribute :>> preCondition = "A workpiece waits at the pick position and the cell is clear.";
+        attribute :>> postCondition = "The workpiece rests at the place position.";
         action nominalPickAndPlace : OperativeScenario {
             @MemoIdentity { :>> label = "Nominal pick and place"; }
-            attribute :>> preCondition = "A workpiece waits at the pick position and the cell is clear.";
-            attribute :>> postCondition = "The workpiece rests at the place position.";
             attribute :>> scenarioKind = ScenarioKind::nominal;
             action teach : OperativeAction {
                 @MemoIdentity { :>> label = "Teach"; }
@@ -387,7 +387,7 @@ package robot_cell_family_systems_manipulation_manipulation_system {
         attribute :>> environmentKind = "RTOS";
         attribute :>> osOrRtos = "RTOS 4.2.1";
     }
-    allocation : DeployedOn allocate controllerRtos to controllerCpu;
+    allocation : RunsOn allocate controllerRtos to controllerCpu;
     part armFirmwareImage : SoftwareDeploymentUnit {
         @MemoIdentity { :>> label = "Arm firmware image"; }
         attribute :>> unitKind = "firmware image";
@@ -397,13 +397,13 @@ package robot_cell_family_systems_manipulation_manipulation_system {
         attribute :>> status = ElementStatusKind::draft;
         attribute :>> lifecycleState = LifecycleStateKind::development;
     }
-    allocation : DeploysTo allocate armFirmwareImage to controllerCpu;
-    allocation : BuildsInto allocate armSoftware.trajectoryPlanner to armFirmwareImage;
-    allocation : BuildsInto allocate armSoftware.servoLoop to armFirmwareImage;
-    allocation : BuildsInto allocate armSoftware.safetyMonitor to armFirmwareImage;
-    allocation : BuildsInto allocate armSoftware.gripperService to armFirmwareImage;
-    allocation : BuildsInto allocate armSoftware.rtos to armFirmwareImage;
-    allocation : HostedBy allocate controllerCpu to armHardware.controllerBoard;
+    allocation : DeployedOn allocate armFirmwareImage to controllerCpu;
+    allocation : PackagedIn allocate armSoftware.trajectoryPlanner to armFirmwareImage;
+    allocation : PackagedIn allocate armSoftware.servoLoop to armFirmwareImage;
+    allocation : PackagedIn allocate armSoftware.safetyMonitor to armFirmwareImage;
+    allocation : PackagedIn allocate armSoftware.gripperService to armFirmwareImage;
+    allocation : PackagedIn allocate armSoftware.rtos to armFirmwareImage;
+    connection : ContainsPart connect armHardware.controllerBoard to controllerCpu;
     requirement handlePartsSafely : Need {
         @MemoIdentity { :>> label = "Handle parts safely"; }
         attribute :>> needKind = NeedKind::user;
@@ -477,7 +477,7 @@ package robot_cell_family_systems_manipulation_manipulation_system {
     connection movingArmStrikesAPersonToPersonInsideTheArmSReachWhileItMoves : TracesRisk connect movingArmStrikesAPerson to personInsideTheArmSReachWhileItMoves;
     connection collisionNotDetectedToMovingArmStrikesAPerson : TracesRisk connect collisionNotDetected to movingArmStrikesAPerson;
     connection movingArmStrikesAPersonToStopOnCollision : DerivesFrom connect movingArmStrikesAPerson to stopOnCollision;
-    connection personInsideTheArmSReachWhileItMovesToCrushOrImpactInjury : TracesRisk connect personInsideTheArmSReachWhileItMoves to crushOrImpactInjury;
+    connection personInsideTheArmSReachWhileItMovesToCrushOrImpactInjury : LeadsToHarm connect personInsideTheArmSReachWhileItMoves to crushOrImpactInjury;
     part safeStopOnCollision : RiskControlMeasure {
         @MemoIdentity { :>> label = "Safe stop on collision"; }
         attribute :>> controlKind = RiskControlKind::protectiveMeasure;
@@ -566,6 +566,7 @@ package robot_cell_family_systems_manipulation_manipulation_system {
         attribute :>> status = ElementStatusKind::draft;
         doc /* If a trajectory's signature does not verify, the controller shall reject the trajectory and keep the arm still. */
     }
+    connection signedTrajectoryUploadToTamperedTrajectory : Mitigates connect signedTrajectoryUpload to tamperedTrajectory;
     connection tamperedTrajectoryToRejectUnsignedTrajectories : DerivesCyberRequirement connect tamperedTrajectory to rejectUnsignedTrajectories;
     verification tamperedTrajectoryTest : VerificationCase {
         @MemoIdentity { :>> label = "Tampered trajectory test"; }
@@ -578,12 +579,10 @@ package robot_cell_family_systems_manipulation_manipulation_system {
     connection handlePartsSafelyToRejectUnsignedTrajectories : DerivesFrom connect handlePartsSafely to rejectUnsignedTrajectories;
     satisfy rejectUnsignedTrajectories by armSoftware.trajectoryPlanner;
 
-    view manipulationStructure : MemoDiagramView {
+    view manipulationStructure : MemoBlockDefinitionView {
         @MemoIdentity { :>> label = "Manipulation structure"; :>> shortDescription = "The arm controller turns a trajectory into joint commands and drives the gripper."; }
         expose ManipulatorSystem;
         attribute depth = 2;
-        attribute :>> viewKind = DiagramViewKind::general;
-        attribute :>> diagramType = "bdd";
         ref :>> viewpointDefinition = logicalArchitectureViewpoint;
     }
 }

@@ -49,12 +49,10 @@ package robot_cell_family_sos {
         @MemoIdentity { :>> label = "Workpiece"; }
     }
 
-    view cellStructure : MemoDiagramView {
+    view cellStructure : MemoBlockDefinitionView {
         @MemoIdentity { :>> label = "Robot cell constituents"; :>> shortDescription = "Perception sends point clouds to navigation. The manipulator reports each grasp so navigation can mark it on the map."; }
         expose RoboticCell;
         attribute depth = 1;
-        attribute :>> viewKind = DiagramViewKind::general;
-        attribute :>> diagramType = "bdd";
         ref :>> viewpointDefinition = logicalArchitectureViewpoint;
     }
 }

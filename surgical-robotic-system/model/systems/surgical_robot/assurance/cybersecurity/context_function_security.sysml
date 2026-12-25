@@ -2,6 +2,7 @@
 // how it is protected. Illustrative only: it describes no real device.
 package memo_surgical_robot_context_function_security {
     private import memo::*;
+    private import ScalarValues::*;
     private import memo_surgical_robot::*;
 
     // ─── Use environment ─────────────────────────────────────────────────
@@ -168,4 +169,31 @@ package memo_surgical_robot_context_function_security {
         attribute :>> anomalySummary = "0 NaN/Inf samples; hold engaged in 4.2 ms.";
     }
     connection : ProducesEvidence connect unsignedCommandTest to runTeleopHil01;
+
+    // Executable calculation, analysis case, and assume/require requirement
+    calc def ArmHoldLatencyCalc {
+        in detectMs : Real;
+        in brakeEngageMs : Real;
+        return totalHoldMs : Real = detectMs + brakeEngageMs;
+    }
+
+    analysis def ArmHoldLatencyAnalysis :> MemoAnalysisCase {
+        @MemoIdentity { :>> providedId = "SRS-ANL-001"; :>> label = "Arm safe-hold latency rollup"; }
+        in detectMs : Real = 1.8;
+        in brakeEngageMs : Real = 2.4;
+        calc rollup : ArmHoldLatencyCalc {
+            in detectMs = ArmHoldLatencyAnalysis::detectMs;
+            in brakeEngageMs = ArmHoldLatencyAnalysis::brakeEngageMs;
+        }
+        return totalHoldMs : Real = rollup.totalHoldMs;
+    }
+
+    requirement reqArmHoldLatencyEnvelope : Requirement {
+        @MemoIdentity { :>> providedId = "SRS-REQ-ENV-01"; :>> label = "Arm safe-hold latency under active teleoperation"; }
+        doc /* While teleoperation is active, joint mismatch or unsigned command shall engage arm hold within 10 ms. */
+        attribute teleopActive : Boolean = true;
+        attribute totalHoldMs : Real = 4.2;
+        assume constraint activeTeleopEnvelope { teleopActive == true }
+        require constraint holdLatencyBound { totalHoldMs <= 10.0 }
+    }
 }

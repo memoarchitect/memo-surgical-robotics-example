@@ -122,4 +122,50 @@ package memo_surgical_robot_context_function_security {
     allocate teleoperateInstruments.checkJointPositions to surgicalSoftware.safetyMonitorSw;
     allocate teleoperateInstruments.holdOnMismatch to surgicalSoftware.safetyMonitorSw;
     allocate teleoperateInstruments to surgicalSoftware;
+
+    // Transitive verification: TestWorkflow / TestScenario -> Function -> Requirement.
+    satisfy rejectUnsignedCommands by teleoperateInstruments.holdOnMismatch;
+
+    part teleoperationVerificationSuite : TestWorkflow {
+        @MemoIdentity { :>> providedId = "SRS-TWF-001"; :>> label = "Teleoperation automated verification suite"; }
+        attribute :>> automated = true;
+        attribute :>> testLevel = TestLevelKind::system;
+        attribute :>> testEnvironment = TestEnvironmentKind::bench;
+        attribute :>> trigger = "Release verification pipeline on motion-control build.";
+        attribute :>> preCondition = "Patient cart and surgeon console connected on isolated motion network.";
+        attribute :>> expectedResult = "Nominal teleoperation tracks hand motion within latency budget; fault/unsigned commands hold arms safely.";
+        attribute :>> postCondition = "Arms parked in safe hold and MCAP joint telemetry saved.";
+
+        action nominalTeleoperationScenario : TestScenario {
+            @MemoIdentity { :>> providedId = "SRS-TSC-001"; :>> label = "Nominal teleoperation tracking scenario"; }
+            attribute :>> scenarioKind = ScenarioKind::nominal;
+            attribute :>> automated = true;
+            attribute :>> verificationEnvironment = "Surgical robot HIL cell";
+            attribute :>> stimulusSummary = "Command multi-axis hand trajectory and measure joint tracking error.";
+            perform teleoperateInstruments.teleoperationCycle;
+        }
+
+        action mismatchAndUnsignedHoldScenario : TestScenario {
+            @MemoIdentity { :>> providedId = "SRS-TSC-002"; :>> label = "Joint mismatch and unsigned command hold scenario"; }
+            attribute :>> scenarioKind = ScenarioKind::alternate;
+            attribute :>> automated = true;
+            attribute :>> trigger = "Injected unsigned motion packet or joint position encoder mismatch.";
+            attribute :>> expectedResult = "Safety monitor holds all arms immediately and logs the security/safety event.";
+            attribute :>> verificationEnvironment = "Surgical robot HIL cell";
+            perform teleoperateInstruments.holdOnMismatch;
+        }
+    }
+
+    connection : ExercisesFunction connect teleoperationVerificationSuite.mismatchAndUnsignedHoldScenario to teleoperateInstruments.holdOnMismatch;
+
+    part runTeleopHil01 : TestRun {
+        @MemoIdentity { :>> providedId = "SRS-TR-001"; :>> label = "HIL run 01 — teleoperation & unsigned hold"; }
+        attribute :>> verdict = VerificationCases::VerdictKind::pass;
+        attribute :>> softwareVersion = "0.1.0";
+        attribute :>> telemetryUri = "analysis/telemetry/teleop_hil_run01.mcap";
+        attribute :>> telemetryFormat = TelemetryFormatKind::mcap;
+        attribute :>> plotLayoutRef = "analysis/layouts/teleop_joint_tracking.xml";
+        attribute :>> anomalySummary = "0 NaN/Inf samples; hold engaged in 4.2 ms.";
+    }
+    connection : ProducesEvidence connect unsignedCommandTest to runTeleopHil01;
 }

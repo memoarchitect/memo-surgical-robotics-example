@@ -21,18 +21,9 @@ package robot_cell_family_sos {
             connect perception.pPointCloudOut to navigation.pPointCloudIn;
         interface graspEventFeed : ManipulationToNavigationIcd
             connect manipulation.pGraspEventOut to navigation.pGraspEventIn;
-        connection cellOperatorToManipulation : InteractsInContext connect robot_cell_family_shared::cellOperator to manipulation {
-            attribute :>> contextSide = ContextSideKind::'actor';
-            attribute :>> interactionLabel = "Operates the manipulator";
-        }
-        connection perceptionToManipulation : InteractsInContext connect perception to manipulation {
-            attribute :>> contextSide = ContextSideKind::'externalSystem';
-            attribute :>> interactionLabel = "Provides workpiece observations";
-        }
-        connection workpieceToManipulation : InteractsInContext connect workpiece to manipulation {
-            attribute :>> contextSide = ContextSideKind::'externalSystem';
-            attribute :>> interactionLabel = "Receives the grasp";
-        }
+        connection cellOperatorToManipulation : InteractsInContext connect robot_cell_family_shared::cellOperator to manipulation;
+        connection perceptionToManipulation : InteractsInContext connect perception to manipulation;
+        connection workpieceToManipulation : InteractsInContext connect workpiece to manipulation;
         connection handlePartsSafelyToManipulation : ScopedTo connect handlePartsSafely to manipulation;
         connection stopOnCollisionToManipulation : ScopedTo connect stopOnCollision to manipulation;
         connection keepControlTaskDeadlinesToManipulation : ScopedTo connect keepControlTaskDeadlines to manipulation;

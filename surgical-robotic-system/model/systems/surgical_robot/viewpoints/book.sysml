@@ -76,7 +76,7 @@ package memo_surgical_robot_book {
         attribute :>> presentationKind = (PresentationKind::blockDiagram);
         attribute :>> autoPopulate = true;
         part :>> selectionQuery {
-            attribute :>> includeRelationshipKinds = ("InteractsInContext");
+            attribute :>> includeElementKinds = ("User", "UseContext", "OperationalEntity");
         }
         ref :>> viewpointDefinition = systemContextViewpoint;
     }
@@ -213,13 +213,6 @@ package memo_surgical_robot_book {
         }
         ref :>> viewpointDefinition = functionalViewpoint;
     }
-    view functionalFlowsView : MemoFunctionalFlowView {
-        @MemoIdentity { :>> providedId = "SRS-VW-FUN-02"; :>> label = "Functional flows"; :>> shortDescription = "The order the functions run in."; }
-        expose memo_surgical_robot_context_function_security::teleoperateInstruments::teleoperationCycle;
-        expose memo_surgical_robot_context_function_security::teleoperateInstruments::teleoperationCycle::**;
-        attribute :>> autoPopulate = false;
-        ref :>> viewpointDefinition = functionalViewpoint;
-    }
 
     viewpoint logicalViewpoint : MemoViewpoint {
         @MemoIdentity { :>> providedId = "SRS-VP-LOG"; :>> label = "Logical architecture"; :>> shortDescription = "Its subsystems, their components, and the interfaces between them."; }
@@ -236,7 +229,6 @@ package memo_surgical_robot_book {
         attribute :>> autoPopulate = true;
         part :>> selectionQuery {
             attribute :>> includeElementKinds = ("System", "Subsystem", "LogicalComponent");
-            attribute :>> includeRelationshipKinds = ("Composes");
         }
         ref :>> viewpointDefinition = logicalViewpoint;
     }
@@ -244,7 +236,7 @@ package memo_surgical_robot_book {
         @MemoIdentity { :>> providedId = "SRS-VW-LOG-02"; :>> label = "Interfaces"; :>> shortDescription = "What connects to what, read from sender to receiver."; }
         attribute :>> autoPopulate = true;
         part :>> selectionQuery {
-            attribute :>> includeRelationshipKinds = ("Composes", "Interface");
+            attribute :>> includeElementKinds = ("LogicalComponent");
         }
         ref :>> viewpointDefinition = logicalViewpoint;
     }
@@ -326,6 +318,7 @@ package memo_surgical_robot_book {
         attribute :>> presentationKind = (PresentationKind::blockDiagram);
         attribute :>> autoPopulate = true;
         part :>> selectionQuery {
+            attribute :>> includeElementKinds = ("PhysicalAssembly", "Sensor", "Actuator", "ElectronicComponent", "MechanicalPart", "OperatorInterfaceElement");
             attribute :>> includeRelationshipKinds = ("Composes", "Flow");
         }
         ref :>> viewpointDefinition = hardwareViewpoint;
@@ -391,7 +384,8 @@ package memo_surgical_robot_book {
         doc /* The safety pattern the design rests on. The monitor channel has its own encoder set and a diverse processor; it watches the motion control channel's heartbeat and the arm positions, and stops the arms through Controls & Safety on its own. The two channels share no sensing, power or processing (common-cause analysis SRS-CCA-01). */
         attribute :>> autoPopulate = true;
         part :>> selectionQuery {
-            attribute :>> includeRelationshipKinds = ("Composes", "IndependentOf", "Interface");
+            attribute :>> includeElementIds = ("SRS-LC-011", "SRS-LC-012", "SRS-LC-004", "SRS-LC-006");
+            attribute :>> includeRelationshipKinds = ("IndependentOf", "Interface");
         }
         ref :>> viewpointDefinition = riskViewpoint;
     }

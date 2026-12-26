@@ -52,7 +52,7 @@ The site uses the latest MEMO Architect release on npm.
 
 ## Read in Architect
 
-Open one model folder at a time in MEMO Architect 0.30.3 or later.
+Open one model folder at a time in MEMO Architect 1.0.0 or later.
 
 - In **surgical-robotic-system**, open **Explore → Behavior**. Choose
   **Functional tree** to see the five functions under **Teleoperate the
@@ -87,7 +87,7 @@ for each book. The viewer includes the saved books and a table of contents organ
 
 ## Run the repository tests
 
-The repository pins MEMO Tools 0.30.2 and MEMO Architect 0.30.3.
+The repository pins MEMO Tools 1.0.1 and MEMO Architect 1.0.0.
 
 1. In the repository root, run `npm install`.
 2. Run `npm test`.

@@ -52,8 +52,12 @@ The site uses the latest MEMO Architect release on npm.
 
 ## Read in Architect
 
-Open one model folder at a time in MEMO Architect 0.30.0 or later.
+Open one model folder at a time in MEMO Architect 0.30.3 or later.
 
+- In **surgical-robotic-system**, open **Explore → Behavior**. Choose
+  **Functional tree** to see the five functions under **Teleoperate the
+  instruments**. Switch to **Functional flows** to follow their execution
+  order. Both diagrams are in the functional chapter of the architecture book.
 - In **surgical-robotic-system**, choose **Books → Surgical Robot
   Architecture**. This book shows the context, use cases, allocation and
   implementation. Then choose **All books → Surgical Robot Assurance** for
@@ -64,7 +68,7 @@ Open one model folder at a time in MEMO Architect 0.30.0 or later.
   read its own book. Each shelf links to its own structural view.
 
 The book files in the `dashboards/` folder of each project select the views
-for each book. The static viewer below makes its own navigation from the model.
+for each book. The viewer includes the saved books and a table of contents organized by viewpoint.
 
 ## Check a model
 
@@ -83,7 +87,7 @@ for each book. The static viewer below makes its own navigation from the model.
 
 ## Run the repository tests
 
-The repository pins MEMO Tools 0.30.1 and MEMO Architect 0.30.2.
+The repository pins MEMO Tools 0.30.2 and MEMO Architect 0.30.3.
 
 1. In the repository root, run `npm install`.
 2. Run `npm test`.
@@ -121,11 +125,16 @@ this repository's models, by `memo-architect view --output viewer`.
   viewpoint's `memoStakeholders` and `framedConcerns`, as ISO/IEC/IEEE 42010
   frames a viewpoint, each concern with its own text. Every view that
   conforms to it (`viewpointDefinition`) is a section, in the order written,
-  covering what its `selectionQuery` selects. The view's `presentationKind`
-  says how it is drawn: `blockDiagram` over only users and use contexts draws the
-  context diagram, `internalDiagram`/`interconnection` an interface table,
-  `traceMatrix` verification coverage, `riskTable` hazard chains, and
-  `activityDiagram` numbered steps; anything else is written out as prose.
+  covering what its `selectionQuery` selects. Each drawing declares a concrete
+  MEMO view definition. A `MemoContextView` names its system of interest
+  through `subjectElement`. Each participant has an `InteractsInContext`
+  relationship directed toward that subject, with its side and interaction
+  label. `MemoBlockDefinitionView` shows decomposition, while
+  `MemoInternalBlockView` shows connections within a structure. Operational
+  scenarios and functional flows each expose their own ordered steps.
+  Allocation and traceability matrices show the selected relationships.
+  MEMO checks the diagram definition, relationship selection and selected
+  content with VW-004 through VW-006.
   See [`surgical-robotic-system/model/catalog/book.sysml`](surgical-robotic-system/model/catalog/book.sysml):
   the system's own concerns (the surgeon stays in control, no unintended
   motion, never move without a live view, motion commands only from the
@@ -176,7 +185,7 @@ this repository's models, by `memo-architect view --output viewer`.
   Esc to close. In the model-defined book a figure
   sits on its view's own page; in the built-in book it goes to the chapter its
   viewpoint names, on the page that describes most of what it shows. A
-  context view without a saved layout keeps the viewer's boundary diagram.
+  context view always uses its declared boundary and interactions.
 - **Elements**: each element's page links to the place in the book that describes it.
 - **Ask** and search (press `/`): keyword matching over the model, no AI.
 

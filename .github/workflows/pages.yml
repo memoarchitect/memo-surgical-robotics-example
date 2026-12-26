@@ -27,15 +27,25 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 26
-      - name: Install @memoarchitect/architect
+      - name: Wait for and install @memoarchitect/architect
+        timeout-minutes: 35
         env:
           ARCHITECT_VERSION: ${{ github.event.client_payload.version || vars.MEMO_ARCHITECT_VERSION || 'latest' }}
         run: |
-          for i in $(seq 36); do
-            npm view "@memoarchitect/architect@$ARCHITECT_VERSION" version >/dev/null 2>&1 && break
-            sleep 10
+          # npm metadata and the tarball can become available at different times.
+          package="@memoarchitect/architect@$ARCHITECT_VERSION"
+          for attempt in {1..60}; do
+            echo "Installing $package (attempt $attempt of 60)"
+            if npm install --global --prefer-online --fetch-retries=1 "$package"; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 60 ]; then
+              echo "Install failed. Retrying in 30 seconds."
+              sleep 30
+            fi
           done
-          npm install --global "@memoarchitect/architect@$ARCHITECT_VERSION"
+          echo "::error::Could not install $package after 60 attempts. Check npm availability and the requested version."
+          exit 1
       # The sysml-toolkit compiler is released on GitHub, not npm.
       - run: |
           mkdir -p "$RUNNER_TEMP/sysml-wasm"

@@ -35,13 +35,10 @@ package robot_cell_family_systems_perception_perception_system {
         actor operator = cellTechnician;
     }
 
-    view perceptionStructure : MemoInternalBlockView {
+    view perceptionStructure : MemoBlockDefinitionView {
         @MemoIdentity { :>> label = "Perception structure"; :>> shortDescription = "The sensor hub filters and timestamps the incoming range data. A safety relay supervises the hub."; }
-        expose PerceptionSystem::**;
-        attribute :>> autoPopulate = false;
-        part :>> selectionQuery {
-            attribute :>> includeRelationshipKinds = ("Composes", "LogicalConnector");
-        }
+        expose PerceptionSystem;
+        attribute depth = 2;
         ref :>> viewpointDefinition = logicalArchitectureViewpoint;
     }
 }

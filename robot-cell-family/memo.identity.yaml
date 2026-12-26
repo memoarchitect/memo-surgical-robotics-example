@@ -44,14 +44,6 @@ elements:
     shortId: "SYS-7:1"
     uuid: "8556b382-2518-50d8-8ae1-79cf75dff4d3"
     retired: "PRC-1"
-  "robot_cell_family_sos::cellStructure":
-    shortId: "MMX-1"
-    uuid: "79eb2eba-fa00-5675-80d9-e63ef850d5bb"
-    viewShortId: "INT-1"
-  "robot_cell_family_sos::manipulationContext":
-    shortId: "MMX-2"
-    uuid: "fa12ed57-f865-5f0b-a04d-c8fb64728812"
-    viewShortId: "GEN-1"
   "robot_cell_family_sos::robotCell":
     shortId: "SYS-8:1"
     uuid: "1ffe24b9-8326-5e45-9d84-0bd24aa26c4f"
@@ -343,10 +335,6 @@ elements:
   "robot_cell_family_systems_manipulation_manipulation_system::manipulateWorkpieces::stopSafely":
     shortId: "SYS-17"
     uuid: "57e896a1-0464-5f24-9d00-f5005e1b8859"
-  "robot_cell_family_systems_manipulation_manipulation_system::manipulationStructure":
-    shortId: "MMX-3"
-    uuid: "17695902-8164-5690-afcd-87c1785ff8a7"
-    viewShortId: "INT-2"
   "robot_cell_family_systems_manipulation_manipulation_system::movingArmStrikesAPerson":
     shortId: "HZD-1"
     uuid: "37a6d8e4-7862-5472-af94-7f472635dd41"
@@ -389,9 +377,6 @@ elements:
   "robot_cell_family_systems_manipulation_manipulation_system::rejectUnsignedTrajectories":
     shortId: "SCR-1"
     uuid: "148fbc25-c262-5bda-8c98-3b47a5e518ee"
-  "robot_cell_family_systems_manipulation_manipulation_system::rtos_4_2_1":
-    shortId: "SXX-2"
-    uuid: "2e39bee1-f8ee-5c2f-b2c2-4417886ca55c"
   "robot_cell_family_systems_manipulation_manipulation_system::safeStopOnCollision":
     shortId: "RSK-1"
     uuid: "7646f88c-eb00-558a-b4a8-a0be2af8fd9e"
@@ -436,10 +421,6 @@ elements:
   "robot_cell_family_systems_navigation_navigation_system::fnTagGrasp":
     shortId: "SYS-4"
     uuid: "15ad4be9-f7e0-5679-ab59-3d83034bdb01"
-  "robot_cell_family_systems_navigation_navigation_system::navigationStructure":
-    shortId: "MMX-4"
-    uuid: "a1de94c5-0dea-519d-93d3-85b1c9ad3c57"
-    viewShortId: "INT-3"
   "robot_cell_family_systems_navigation_navigation_system::ucAcquireMap":
     shortId: "USE-2"
     uuid: "c5e5ba0c-9931-581d-973f-06771194bd5d"
@@ -459,10 +440,6 @@ elements:
   "robot_cell_family_systems_perception_perception_system::fnAcquirePointClouds":
     shortId: "SYS-6"
     uuid: "b5526ffb-b286-51f3-8d37-bd85ccd39fed"
-  "robot_cell_family_systems_perception_perception_system::perceptionStructure":
-    shortId: "MMX-5"
-    uuid: "e41a1aa4-2662-5662-88b0-519f84f37ae8"
-    viewShortId: "INT-4"
   "robot_cell_family_systems_perception_perception_system::ucRecordRun":
     shortId: "USE-4"
     uuid: "7f1e7505-93cf-5ca9-8b0b-bb6e84c1c6b0"

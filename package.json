@@ -8,7 +8,7 @@
     "viewer:export": "memo-architect view --output viewer surgical-robotic-system robot-cell-family"
   },
   "devDependencies": {
-    "@memoarchitect/architect": "0.30.3",
-    "@memoarchitect/tools": "0.30.2"
+    "@memoarchitect/architect": "1.0.0",
+    "@memoarchitect/tools": "1.0.1"
   }
 }

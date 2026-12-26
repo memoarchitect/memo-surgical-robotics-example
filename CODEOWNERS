@@ -1,0 +1,18 @@
+# Functional team ownership (System of Systems & per-system segregation)
+/*/model/sos/clinical/                              @team-clinical
+/*/model/sos/arch/operational/                      @team-clinical @team-human-factors
+/*/model/sos/arch/functional/                       @team-systems
+/*/model/sos/arch/logical/                          @team-systems
+/*/model/sos/assurance/risk/                        @team-risk-raqa
+/*/model/sos/assurance/cybersecurity/               @team-cybersecurity
+/*/model/sos/assurance/human_factors/               @team-human-factors
+/*/model/systems/*/arch/functional/                 @team-systems
+/*/model/systems/*/arch/logical/                    @team-systems
+/*/model/systems/*/arch/hardware/                   @team-hardware
+/*/model/systems/*/arch/software/                   @team-software
+/*/model/systems/*/assurance/requirements/          @team-systems
+/*/model/systems/*/assurance/risk/                  @team-risk-raqa
+/*/model/systems/*/assurance/cybersecurity/         @team-cybersecurity
+/*/model/systems/*/assurance/human_factors/         @team-human-factors
+/*/model/systems/*/assurance/verification/          @team-vv
+/*/model/systems/*/dhf/                             @team-risk-raqa

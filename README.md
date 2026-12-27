@@ -52,7 +52,7 @@ The site uses the latest MEMO Architect release on npm.
 
 ## Read in Architect
 
-Open one model folder at a time in MEMO Architect 1.0.0 or later.
+Open one model folder at a time in MEMO Architect 1.1.0 or later.
 
 - In **surgical-robotic-system**, open **Explore → Behavior**. Choose
   **Functional tree** to see the five functions under **Teleoperate the
@@ -83,11 +83,11 @@ for each book. The viewer includes the saved books and a table of contents organ
 
 3. To open a model in
    [MEMO Architect](https://github.com/memoarchitect/memo-architect), run
-   `memo-architect dev` in the model folder.
+   `memo dev` in the model folder.
 
 ## Run the repository tests
 
-The repository pins MEMO Tools 1.0.1 and MEMO Architect 1.0.0.
+The repository pins MEMO Tools 1.1.0 and MEMO Architect 1.1.0.
 
 1. In the repository root, run `npm install`.
 2. Run `npm test`.
@@ -96,7 +96,7 @@ The tests use the compiler in `MEMO_TEST_COMPILER`. If that variable is
 empty, they use `MEMO_TOOLCHAIN_COMPILER`, then the recommended compiler. To
 get the same result as CI:
 
-1. Extract the SysML Toolkit 0.13.1 WASM package.
+1. Extract the SysML Toolkit 0.14.0 WASM package.
 2. Set `MEMO_SYSML_TOOLKIT_WASM` to the extracted package.
 3. Run this command:
 
@@ -108,9 +108,9 @@ get the same result as CI:
 
 `viewer/index.html` is the Medical Device Companion: a read-only viewer for
 any MEMO model. It knows nothing about robots: it shows exported models in
-plain words. The viewer is part of MEMO Architect: `memo-architect view`
+plain words. The viewer is part of MEMO Architect: `memo view`
 opens any project in it, and `viewer/` here is that viewer written out, with
-this repository's models, by `memo-architect view --output viewer`.
+this repository's models, by `memo view --output viewer`.
 
 - **System overview**: the device's picture with callouts on its main parts
   (or a generated diagram of the system and its subsystems), an at-a-glance
@@ -194,18 +194,18 @@ folder, and `picture.json` to place callouts on it. See
 `surgical-robotic-system/picture.json`.
 
 Both models in this repository are already exported. To export again, or to
-add another model (this needs MEMO Architect 0.27.0 or later):
+add another model (this needs MEMO Architect 1.1.0 or later):
 
 ```bash
 npm run viewer:export
 ```
 
 ```bash
-npx memo-architect view --output viewer path/to/another-model
+npx memo view --output viewer path/to/another-model
 ```
 
 The second command adds the model to the viewer's model list. To read one
-project without writing anything here, run `npx memo-architect view` in it. The page can
+project without writing anything here, run `npx memo view` in it. The page can
 also open an exported file with the folder button, without changing
 `viewer/models/`. The export format is `memo-viewer/1`: elements, their
 relationships, viewpoints and views, with ports folded into their owners.

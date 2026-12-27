@@ -27,7 +27,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 26
-      - name: Wait for and install @memoarchitect/architect
+      - name: Wait for and install MEMO Tools and Architect
         timeout-minutes: 35
         env:
           ARCHITECT_VERSION: ${{ github.event.client_payload.version || vars.MEMO_ARCHITECT_VERSION || 'latest' }}
@@ -37,6 +37,9 @@ jobs:
           for attempt in {1..60}; do
             echo "Installing $package (attempt $attempt of 60)"
             if npm install --global --prefer-online --fetch-retries=1 "$package"; then
+              # The `memo` command is in MEMO Tools: install the version that this Architect uses.
+              tools="$(node -p 'require(process.argv[1]).dependencies["@memoarchitect/tools"]' "$(npm root --global)/@memoarchitect/architect/package.json")"
+              npm install --global "@memoarchitect/tools@$tools"
               exit 0
             fi
             if [ "$attempt" -lt 60 ]; then
@@ -52,7 +55,7 @@ jobs:
           curl -fsSL "https://github.com/Open-MBEE/sysml-toolkit/releases/download/v$SYSML_TOOLKIT_VERSION/sysml-wasm-$SYSML_TOOLKIT_VERSION.tgz" | tar -xz -C "$RUNNER_TEMP/sysml-wasm"
           echo "MEMO_SYSML_TOOLKIT_WASM=$RUNNER_TEMP/sysml-wasm/package" >> "$GITHUB_ENV"
         env:
-          SYSML_TOOLKIT_VERSION: 0.13.1
+          SYSML_TOOLKIT_VERSION: 0.14.0
       - run: scripts/build-site.sh _site
       - name: Inject Statcounter into deployed GitHub Pages HTML
         run: |

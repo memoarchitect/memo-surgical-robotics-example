@@ -6,16 +6,16 @@
 #   models/robot-cell-family/           Read-only Architect + static Query REPL
 #   viewer/                             Unified companion book viewer for both models
 #
-# MEMO_ARCHITECT is the memo-architect command to run; the default is the one on PATH.
+# MEMO is the `memo` command to run; the default is the one on PATH.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 out="${1:-_site}"
 rm -rf "$out" && mkdir -p "$out" && out="$(cd "$out" && pwd)"
-architect="${MEMO_ARCHITECT:-memo-architect}"
+memo="${MEMO:-memo}"
 export MEMO_TOOLCHAIN_COMPILER=sysml-toolkit
 
-$architect site \
+$memo site \
   --output "$out" \
   --title "MEMO Robotics Reference Models" \
   --subtitle "End-to-end surgical robotics and robot cell family models built with MEMO: read-only Architect, book viewer, and interactive SysML Query REPL." \

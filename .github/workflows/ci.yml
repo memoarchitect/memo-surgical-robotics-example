@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  SYSML_TOOLKIT_VERSION: 0.13.1
+  SYSML_TOOLKIT_VERSION: 0.14.0
 
 jobs:
   test:

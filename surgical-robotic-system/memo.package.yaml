@@ -3,5 +3,4 @@ version: 1.0.0
 entrypoint: model/methodology/project.sysml
 include: [model]
 toolchain:
-  compiler: opensysml
-  validator: opensysml
+  packager: internal

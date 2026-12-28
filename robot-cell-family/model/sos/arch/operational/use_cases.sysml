@@ -6,6 +6,7 @@ package robot_cell_family_sos_use_cases {
     private import robot_cell_family_sos::*;
     private import robot_cell_family_systems_navigation_navigation_system::*;
     private import robot_cell_family_systems_manipulation_manipulation_system::*;
+    private import robot_cell_family_systems_manipulation_use_cases::*;
     private import robot_cell_family_systems_perception_perception_system::*;
 
     use case ucPerformPickAndPlace : OperationalUseCase {

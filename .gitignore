@@ -1,5 +1,8 @@
+# Build outputs and local state (never commit)
+node_modules/
 .memo/
-node_modules
+.sysand/
+memo.user.yaml
 .DS_Store
 
 # Site built by scripts/build-site.sh

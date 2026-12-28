@@ -18,10 +18,13 @@ const COMPILER = process.env.MEMO_TEST_COMPILER ?? process.env.MEMO_TOOLCHAIN_CO
 
 function copyProjectToScratch(dir, prefix) {
     const scratch = realpathSync(mkdtempSync(join(tmpdir(), prefix)));
-    cpSync(dir, scratch, {
-        recursive: true,
-        filter: src => !['.git', '.memo', 'node_modules', '_site', 'memo.user.yaml'].includes(basename(src)),
-    });
+    // With the local packages the repository keeps beside its models.
+    for (const source of [dir, join(REPO_ROOT, 'packages')]) {
+        cpSync(source, source === dir ? scratch : join(scratch, 'packages'), {
+            recursive: true,
+            filter: src => !['.git', '.memo', 'node_modules', '_site', 'memo.user.yaml'].includes(basename(src)),
+        });
+    }
     return scratch;
 }
 
@@ -45,7 +48,7 @@ describe('robot-cell-family', () => {
             assert.deepEqual(diagramIds, [
                 'cellStructure', 'manipulationStructure', 'navigationStructure', 'perceptionStructure',
             ]);
-            // Tools 0.27.0 looks up workspace types in the element registry only.
+            // Membership looks up workspace types in the element registry only.
             // Verify each reported usage against the separate view registry and
             // the actual diagrams. Unknown and ambiguous types must still fail.
             for (const { elementId, type, candidates } of membership.unresolvedTypes) {

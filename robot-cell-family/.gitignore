@@ -1,6 +1,0 @@
-
-# MEMO Architect: your own choices for this model
-memo.user.yaml
-
-# MEMO Architect: where it is running on this machine
-.memo/architect.json

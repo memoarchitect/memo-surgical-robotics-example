@@ -1,12 +1,13 @@
-// Surgical robotic system: the full logical architecture, the hardware and
-// software that realize it, and the safety patterns from memo's focused
-// surgical-robot example (redundant and monitor channels with declared
-// independence, an instrument-exchange interlock, a mechanical-force flow and a
-// haptic operator interface). Illustrative only: it describes no real device.
+// The people who use the surgical robot and its logical architecture, with the
+// safety patterns from memo's focused surgical-robot example (redundant and
+// monitor channels with declared independence, an instrument-exchange interlock,
+// a mechanical-force flow and a haptic operator interface). Illustrative only:
+// it describes no real device.
 package memo_surgical_robot {
     private import memo::*;
+    private import memo_surgical_robot_hardware::*;
+    private import memo_surgical_robot_software::*;
 
-    // ─── The people who use the system ───────────────────────────────────
     part surgeon : User {
         @MemoIdentity { :>> providedId = "SRS-ACT-001"; :>> label = "Surgeon"; }
         attribute :>> actorKind = ActorKind::clinician;
@@ -15,8 +16,6 @@ package memo_surgical_robot {
         @MemoIdentity { :>> providedId = "SRS-ACT-002"; :>> label = "OR team"; }
         attribute :>> actorKind = ActorKind::clinician;
     }
-
-    // ─── Logical architecture ────────────────────────────────────────────
     part def SurgicalRobotSystem specializes System {
         @MemoIdentity { :>> providedId = "SRS-SYS-001"; :>> label = "Surgical Robotic System"; }
         attribute :>> systemBoundaryDescription = "Surgeon console, patient cart with arms and instruments, vision tower, control computers and the cabling and power that join them.";
@@ -180,87 +179,4 @@ package memo_surgical_robot {
         allocation : RealizedBy allocate systemIntegration.powerDistribution to surgicalHardware.isolatedPowerSupply;
     }
     part surgicalRoboticSystem : SurgicalRobotSystem;
-
-    // ─── Hardware ────────────────────────────────────────────────────────
-    part surgicalHardware : PhysicalAssembly {
-        @MemoIdentity { :>> providedId = "SRS-HW-000"; :>> label = "Surgical robot hardware"; }
-        part stereoViewer : ElectronicComponent {
-            @MemoIdentity { :>> providedId = "SRS-HW-010"; :>> label = "Stereo viewer with head sensor"; }
-            attribute :>> patientContact = false;
-        }
-        // The grip is hardware the surgeon holds, so it is an
-        // OperatorInterfaceElement (a PhysicalComponent), not a software UIElement.
-        part hapticGrip : OperatorInterfaceElement {
-            @MemoIdentity { :>> providedId = "SRS-UI-001"; :>> label = "Haptic master grip"; }
-            attribute :>> patientContact = false;
-            attribute :>> formKind = OperatorInterfaceFormKind::hapticIndicator;
-            attribute :>> guardedAgainstInadvertentActuation = true;
-        }
-        part footPedalUnit : OperatorInterfaceElement {
-            @MemoIdentity { :>> providedId = "SRS-UI-002"; :>> label = "Foot pedal unit"; }
-            attribute :>> patientContact = false;
-            attribute :>> guardedAgainstInadvertentActuation = true;
-        }
-        part jointDrive : Actuator {
-            @MemoIdentity { :>> providedId = "SRS-HW-001"; :>> label = "Joint drive actuator"; }
-            attribute :>> patientContact = false;
-            attribute :>> actuationKind = "brushless DC servo with harmonic drive";
-            out port pDriveOut : PhysicalPort;
-        }
-        part instrumentShaft : MechanicalPart {
-            @MemoIdentity { :>> providedId = "SRS-HW-002"; :>> label = "Instrument shaft"; }
-            attribute :>> mechanicalFunction = "transmits actuation to end effector";
-            attribute :>> patientContact = true;
-            attribute :>> contactNature = "internal tissue, direct";
-            attribute :>> contactDuration = "limited (<24 h)";
-            in port pDriveIn : PhysicalPort;
-        }
-        // Mechanical-force flow from actuator to instrument tip.
-        flow tipForce : LogicalTransfer from jointDrive.pDriveOut to instrumentShaft.pDriveIn {
-            @MemoIdentity { :>> providedId = "SRS-EX-001"; :>> label = "Tip force transmission"; }
-            attribute :>> contentKind = FlowContentKind::mechanicalForce;
-        }
-        part positionEncoders : Sensor {
-            @MemoIdentity { :>> providedId = "SRS-HW-003"; :>> label = "Independent joint encoders"; }
-            attribute :>> patientContact = false;
-        }
-        part armBrakes : Actuator {
-            @MemoIdentity { :>> providedId = "SRS-HW-004"; :>> label = "Fail-safe arm brakes"; }
-            attribute :>> patientContact = false;
-        }
-        part endoscope : Sensor {
-            @MemoIdentity { :>> providedId = "SRS-HW-005"; :>> label = "Stereo endoscope"; }
-            attribute :>> patientContact = true;
-            attribute :>> contactNature = "internal tissue, direct";
-            attribute :>> contactDuration = "limited (<24 h)";
-        }
-        part orMonitor : ElectronicComponent {
-            @MemoIdentity { :>> providedId = "SRS-HW-006"; :>> label = "OR monitor"; }
-            attribute :>> patientContact = false;
-        }
-        part isolatedPowerSupply : ElectronicComponent {
-            @MemoIdentity { :>> providedId = "SRS-HW-007"; :>> label = "Isolated power supply with battery"; }
-            attribute :>> patientContact = false;
-        }
-    }
-
-    // ─── Software ────────────────────────────────────────────────────────
-    part surgicalSoftware : SoftwareSystem {
-        @MemoIdentity { :>> providedId = "SRS-SW-000"; :>> label = "Surgical robot software"; }
-        part motionControl : SoftwareComponent {
-            @MemoIdentity { :>> providedId = "SRS-SW-001"; :>> label = "Motion control"; }
-        }
-        part safetyMonitorSw : SoftwareComponent {
-            @MemoIdentity { :>> providedId = "SRS-SW-002"; :>> label = "Safety monitor"; }
-        }
-        part interlockLogic : SoftwareComponent {
-            @MemoIdentity { :>> providedId = "SRS-SW-003"; :>> label = "Instrument exchange interlock logic"; }
-        }
-        part imagePipeline : SoftwareComponent {
-            @MemoIdentity { :>> providedId = "SRS-SW-004"; :>> label = "Image pipeline"; }
-        }
-        part eventLogger : SoftwareComponent {
-            @MemoIdentity { :>> providedId = "SRS-SW-005"; :>> label = "Event logger"; }
-        }
-    }
 }

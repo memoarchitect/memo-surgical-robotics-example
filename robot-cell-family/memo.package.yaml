@@ -1,7 +1,9 @@
 name: robot-cell-family
 entrypoint: model/methodology/project.sysml
 include: [model]
+version: 1.0.0
 toolchain:
   packager: internal
+# robot-platform is the local package in ../packages/robot-platform.
 dependencies:
   robot-platform: "^1.0.0"

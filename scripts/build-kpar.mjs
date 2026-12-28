@@ -8,7 +8,7 @@
 // Optional:  SYSAND_DEFAULT_INDEX, an index to resolve from in place of https://sysand.com
 //            MEMO_VALIDATOR, the validator to check with (default: syside, which sysand.com uses)
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -56,6 +56,7 @@ for (const { dir, sources, ...info } of projects) {
         for (const file of files) cpSync(join(root, file), join(staging, file));
         mkdirSync(join(staging, 'LICENSES'));
         cpSync(join(REPO, 'LICENSE'), join(staging, 'LICENSES', 'MIT.txt'));
+        cpSync(join(REPO, 'README.md'), join(staging, 'README.md'));
         writeFileSync(join(staging, '.project.json'), `${JSON.stringify({ publisher: 'memoarchitect', version, license: 'MIT', ...info }, null, 2)}\n`);
         writeFileSync(join(staging, '.meta.json'), `${JSON.stringify({ index: {}, created: new Date().toISOString() }, null, 2)}\n`);
         run(sysand, ['include', '--compute-checksum', ...files], staging);

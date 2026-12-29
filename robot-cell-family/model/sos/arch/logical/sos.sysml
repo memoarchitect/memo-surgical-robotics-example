@@ -6,6 +6,10 @@ package robot_cell_family_sos {
     private import robot_cell_family_sos_icds::*;
     private import robot_cell_family_systems_navigation_navigation_system::*;
     private import robot_cell_family_systems_manipulation_manipulation_system::*;
+    private import robot_cell_family_systems_manipulation_cybersecurity::*;
+    private import robot_cell_family_systems_manipulation_requirements::*;
+    private import robot_cell_family_systems_manipulation_risk::*;
+    private import robot_cell_family_systems_manipulation_verification::*;
     private import robot_cell_family_systems_perception_perception_system::*;
 
     part def RoboticCell specializes SystemOfSystems {

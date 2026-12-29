@@ -6,6 +6,7 @@
 /*/model/sos/assurance/risk/                        @team-risk-raqa
 /*/model/sos/assurance/cybersecurity/               @team-cybersecurity
 /*/model/sos/assurance/human_factors/               @team-human-factors
+/*/model/systems/*/arch/operational/                @team-clinical @team-human-factors
 /*/model/systems/*/arch/functional/                 @team-systems
 /*/model/systems/*/arch/logical/                    @team-systems
 /*/model/systems/*/arch/hardware/                   @team-hardware

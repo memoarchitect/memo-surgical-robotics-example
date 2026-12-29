@@ -64,6 +64,11 @@ model/
 A folder is there only when the model has content for it. Each file is one
 SysML package, and it imports each package that it uses.
 
+The `package.json` of each model lists the MEMO packages that the model uses:
+the ontology and the default methodology. `import memo::*` brings in the
+ontology only, so `model/methodology/project.sysml` also imports the
+methodology.
+
 ## Read in Architect
 
 Open one model folder at a time in MEMO Architect.
@@ -90,9 +95,11 @@ for each book. The book viewer shows the same books.
    [`@memoarchitect/tools`](https://www.npmjs.com/package/@memoarchitect/tools).
 2. Select a SysML compiler, as described in the
    [compiler guide](https://memoarchitect.com/memo/how-to/install/compilers/).
-3. Run these commands:
+3. Run these commands. The first one installs the MEMO packages that the models
+   use:
 
    ```bash
+   npm install
    cd surgical-robotic-system
    memo validate .
    ```
@@ -107,7 +114,7 @@ To give a model a picture in the book viewer, put `picture.svg` (or .png, .jpg,
 
 ## Run the repository tests
 
-`package.json` sets the MEMO versions that the tests use.
+The tests use the MEMO Tools version in the `package.json` of the repository.
 
 1. In the repository root, run `npm install`.
 2. Run `npm test`.

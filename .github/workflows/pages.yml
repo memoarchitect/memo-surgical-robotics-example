@@ -56,6 +56,8 @@ jobs:
           echo "MEMO_SYSML_TOOLKIT_WASM=$RUNNER_TEMP/sysml-wasm/package" >> "$GITHUB_ENV"
         env:
           SYSML_TOOLKIT_VERSION: 0.14.0
+      # The MEMO packages that the models list as dependencies.
+      - run: npm install --omit=dev
       - run: scripts/build-site.sh _site
       - name: Inject Statcounter into deployed GitHub Pages HTML
         run: |

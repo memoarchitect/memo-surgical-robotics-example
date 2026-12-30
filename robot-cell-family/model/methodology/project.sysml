@@ -5,8 +5,7 @@
 // each system (`systems/<system>/`). The names are fictional.
 package robot_cell_family_project {
     private import memo::*;
-    private import memo_methodology_core::*;
-    private import memo_methodology_profiles::*;
+    private import memo_methodology::*;
     private import ScalarValues::*;
 
     private import robot_cell_family_shared::*;

@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUTPUT = join(REPO, 'output', 'kpar');
-const MEMO = '^1.2.0';
+const MEMO = '^2.0.0';
 const usage = (name, versionConstraint) => ({ resource: `pkg:sysand/memoarchitect/${name}`, versionConstraint });
 
 // In dependency order. The version is the one in the model's memo.package.yaml.

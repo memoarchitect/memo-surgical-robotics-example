@@ -385,7 +385,7 @@ package memo_surgical_robot_book {
         attribute :>> autoPopulate = true;
         part :>> selectionQuery {
             attribute :>> includeElementIds = ("SRS-LC-011", "SRS-LC-012", "SRS-LC-004", "SRS-LC-006");
-            attribute :>> includeRelationshipKinds = ("IndependentOf", "Interface");
+            attribute :>> includeRelationshipKinds = ("IndependentOf", "interface");
         }
         ref :>> viewpointDefinition = riskViewpoint;
     }

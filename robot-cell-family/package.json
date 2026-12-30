@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "dependencies": {
-    "@memoarchitect/methodology-default": "^1.2.0",
-    "@memoarchitect/ontology": "^1.2.0"
+    "@memoarchitect/methodology-default": "^2.0.0",
+    "@memoarchitect/ontology": "^2.0.0"
   }
 }

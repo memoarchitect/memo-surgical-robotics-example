@@ -25,7 +25,7 @@ package memo_surgical_robot {
             part viewer3d : LogicalComponent {
                 @MemoIdentity { :>> providedId = "SRS-LC-001"; :>> label = "3D Viewer"; }
                 attribute :>> responsibility = "Show the stereo image and detect that the surgeon's head is in place.";
-                in port stereoVideoIn : LogicalPort;
+                port stereoVideoIn : ~LogicalPort;
                 out port presenceOut : LogicalPort;
             }
             part handControllers : LogicalComponent {
@@ -45,22 +45,22 @@ package memo_surgical_robot {
             part roboticArms : LogicalComponent {
                 @MemoIdentity { :>> providedId = "SRS-LC-004"; :>> label = "Robotic Arms"; }
                 attribute :>> responsibility = "Hold the camera and instruments around a fixed pivot and move them as commanded.";
-                in port jointCommandIn : LogicalPort;
+                port jointCommandIn : ~LogicalPort;
                 out port jointPositionOut : LogicalPort;
                 out port toolDriveOut : LogicalPort;
-                in port armPowerIn : LogicalPort;
+                port armPowerIn : ~LogicalPort;
                 out port armMotionOut : LogicalPort;
             }
             part instruments : LogicalComponent {
                 @MemoIdentity { :>> providedId = "SRS-LC-005"; :>> label = "Instruments"; }
                 attribute :>> responsibility = "Grip, cut and suture tissue with a wristed tip.";
-                in port toolDriveIn : LogicalPort;
+                port toolDriveIn : ~LogicalPort;
             }
             part controlsAndSafety : LogicalComponent {
                 @MemoIdentity { :>> providedId = "SRS-LC-006"; :>> label = "Controls & Safety"; }
                 attribute :>> responsibility = "Cross-check arm position on a second channel, brake on power loss and stop on emergency stop.";
-                in port jointPositionIn : LogicalPort;
-                in port safeStopIn : LogicalPort;
+                port jointPositionIn : ~LogicalPort;
+                port safeStopIn : ~LogicalPort;
                 out port positionCheckOut : LogicalPort;
             }
             // Interlock: instrument exchange is blocked while an arm is in motion.
@@ -68,7 +68,7 @@ package memo_surgical_robot {
                 @MemoIdentity { :>> providedId = "SRS-LC-007"; :>> label = "Instrument exchange interlock"; }
                 attribute :>> responsibility = "Block instrument exchange while the arm is in motion.";
                 attribute :>> channelRole = ChannelRoleKind::interlock;
-                in port armMotionIn : LogicalPort;
+                port armMotionIn : ~LogicalPort;
             }
         }
 
@@ -82,7 +82,7 @@ package memo_surgical_robot {
             part imageProcessor : LogicalComponent {
                 @MemoIdentity { :>> providedId = "SRS-LC-009"; :>> label = "Image Processor"; }
                 attribute :>> responsibility = "Process video with low delay and detect loss of signal.";
-                in port rawVideoIn : LogicalPort;
+                port rawVideoIn : ~LogicalPort;
                 out port stereoVideoOut : LogicalPort;
                 out port teamVideoOut : LogicalPort;
                 out port videoStatusOut : LogicalPort;
@@ -90,7 +90,7 @@ package memo_surgical_robot {
             part orDisplay : LogicalComponent {
                 @MemoIdentity { :>> providedId = "SRS-LC-010"; :>> label = "OR Display"; }
                 attribute :>> responsibility = "Mirror the surgeon's view for the team.";
-                in port teamVideoIn : LogicalPort;
+                port teamVideoIn : ~LogicalPort;
             }
         }
 
@@ -101,10 +101,10 @@ package memo_surgical_robot {
                 @MemoIdentity { :>> providedId = "SRS-LC-011"; :>> label = "Motion control channel"; }
                 attribute :>> responsibility = "Map hand motion to joint motion within speed, force and collision limits.";
                 attribute :>> channelRole = ChannelRoleKind::primary;
-                in port handCommandIn : LogicalPort;
-                in port modeCommandIn : LogicalPort;
-                in port presenceIn : LogicalPort;
-                in port videoStatusIn : LogicalPort;
+                port handCommandIn : ~LogicalPort;
+                port modeCommandIn : ~LogicalPort;
+                port presenceIn : ~LogicalPort;
+                port videoStatusIn : ~LogicalPort;
                 out port jointCommandOut : LogicalPort;
                 out port heartbeatOut : LogicalPort;
                 out port eventOut : LogicalPort;
@@ -114,14 +114,14 @@ package memo_surgical_robot {
                 attribute :>> responsibility = "Watch the primary channel and arm position and trigger a safe stop on any fault.";
                 attribute :>> channelRole = ChannelRoleKind::monitor;
                 attribute :>> diversityBasis = "independent encoder set and diverse processor family";
-                in port heartbeatIn : LogicalPort;
-                in port positionCheckIn : LogicalPort;
+                port heartbeatIn : ~LogicalPort;
+                port positionCheckIn : ~LogicalPort;
                 out port safeStopOut : LogicalPort;
             }
             part eventRecorder : LogicalComponent {
                 @MemoIdentity { :>> providedId = "SRS-LC-013"; :>> label = "Event Recorder"; }
                 attribute :>> responsibility = "Record commands, alarms and faults with time stamps.";
-                in port eventIn : LogicalPort;
+                port eventIn : ~LogicalPort;
             }
             connection : IndependentOf connect safetyMonitor to motionSoftware {
                 attribute :>> independenceBasis = "separate sensing, power, and processing; common-cause analysis SRS-CCA-01";

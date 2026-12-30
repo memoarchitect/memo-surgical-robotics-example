@@ -69,6 +69,8 @@ for (const { dir, sources, ...info } of projects) {
         const installed = run(sysand, ['sources', '--only-deps'], staging).split('\n').map(line => line.trim()).filter(line => line.endsWith('.sysml'));
         const libraries = join(staging, '.libraries');
         installed.forEach((file, i) => cpSync(file, join(libraries, `${i}.sysml`)));
+        // One copy of each library: SysIDE reads the whole workspace, and two copies of a type don't conform to each other.
+        rmSync(join(staging, '.sysand'), { recursive: true, force: true });
         run(memo[0], [...memo.slice(1), 'toolchain', 'check', '--project', staging, `--toolchain.validator=${validator}`,
             ...sources, '--library', libraries], staging);
         console.log(`✔ ${archive}: ${files.length} files, every name resolves with ${info.usage.map(u => u.resource.split('/').pop()).join(', ')}`);

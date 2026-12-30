@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Builds this repository's SysML models as Sysand archives (.kpar) in output/kpar, and checks each one the way
-// sysand.com does: a fresh workspace that holds the archive and only the packages its usages resolve to.
+// sysand.com does: a fresh workspace that holds the archive and only the packages that it lists as usages itself.
+// Names from a package that one of those brings in don't resolve there, so `usage` lists every package the model uses.
 // It never publishes. `sysand publish` is a separate step, because a published version cannot be changed or removed.
 //
 // Usage:     node scripts/build-kpar.mjs
@@ -26,7 +27,11 @@ const projects = [
         name: 'memo-surgical-robotics-example',
         description: 'Reference model of a fictional surgical robot, made with the MEMO ontology.',
         website: 'https://memoarchitect.com/memo-surgical-robotics-example/',
-        usage: [usage('memo-ontology', MEMO), usage('memo-methodology-default', MEMO)],
+        usage: [
+            'ontology', 'methodology-default', 'core', 'diagrams',
+            'operational', 'functional', 'logical', 'implementation', 'realization',
+            'requirements', 'risk', 'cybersecurity', 'verification',
+        ].map(name => usage(`memo-${name}`, MEMO)),
     },
 ];
 
@@ -64,9 +69,10 @@ for (const { dir, sources, ...info } of projects) {
         const archive = `${info.name}-${version}.kpar`;
         run(sysand, ['build', join(OUTPUT, archive)], staging);
 
-        // Only what the usages bring in: an import of anything else has to fail here.
+        // Only the listed usages, not what they bring in: a name from any other package has to fail here.
         run(sysand, ['sync'], staging);
-        const installed = run(sysand, ['sources', '--only-deps'], staging).split('\n').map(line => line.trim()).filter(line => line.endsWith('.sysml'));
+        const installed = run(sysand, ['sources', '--only-deps'], staging).split('\n').map(line => line.trim()).filter(line => line.endsWith('.sysml'))
+            .filter(file => info.usage.some(({ resource }) => file.split('\\').join('/').includes(`/memoarchitect-${resource.split('/').pop()}_`)));
         const libraries = join(staging, '.libraries');
         installed.forEach((file, i) => cpSync(file, join(libraries, `${i}.sysml`)));
         // One copy of each library: SysIDE reads the whole workspace, and two copies of a type don't conform to each other.

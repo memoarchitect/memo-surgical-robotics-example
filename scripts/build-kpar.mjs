@@ -57,6 +57,8 @@ for (const { dir, sources, ...info } of projects) {
     if (!version) throw new Error(`${dir}/memo.package.yaml has no version`);
     const files = sources.flatMap(source => sysmlFiles(root, source));
     const staging = mkdtempSync(join(tmpdir(), 'memo-example-kpar-'));
+    // Outside the workspace, so that the check reports on the model and not on the packages it uses.
+    const libraries = mkdtempSync(join(tmpdir(), 'memo-example-libraries-'));
     try {
         for (const file of files) cpSync(join(root, file), join(staging, file));
         mkdirSync(join(staging, 'LICENSES'));
@@ -73,7 +75,6 @@ for (const { dir, sources, ...info } of projects) {
         run(sysand, ['sync'], staging);
         const installed = run(sysand, ['sources', '--only-deps'], staging).split('\n').map(line => line.trim()).filter(line => line.endsWith('.sysml'))
             .filter(file => info.usage.some(({ resource }) => file.split('\\').join('/').includes(`/memoarchitect-${resource.split('/').pop()}_`)));
-        const libraries = join(staging, '.libraries');
         installed.forEach((file, i) => cpSync(file, join(libraries, `${i}.sysml`)));
         // One copy of each library: SysIDE reads the whole workspace, and two copies of a type don't conform to each other.
         rmSync(join(staging, '.sysand'), { recursive: true, force: true });
@@ -85,6 +86,7 @@ for (const { dir, sources, ...info } of projects) {
         console.error(`✖ ${info.name}: ${error.message}`);
     } finally {
         rmSync(staging, { recursive: true, force: true });
+        rmSync(libraries, { recursive: true, force: true });
     }
 }
 process.exit(failed ? 1 : 0);

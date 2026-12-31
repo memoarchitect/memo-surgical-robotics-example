@@ -91,11 +91,13 @@ for each book. The book viewer shows the same books.
 
 ## Check a model
 
-1. Install the `memo` command from
+1. Install [Node.js](https://nodejs.org/) 26 or later. With an older version,
+   npm installs an outdated MEMO Architect without a warning.
+2. Install the `memo` command from
    [`@memoarchitect/tools`](https://www.npmjs.com/package/@memoarchitect/tools).
-2. Select a SysML compiler, as described in the
+3. Select a SysML compiler, as described in the
    [compiler guide](https://memoarchitect.com/memo/how-to/install/compilers/).
-3. Run these commands. The first one installs the MEMO packages that the models
+4. Run these commands. The first one installs the MEMO packages that the models
    use:
 
    ```bash
@@ -104,7 +106,7 @@ for each book. The book viewer shows the same books.
    memo validate .
    ```
 
-4. To edit a model in
+5. To edit a model in
    [MEMO Architect](https://github.com/memoarchitect/memo-architect), run
    `memo dev` in the model folder. To read it as a book, run `memo view` there.
 

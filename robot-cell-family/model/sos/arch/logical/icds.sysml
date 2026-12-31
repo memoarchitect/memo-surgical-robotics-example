@@ -7,7 +7,7 @@ package robot_cell_family_sos_icds {
     private import memo::*;
     private import robot_cell_family_shared::*;
 
-    interface def PerceptionToNavigationIcd specializes Interface {
+    interface def PerceptionToNavigationIcd specializes MemoInterface {
         @MemoIdentity { :>> providedId = "RCF-ICD-001"; :>> label = "Perception to Navigation ICD"; }
         doc /* The perception system streams point clouds to the navigation system. */
         end provider : PointCloudPort;
@@ -15,7 +15,7 @@ package robot_cell_family_sos_icds {
         attribute :>> interfaceKind = InterfaceKind::data;
         attribute :>> direction = DirectionKind::output;
     }
-    interface def ManipulationToNavigationIcd specializes Interface {
+    interface def ManipulationToNavigationIcd specializes MemoInterface {
         @MemoIdentity { :>> providedId = "RCF-ICD-002"; :>> label = "Manipulation to Navigation ICD"; }
         doc /* The manipulator reports each grasp so the navigation system can tag it. */
         end provider : GraspEventPort;

@@ -3,6 +3,7 @@
 package memo_surgical_robot_verification {
     private import memo::*;
     private import ScalarValues::*;
+    private import memo_surgical_robot::*;
     private import memo_surgical_robot_cybersecurity::*;
     private import memo_surgical_robot_functions::*;
     private import memo_surgical_robot_requirements::*;
@@ -96,6 +97,7 @@ package memo_surgical_robot_verification {
     }
     analysis def ArmHoldLatencyAnalysis :> MemoAnalysisCase {
         @MemoIdentity { :>> providedId = "SRS-ANL-001"; :>> label = "Arm safe-hold latency rollup"; }
+        subject robot : SurgicalRobotSystem;
         in detectMs : Real = 1.8;
         in brakeEngageMs : Real = 2.4;
         calc rollup : ArmHoldLatencyCalc {

@@ -88,7 +88,6 @@ package robot_cell_family_systems_manipulation_hardware {
         @MemoIdentity { :>> label = "Controller CPU"; }
         attribute :>> nodeKind = ProcessingNodeKind::SoC;
         attribute :>> processorArchitecture = "ARMv8-A";
-        attribute :>> safetyPartition = true;
         attribute :>> redundancyKind = "none";
         attribute :>> supportsContainerization = false;
         attribute :>> realTimeCapable = true;

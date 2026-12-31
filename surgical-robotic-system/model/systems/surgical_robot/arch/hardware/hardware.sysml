@@ -32,7 +32,7 @@ package memo_surgical_robot_hardware {
             attribute :>> mechanicalFunction = "transmits actuation to end effector";
             attribute :>> patientContact = true;
             attribute :>> contactNature = "internal tissue, direct";
-            attribute :>> contactDuration = "limited (<24 h)";
+            attribute :>> contactDuration = 24 [h];
             in port pDriveIn : PhysicalPort;
         }
         // Mechanical-force flow from actuator to instrument tip.
@@ -52,7 +52,7 @@ package memo_surgical_robot_hardware {
             @MemoIdentity { :>> providedId = "SRS-HW-005"; :>> label = "Stereo endoscope"; }
             attribute :>> patientContact = true;
             attribute :>> contactNature = "internal tissue, direct";
-            attribute :>> contactDuration = "limited (<24 h)";
+            attribute :>> contactDuration = 24 [h];
         }
         part orMonitor : ElectronicComponent {
             @MemoIdentity { :>> providedId = "SRS-HW-006"; :>> label = "OR monitor"; }

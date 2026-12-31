@@ -11,7 +11,7 @@
 import { spawnSync } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -45,6 +45,21 @@ function run(command, args, cwd) {
     if (result.status !== 0) throw new Error(`${command} ${args.slice(0, 3).join(' ')} failed:\n${output}`);
     return output;
 }
+// SysIDE also reports names that don't resolve inside the libraries, which is for the packages to fix. Those findings are
+// only counted. Any other finding fails, and so does a failed run whose findings aren't all accounted for.
+function checkModel(project, sources, libraries) {
+    const args = ['toolchain', 'check', '--project', project, `--toolchain.validator=${validator}`, ...sources, '--library', libraries];
+    try {
+        run(memo[0], [...memo.slice(1), ...args], project);
+        return 0;
+    } catch (error) {
+        const total = Number(/, (\d+) diagnostic\(s\) not excepted, 0 stale/.exec(error.message)?.[1] ?? 0);
+        const findings = error.message.split('\n').filter(line => /^.+?:\d+:\d+: (error|warning)\b/.test(line));
+        const inLibraries = findings.filter(line => line.split(/:\d+:\d+: /)[0].split(/[\\/]/).includes(basename(libraries)));
+        if (total > 0 && findings.length === total && inLibraries.length === total) return total;
+        throw error;
+    }
+}
 const sysmlFiles = (root, dir) => readdirSync(join(root, dir), { recursive: true })
     .map(file => join(dir, file).split('\\').join('/')).filter(file => file.endsWith('.sysml')).sort();
 
@@ -57,7 +72,7 @@ for (const { dir, sources, ...info } of projects) {
     if (!version) throw new Error(`${dir}/memo.package.yaml has no version`);
     const files = sources.flatMap(source => sysmlFiles(root, source));
     const staging = mkdtempSync(join(tmpdir(), 'memo-example-kpar-'));
-    // Outside the workspace, so that the check reports on the model and not on the packages it uses.
+    // Outside the workspace, so that findings in the packages can be told apart from findings in the model.
     const libraries = mkdtempSync(join(tmpdir(), 'memo-example-libraries-'));
     try {
         for (const file of files) cpSync(join(root, file), join(staging, file));
@@ -78,8 +93,8 @@ for (const { dir, sources, ...info } of projects) {
         installed.forEach((file, i) => cpSync(file, join(libraries, `${i}.sysml`)));
         // One copy of each library: SysIDE reads the whole workspace, and two copies of a type don't conform to each other.
         rmSync(join(staging, '.sysand'), { recursive: true, force: true });
-        run(memo[0], [...memo.slice(1), 'toolchain', 'check', '--project', staging, `--toolchain.validator=${validator}`,
-            ...sources, '--library', libraries], staging);
+        const inLibraries = checkModel(staging, sources, libraries);
+        if (inLibraries > 0) console.log(`  ${inLibraries} finding(s) inside the MEMO packages themselves; they don't fail this check.`);
         console.log(`✔ ${archive}: ${files.length} files, every name resolves with ${info.usage.map(u => u.resource.split('/').pop()).join(', ')}`);
     } catch (error) {
         failed = true;
